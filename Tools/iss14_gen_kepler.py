@@ -23,7 +23,7 @@ BASE = {
     "T": "Table", "R": "TableReinforced", "t": "TableWood", "g": "TableGlass", "=": "TableCounterWood",
     "-": "TableCounterMetal", "c": "ChairOfficeDark", "o": "ChairOfficeLight", "h": "Chair", "C": "ComfyChair",
     "w": "ChairWood", "P": "PottedPlantRandom", "x": "Rack", "B": ["Bed", "BedsheetSpawner"],
-    "$": "ATM",
+    "$": "ATM", "U": "DisposalUnit",
 }
 
 
@@ -62,11 +62,17 @@ def build():
     R("Southeast Maintenance", 3, -25, 43, -24, **maint)
     R("Southeast Side Maintenance", 42, -23, 43, -3, **maint)
     R("Southwest Maintenance", -40, -25, -3, -24, **maint)
-    R("Maintenance Storage", -18, -22, -3, -21, **maint, art="""
-##################
-#x.k.x..a..kx..f.#
-#................#
-#######M##########
+    R("Disposals", -18, -22, -11, -21, floor="FloorSteelCheckerDark", beacon="Disposals", camera=False, art="""
+##########
+#........#
+#........#
+###M######
+""")
+    R("Maintenance Storage", -9, -22, -3, -21, **maint, art="""
+#########
+#x.a.kxf#
+#.......#
+###M#####
 """, legend={"k": "CrateFilledSpawner", "a": "ClosetMaintenanceFilledRandom", "f": "ClosetFireFilled",
              "x": ["Rack", "MaintenanceToolSpawner"]})
 
@@ -75,7 +81,7 @@ def build():
 ############
 #cc.....vV.#
 A..........#
-#..........#
+#.........U#
 #hh.....P..#
 #...........
 #...l..l....
@@ -92,7 +98,7 @@ A..........#
 ############
 #P........P#
 #..........X
-#..........#
+#U.........#
 #..........X
 #..hh..hh..#
 ...........#
@@ -117,7 +123,7 @@ A..........#
 #.sssssss....D
 H............#
 #.wtw..wtw..J#
-#P....m....q.#
+#P....m....qU#
 ##WWWW#D#WWWW#
 """, legend={"b": "AirlockBarLocked", "1": "BoozeDispenser", "2": "SodaDispenser", "V": "VendingMachineBooze",
              "k": "LockerBoozeFilled", "S": "Sink", "p": "SpawnPointBartender", "s": "StoolBar",
@@ -128,7 +134,7 @@ H............#
 ####K###
 #mgo.e.#
 #......#
-F.--...#
+F.--..U#
 #.--.p.#
 #......#
 #......#
@@ -167,7 +173,7 @@ F.--...#
 #...p....#
 #.hh..hh.#
 #.hh..hh.#
-#........#
+#.......U#
 ###Q#y####
 """, legend={"Y": "AirlockHydroponicsLocked", "y": "AirlockHydroGlassLocked", "s": "VendingMachineSeeds",
              "n": "VendingMachineNutri", "e": "SeedExtractor", "l": "LockerBotanistFilled",
@@ -192,7 +198,7 @@ M.....#
 
     R("Lounge", -14, 15, -3, 22, floor="FloorArcadeBlue", dept="Service", art="""
 #######M######
-#aa.S.S.S..v.#
+#aa.S.S.S..vU#
 #............#
 #..CtC..CtC..#
 #............#
@@ -248,7 +254,7 @@ M.hhhhh.#
     med = dict(floor="FloorWhite", dept="Medical")
     R("Medbay", 3, 3, 14, 10, **med, beacon="Medbay", art="""
 ######m#######
-#vVlL.....sS.#
+#vVlL.....sSU#
 #............#
 #.b.b.b...y..#
 #............#
@@ -273,7 +279,7 @@ N.....12.....n
 #......#
 #h....S#
 #g....e#
-#......#
+#.....U#
 ###Q####
 """, legend={"n": "AirlockChemistryLocked", "d": "ChemDispenser", "m": "ChemMaster", "l": "LockerChemistryFilled",
              "v": "VendingMachineChemicals", "1": ["Table", "LargeBeaker"], "2": ["Table", "BoxBeaker"],
@@ -333,7 +339,7 @@ N.....12.....n
 #..........r
 #.34....k..#
 #..........#
-#..........#
+#.........U#
 ###Q#S######
 """, legend={"s": "AirlockScienceLocked", "S": "AirlockScienceGlassLocked", "r": "AirlockScienceGlassLocked",
              "p": "Protolathe", "i": "CircuitImprinter", "c": "ComputerResearchAndDevelopment", "a": "Autolathe",
@@ -422,7 +428,7 @@ q...........#
 #...........#
 #.TT....xx..#
 #...........#
-#v.k.f....y.#
+#v.k.f....yU#
 #####C#######
 """, legend={"G": "AirlockCargoGlassLocked", "C": "AirlockCargoLocked", "q": "AirlockQuartermasterLocked",
              "a": "ComputerCargoOrders", "b": "ComputerCargoBounty", "1": ["Table", "HandLabeler"],
@@ -524,7 +530,7 @@ K.pppp...kk..#
 """, legend={"f": "FineTerminal", "Q": ("COUNTER", "in", "WindoorSecurityLocked", "TableReinforced")})
     R("Security Office", 10, -10, 19, -3, **sec, beacon="Security", art="""
 ############
-#lll.vV.aA.#
+#lll.vV.aAU#
 #..........#
 #..12......#
 #..........#
@@ -708,7 +714,7 @@ K.............V
 #.............#
 #...GGGGGGG...#
 #...hhh1hhh...#
-#.............#
+#............U#
 #F...........P#
 ###############
 """, legend={"K": "AirlockCaptainLocked", "V": "AirlockVaultLocked", "a": "ComputerAlert",
@@ -746,7 +752,7 @@ K.............V
 #................y#
 #..TT.........12..c
 A..TT.........3...#
-#.................#
+#................U#
 #..xx.....45......#
 #.................e
 #wf....k.....a...P#
@@ -872,6 +878,29 @@ A..TT.........3...#
     g.firelocks(-1, 2, 1, 2); g.firelocks(-1, -2, 1, -2); g.firelocks(-1, 23, 1, 23); g.firelocks(-1, -23, 1, -23)
     g.firelocks(-44, -1, -44, 1); g.firelocks(44, -1, 44, 1)
 
+    signs = [((-8, 2), "S", "SignBar"), ((-19, 2), "S", "SignKitchen"), ((-24, 2), "S", "SignJanitor"),
+             ((-30, 2), "S", "SignHydro1"), ((-38, 2), "S", "SignToolStorage"), ((8, 2), "S", "SignMedical"),
+             ((18, 2), "S", "SignChem"), ((27, 2), "S", "SignRND"), ((37, 11), "N", "SignRobo"),
+             ((-8, -2), "N", "SignCargo"), ((5, -2), "N", "SignSecurity"), ((37, -2), "N", "SignDetective"),
+             ((2, -18), "W", "SignLawyer"), ((0, 26), "S", "SignBridge"), ((0, -26), "N", "SignEngineering"),
+             ((-9, -30), "E", "SignAtmos"), ((-7, 28), "E", "SignEVA"), ((7, 36), "W", "SignVault"),
+             ((21, -18), "W", "SignArmory"), ((-20, 14), "S", "SignLibrary"), ((-28, 14), "S", "SignChapel"),
+             ((-37, 14), "S", "SignTheater"), ((-8, 14), "S", "SignArcade"), ((11, 14), "S", "SignSurgery"),
+             ((18, 14), "S", "SignMorgue"), ((38, 14), "S", "SignAnomaly"), ((31, 14), "S", "SignScience"),
+             ((-35, -14), "N", "SignCargoDock"), ((-37, -11), "S", "SignSalvage"), ((-5, -14), "N", "SignRestroom"),
+             ((11, -14), "N", "SignInterrogation"), ((17, -35), "W", "SignTelecomms"), ((16, -41), "W", "SignGravity"),
+             ((0, -35), "N", "SignElectricalMed"), ((9, -40), "W", "SignRadiationMed"),
+             ((-16, -23), "S", "SignDisposalSpace"), ((8, 2), "S", "StationMap"), ((-8, -2), "N", "StationMap"),
+             ((0, 26), "S", "StationMap")]
+    for door, towards, proto in signs:
+        g.sign(proto, door, towards)
+    g.mount("StationMap", (-46, 6), "S"); g.mount("StationMap", (46, 7), "S")
+    # brig cells: a timer beside each cell door closes it and lets the prisoner out when it runs down
+    for i, door in enumerate(((22, -7), (26, -7), (30, -7))):
+        timer = g.sign("BrigTimer", door, "S", comps=f"    - type: SignalTimer\n      label: cell {i + 1}\n")
+        g.after_doors.append(lambda timer=timer, door=door: g.link(
+            timer, [g.door_ents[door]], [("Start", "Close"), ("Timer", "AutoClose"), ("Timer", "Open")]))
+
     power_and_atmos(g)
     dressing(g)
     g.finish()
@@ -969,8 +998,24 @@ def power_and_atmos(g):
 
 
 def dressing(g):
-    """Corridor furniture, maintenance clutter, signs."""
+    """Corridor furniture, maintenance clutter, the disposals line, floor markings."""
     A = g.add
+    # disposals: everything thrown into a bin anywhere on the station drops onto this belt and into the recycler
+    g.disposal_out = ((-18, -21), "E")
+    belts = [A("ConveyorBelt", x, -21, "E", block=False) for x in (-18, -17, -16, -15, -14, -12)]
+    belts.append(A("Recycler", -13, -21, "E"))
+    lever = A("TwoWayLever", -15, -22, block=False)
+    g.link(lever, belts, [("Left", "Reverse"), ("Right", "Forward"), ("Middle", "Off")])
+    A("DisposalUnit", -20, 1); A("DisposalUnit", 20, -1); A("DisposalUnit", -1, 16); A("DisposalUnit", 1, -16)
+    for e in g.ents:
+        if e.proto == "CargoPallet":
+            g.decal("Bot", e.tile[0], e.tile[1])
+    for y in range(-5, 6):
+        g.decal("WarnLineW", -54, y)
+    for y in range(-6, 7):
+        g.decal("WarnLineE", 54, y)
+    for y in range(-22, -14):
+        g.decal("WarnLineW", -40, y)
     for (x, y, proto) in ((-30, 1, "VendingMachineCola"), (-12, -1, "VendingMachineSnack"), (12, 1, "VendingMachineCoffee"),
                           (30, -1, "VendingMachineCigs"), (-36, -1, "PottedPlantRandom"), (36, 1, "PottedPlantRandom"),
                           (-1, 20, "PottedPlantRandom"), (1, -20, "PottedPlantRandom")):
