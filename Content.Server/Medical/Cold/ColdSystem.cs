@@ -6,6 +6,8 @@ using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.GameTicking.Rules;
+using Content.Shared.Humanoid;
+using Content.Shared.Mobs.Systems;
 using Robust.Server.Player;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Enums;
@@ -24,18 +26,12 @@ public sealed partial class ColdSystem : EntitySystem
     private static readonly ProtoId<DamageTypePrototype> PoisonDamage = "Poison";
 
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IPlayerManager _players = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private ChatSystem _chat = default!;
 
     private readonly HashSet<EntityUid> _nearbyPlayers = new();
-
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<ColdInfectionComponent, DamageChangedEvent>(OnDamaged);
-    }
 
     public override void Update(float frameTime)
     {
@@ -57,6 +53,10 @@ public sealed partial class ColdSystem : EntitySystem
                     new DamageSpecifier(ProtoMan.Index(PoisonDamage), 0.3f),
                     interruptsDoAfters: false);
                 infection.NextDamageTime = now + TimeSpan.FromMinutes(1);
+
+                // Cough with the cold's own damage only, not with every hit the carrier takes.
+                // The emote system supplies the appropriate voice sound for the entity.
+                _chat.TryEmoteWithChat(uid, "Cough");
             }
 
             if (now < infection.NextSpreadTime)
@@ -67,7 +67,7 @@ public sealed partial class ColdSystem : EntitySystem
 
             foreach (var candidate in _nearbyPlayers)
             {
-                if (candidate == uid || !IsInGamePlayer(candidate) || HasComp<ColdInfectionComponent>(candidate))
+                if (candidate == uid || !CanCatchCold(candidate) || HasComp<ColdInfectionComponent>(candidate))
                     continue;
 
                 Infect(candidate);
@@ -80,7 +80,7 @@ public sealed partial class ColdSystem : EntitySystem
     /// </summary>
     public void Infect(EntityUid uid)
     {
-        if (!IsInGamePlayer(uid) || HasComp<ColdInfectionComponent>(uid))
+        if (!CanCatchCold(uid) || HasComp<ColdInfectionComponent>(uid))
             return;
 
         var now = _timing.CurTime;
@@ -92,24 +92,15 @@ public sealed partial class ColdSystem : EntitySystem
         });
     }
 
-    private void OnDamaged(EntityUid uid, ColdInfectionComponent component, DamageChangedEvent args)
+    /// <summary>
+    /// Only a living crew character that a player is controlling can catch a cold.
+    /// Ghosts, cyborgs, the station AI and animals have no humanoid body and are left out.
+    /// </summary>
+    public bool CanCatchCold(EntityUid uid)
     {
-        if (!args.DamageIncreased)
-            return;
-
-        // The emote system supplies the appropriate voice sound for the entity.
-        _chat.TryEmoteWithChat(uid, "Cough");
-    }
-
-    private bool IsInGamePlayer(EntityUid uid)
-    {
-        foreach (var session in _players.Sessions)
-        {
-            if (session.Status == SessionStatus.InGame && session.AttachedEntity == uid)
-                return true;
-        }
-
-        return false;
+        return HasComp<ActorComponent>(uid)
+               && HasComp<HumanoidAppearanceComponent>(uid)
+               && !_mobState.IsDead(uid);
     }
 }
 
@@ -127,7 +118,7 @@ public sealed partial class ColdRuleSystem : StationEventSystem<ColdRuleComponen
         base.Started(ent, ref args);
 
         var players = _players.Sessions
-            .Where(session => session.Status == SessionStatus.InGame && session.AttachedEntity is { } entity && entity.Valid)
+            .Where(session => session.Status == SessionStatus.InGame && session.AttachedEntity is { } entity && _cold.CanCatchCold(entity))
             .Select(session => session.AttachedEntity!.Value)
             .ToList();
 
