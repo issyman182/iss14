@@ -905,15 +905,6 @@
   parent: [SimpleMobBase, BaseMobDestructible, SolutionLarge, FoodBase, BaseSlicingRefinableFood]
   description: It's a bread. It's a dog. It's a... breaddog?
   components:
-  - type: EntityTableContainerFill # is filled not with sausages but with slices SINCE SAUSAGES DONT EXIST
-    containers:
-      body_organs: !type:AllSelector
-        children:
-        - id: OrganBreadDogLungs
-        - id: OrganAnimalHeart
-        - id: OrganBreadDogStomach
-        - id: OrganBreadDogLiver
-        - id: OrganBreadDogKidneys
   - type: Edible
     requireDead: false
   - type: CollisionWake
@@ -925,7 +916,7 @@
   - type: ToolRefinable
     refineResult:
     - id: FoodBreadSausageSlice
-      amount: 1 # only one since 4 of its organs are edible
+      amount: 5 # iss14: no edible organs in the classic body system, so the slices come from here
   - type: Destructible
     thresholds:
     - trigger: !type:DamageTypeTrigger

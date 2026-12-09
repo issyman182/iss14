@@ -95,3 +95,28 @@
   baseSprite:
     sprite: Mobs/Species/Horror/parts.rsi
     state: eyes
+
+# The humanoid appearance system looks head and chest up per sex; the horror form has one sprite for all.
+- type: humanoidBaseSprite
+  id: MobHorrorHeadMale
+  baseSprite:
+    sprite: Mobs/Species/Horror/parts.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: MobHorrorHeadFemale
+  baseSprite:
+    sprite: Mobs/Species/Horror/parts.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: MobHorrorChestMale
+  baseSprite:
+    sprite: Mobs/Species/Horror/parts.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: MobHorrorChestFemale
+  baseSprite:
+    sprite: Mobs/Species/Horror/parts.rsi
+    state: torso

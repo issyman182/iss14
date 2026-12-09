@@ -1042,15 +1042,6 @@
   parent: [MobCat, SolutionLarge, FoodBase]
   description: It's a cake. It's a cat. It's a cak.
   components:
-  - type: EntityTableContainerFill # cak cat made of cake cak organs
-    containers:
-      body_organs: !type:AllSelector
-        children:
-        - id: OrganCakLungs
-        - id: OrganAnimalHeart
-        - id: OrganCakStomach
-        - id: OrganCakLiver
-        - id: OrganCakKidneys
   - type: Edible
     requireDead: false
   - type: CollisionWake
@@ -1061,7 +1052,7 @@
   - type: ToolRefinable
     refineResult:
     - id: FoodCakeBirthdaySlice
-      amount: 1 # only one since all of its organs (except the heart, so 4 organs) are edible
+      amount: 5 # iss14: no edible organs in the classic body system, so the slices come from here
   - type: Destructible
     thresholds:
     - trigger: !type:DamageTypeTrigger

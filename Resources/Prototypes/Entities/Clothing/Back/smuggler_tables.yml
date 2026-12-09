@@ -73,7 +73,7 @@
     - id: Joint
       amount: !type:RangeNumberSelector
         range: 1, 5
-    - id: Blunt
+    - id: BluntCigar # Shitmed Change - Blunt id taken by wound entity
       amount: !type:RangeNumberSelector
         range: 1, 5
     - id: SmokingPipeFilledCannabis

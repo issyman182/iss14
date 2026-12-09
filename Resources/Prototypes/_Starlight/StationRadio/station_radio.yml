@@ -66,7 +66,7 @@
   suffix: RadioHost
   components:
   - type: Label
-    currentLabel: holopad-service-radiohost
+    localizedLabel: holopad-service-radiohost
 
 # from _Goobstation/Entities/Structures/Furniture/cdrack.yml
 - type: entity
