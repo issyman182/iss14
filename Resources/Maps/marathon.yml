@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/01/2026 15:01:53
-  entityCount: 23932
+  entityCount: 23947
 maps:
 - 5350
 grids:
@@ -3001,6 +3001,18 @@ entities:
     - type: OccluderTree
     - type: ChunkContainer
       chunkEntities: []
+- proto: ATM
+  entities:
+  - uid: 23935
+    components:
+    - type: Transform
+      parent: 30
+      pos: 8.5,14.5
+  - uid: 23937
+    components:
+    - type: Transform
+      parent: 30
+      pos: 7.5,34.5
 - proto: AcousticGuitarInstrument
   entities:
   - uid: 525
@@ -43813,6 +43825,18 @@ entities:
     - type: Transform
       parent: 30
       pos: -58.5,-52.5
+- proto: CashRegister
+  entities:
+  - uid: 23938
+    components:
+    - type: Transform
+      parent: 30
+      pos: -4.5,12.5
+  - uid: 23939
+    components:
+    - type: Transform
+      parent: 30
+      pos: -10.5,6.5
 - proto: Catwalk
   entities:
   - uid: 531
@@ -49149,6 +49173,13 @@ entities:
     - type: Transform
       parent: 30
       pos: -56.515633,10.561228
+- proto: ChipExchanger
+  entities:
+  - uid: 23936
+    components:
+    - type: Transform
+      parent: 30
+      pos: 8.5,15.5
 - proto: ChunkEntity
   entities:
   - uid: 11864
@@ -61083,6 +61114,66 @@ entities:
     - type: Transform
       parent: 30
       pos: -25.5,39.5
+- proto: FineTerminal
+  entities:
+  - uid: 23940
+    components:
+    - type: Transform
+      parent: 30
+      pos: -34.5,54.5
+- proto: SlotMachine
+  entities:
+  - uid: 23933
+    components:
+    - type: Transform
+      parent: 30
+      rot: 1.5707963267948966 rad
+      pos: 8.5,9.5
+  - uid: 23934
+    components:
+    - type: Transform
+      parent: 30
+      rot: 1.5707963267948966 rad
+      pos: 8.5,10.5
+- proto: SlotMachineHighRoller
+  entities:
+  - uid: 23943
+    components:
+    - type: Transform
+      parent: 30
+      pos: 27.5,-1.5
+- proto: TaskBoard
+  entities:
+  - uid: 23941
+    components:
+    - type: Transform
+      parent: 30
+      pos: -41.5,60.5
+  - uid: 23942
+    components:
+    - type: Transform
+      parent: 30
+      pos: 14.5,-1.5
+  - uid: 23944
+    components:
+    - type: Transform
+      parent: 30
+      pos: -14.5,-54.5
+  - uid: 23945
+    components:
+    - type: Transform
+      parent: 30
+      pos: -22.5,-20.5
+  - uid: 23946
+    components:
+    - type: Transform
+      parent: 30
+      pos: 23.5,7.5
+  - uid: 23947
+    components:
+    - type: Transform
+      parent: 30
+      pos: -19.5,7.5
 - proto: d20Dice
   entities:
   - uid: 19470

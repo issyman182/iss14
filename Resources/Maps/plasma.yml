@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/04/2026 22:44:49
-  entityCount: 27226
+  entityCount: 27241
 maps:
 - 1
 grids:
@@ -2909,6 +2909,18 @@ entities:
           -2,-22:
             0: 4369
         chunkSize: 4
+- proto: ATM
+  entities:
+  - uid: 27229
+    components:
+    - type: Transform
+      parent: 2
+      pos: -32.5,21.5
+  - uid: 27231
+    components:
+    - type: Transform
+      parent: 2
+      pos: -40.5,-12.5
 - proto: AccordionInstrument
   entities:
   - uid: 25884
@@ -19235,12 +19247,6 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -54.5,4.5
-  - uid: 3859
-    components:
-    - type: Transform
-      parent: 2
-      rot: 1.5707963267948966 rad
-      pos: -52.5,-55.5
 - proto: BaseComputerAiAccess
   entities:
   - uid: 12335
@@ -51912,6 +51918,18 @@ entities:
     - type: Transform
       parent: 2
       pos: -133.5,-47.5
+- proto: CashRegister
+  entities:
+  - uid: 27232
+    components:
+    - type: Transform
+      parent: 2
+      pos: -70.5,-37.5
+  - uid: 27233
+    components:
+    - type: Transform
+      parent: 2
+      pos: -56.5,-29.5
 - proto: Catwalk
   entities:
   - uid: 15
@@ -59601,6 +59619,13 @@ entities:
     - type: Transform
       parent: 2
       pos: -85.48848,-41.319702
+- proto: ChipExchanger
+  entities:
+  - uid: 27230
+    components:
+    - type: Transform
+      parent: 2
+      pos: -31.5,21.5
 - proto: ChunkEntity
   entities:
   - uid: 27161
@@ -72798,6 +72823,14 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: -37.5,-42.5
+- proto: ComputerPeerReview
+  entities:
+  - uid: 27242
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -52.5,-55.5
 - proto: ComputerPowerMonitoring
   entities:
   - uid: 843
@@ -74572,6 +74605,65 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -67.5,-26.5
+- proto: FineTerminal
+  entities:
+  - uid: 27234
+    components:
+    - type: Transform
+      parent: 2
+      pos: -88.5,-34.5
+- proto: SlotMachine
+  entities:
+  - uid: 27227
+    components:
+    - type: Transform
+      parent: 2
+      pos: -27.5,21.5
+  - uid: 27228
+    components:
+    - type: Transform
+      parent: 2
+      pos: -26.5,21.5
+- proto: SlotMachineHighRoller
+  entities:
+  - uid: 27237
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -67.5,-4.5
+- proto: TaskBoard
+  entities:
+  - uid: 27235
+    components:
+    - type: Transform
+      parent: 2
+      pos: -90.5,-34.5
+  - uid: 27236
+    components:
+    - type: Transform
+      parent: 2
+      pos: -100.5,16.5
+  - uid: 27238
+    components:
+    - type: Transform
+      parent: 2
+      pos: -107.5,-12.5
+  - uid: 27239
+    components:
+    - type: Transform
+      parent: 2
+      pos: -28.5,-41.5
+  - uid: 27240
+    components:
+    - type: Transform
+      parent: 2
+      pos: -118.5,-43.5
+  - uid: 27241
+    components:
+    - type: Transform
+      parent: 2
+      pos: -65.5,-18.5
 - proto: d2DiceTricked
   entities:
   - uid: 25662

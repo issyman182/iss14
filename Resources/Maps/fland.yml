@@ -15832,6 +15832,18 @@ entities:
     - type: ExplosionAirtightGrid
     - type: TileHistory
       chunkHistory: {}
+- proto: ATM
+  entities:
+  - uid: 37919
+    components:
+    - type: Transform
+      parent: 13329
+      pos: -1.5,15.5
+  - uid: 37921
+    components:
+    - type: Transform
+      parent: 13329
+      pos: 66.5,40.5
 - proto: AcousticGuitarInstrument
   entities:
   - uid: 13351
@@ -28426,18 +28438,6 @@ entities:
     - type: Transform
       pos: 63.5,-57.5
       parent: 13329
-- proto: ATM
-  entities:
-  - uid: 37922
-    components:
-    - type: Transform
-      parent: 13329
-      pos: 32.5,23.5
-  - uid: 37917
-    components:
-    - type: Transform
-      parent: 13329
-      pos: -25.5,58.5
 - proto: AtmosDeviceFanDirectional
   entities:
   - uid: 1203
@@ -91128,16 +91128,16 @@ entities:
       parent: 13329
 - proto: CashRegister
   entities:
-  - uid: 37924
+  - uid: 37922
     components:
     - type: Transform
       parent: 13329
-      pos: -6.5,27.5
+      pos: -25.5,30.5
   - uid: 37923
     components:
     - type: Transform
       parent: 13329
-      pos: 77.5,43.5
+      pos: -9.5,18.5
 - proto: Catwalk
   entities:
   - uid: 1381
@@ -100833,11 +100833,11 @@ entities:
       parent: 13329
 - proto: ChipExchanger
   entities:
-  - uid: 37918
+  - uid: 37920
     components:
     - type: Transform
       parent: 13329
-      pos: -24.5,57.5
+      pos: -1.5,16.5
 - proto: Cigar
   entities:
   - uid: 1295
@@ -105591,6 +105591,67 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 84.5,-12.5
       parent: 13329
+- proto: FineTerminal
+  entities:
+  - uid: 37924
+    components:
+    - type: Transform
+      parent: 13329
+      pos: 34.5,7.5
+- proto: SlotMachine
+  entities:
+  - uid: 37917
+    components:
+    - type: Transform
+      parent: 13329
+      rot: 1.5707963267948966 rad
+      pos: -1.5,23.5
+  - uid: 37918
+    components:
+    - type: Transform
+      parent: 13329
+      rot: 1.5707963267948966 rad
+      pos: -1.5,24.5
+- proto: SlotMachineHighRoller
+  entities:
+  - uid: 37927
+    components:
+    - type: Transform
+      parent: 13329
+      rot: 1.5707963267948966 rad
+      pos: -5.5,-26.5
+- proto: TaskBoard
+  entities:
+  - uid: 37925
+    components:
+    - type: Transform
+      parent: 13329
+      pos: 42.5,7.5
+  - uid: 37926
+    components:
+    - type: Transform
+      parent: 13329
+      pos: -1.5,-21.5
+  - uid: 37928
+    components:
+    - type: Transform
+      parent: 13329
+      pos: 74.5,-0.5
+  - uid: 37929
+    components:
+    - type: Transform
+      parent: 13329
+      pos: 10.5,63.5
+  - uid: 37930
+    components:
+    - type: Transform
+      parent: 13329
+      pos: 32.5,-48.5
+  - uid: 37931
+    components:
+    - type: Transform
+      parent: 13329
+      pos: -10.5,31.5
 - proto: computerBodyScanner
   entities:
   - uid: 13336
@@ -120260,13 +120321,6 @@ entities:
     - type: Transform
       pos: 11.5,-14.5
       parent: 13329
-- proto: FineTerminal
-  entities:
-  - uid: 37925
-    components:
-    - type: Transform
-      parent: 13329
-      pos: 31.5,16.5
 - proto: FireAlarm
   entities:
   - uid: 658
@@ -196288,25 +196342,6 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 40.5,59.5
       parent: 13329
-- proto: SlotMachine
-  entities:
-  - uid: 37920
-    components:
-    - type: Transform
-      parent: 13329
-      pos: -24.5,53.5
-  - uid: 37919
-    components:
-    - type: Transform
-      parent: 13329
-      pos: -24.5,56.5
-- proto: SlotMachineHighRoller
-  entities:
-  - uid: 37921
-    components:
-    - type: Transform
-      parent: 13329
-      pos: -27.5,57.5
 - proto: SmallLight
   entities:
   - uid: 5419
@@ -208648,48 +208683,6 @@ entities:
     - type: Transform
       pos: 38.5,29.5
       parent: 13329
-- proto: TaskBoard
-  entities:
-  - uid: 37927
-    components:
-    - type: Transform
-      parent: 13329
-      pos: 33.5,21.5
-- proto: TaskBoardCargo
-  entities:
-  - uid: 37928
-    components:
-    - type: Transform
-      parent: 13329
-      pos: 9.5,-11.5
-- proto: TaskBoardEngineering
-  entities:
-  - uid: 37929
-    components:
-    - type: Transform
-      parent: 13329
-      pos: 81.5,56.5
-- proto: TaskBoardMedical
-  entities:
-  - uid: 37930
-    components:
-    - type: Transform
-      parent: 13329
-      pos: 79.5,-11.5
-- proto: TaskBoardScience
-  entities:
-  - uid: 37931
-    components:
-    - type: Transform
-      parent: 13329
-      pos: 7.5,68.5
-- proto: TaskBoardSecurity
-  entities:
-  - uid: 37926
-    components:
-    - type: Transform
-      parent: 13329
-      pos: 42.5,-27.5
 - proto: TegCenter
   entities:
   - uid: 24280

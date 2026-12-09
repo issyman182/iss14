@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/04/2026 23:05:00
-  entityCount: 25550
+  entityCount: 25565
 maps:
 - 1
 grids:
@@ -2936,6 +2936,18 @@ entities:
           2,27:
             0: 3626
         chunkSize: 4
+- proto: ATM
+  entities:
+  - uid: 25553
+    components:
+    - type: Transform
+      parent: 2
+      pos: 70.5,102.5
+  - uid: 25555
+    components:
+    - type: Transform
+      parent: 2
+      pos: 76.5,86.5
 - proto: AcousticGuitarInstrument
   entities:
   - uid: 3
@@ -45520,6 +45532,18 @@ entities:
     - type: Transform
       parent: 2
       pos: 73.284874,20.270233
+- proto: CashRegister
+  entities:
+  - uid: 25556
+    components:
+    - type: Transform
+      parent: 2
+      pos: 56.5,96.5
+  - uid: 25557
+    components:
+    - type: Transform
+      parent: 2
+      pos: 68.5,88.5
 - proto: Catwalk
   entities:
   - uid: 524
@@ -54199,6 +54223,13 @@ entities:
     - type: Transform
       parent: 2
       pos: 45.5,100.5
+- proto: ChipExchanger
+  entities:
+  - uid: 25554
+    components:
+    - type: Transform
+      parent: 2
+      pos: 70.5,103.5
 - proto: ChopSticks
   entities:
   - uid: 8853
@@ -68784,6 +68815,65 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 62.5,108.5
+- proto: FineTerminal
+  entities:
+  - uid: 25558
+    components:
+    - type: Transform
+      parent: 2
+      pos: 104.5,104.5
+- proto: SlotMachine
+  entities:
+  - uid: 25551
+    components:
+    - type: Transform
+      parent: 2
+      pos: 65.5,95.5
+  - uid: 25552
+    components:
+    - type: Transform
+      parent: 2
+      pos: 66.5,95.5
+- proto: SlotMachineHighRoller
+  entities:
+  - uid: 25561
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 73.5,31.5
+- proto: TaskBoard
+  entities:
+  - uid: 25559
+    components:
+    - type: Transform
+      parent: 2
+      pos: 107.5,102.5
+  - uid: 25560
+    components:
+    - type: Transform
+      parent: 2
+      pos: 71.5,28.5
+  - uid: 25562
+    components:
+    - type: Transform
+      parent: 2
+      pos: 54.5,26.5
+  - uid: 25563
+    components:
+    - type: Transform
+      parent: 2
+      pos: 107.5,57.5
+  - uid: 25564
+    components:
+    - type: Transform
+      parent: 2
+      pos: 107.5,71.5
+  - uid: 25565
+    components:
+    - type: Transform
+      parent: 2
+      pos: 48.5,82.5
 - proto: d6Dice
   entities:
   - uid: 9702

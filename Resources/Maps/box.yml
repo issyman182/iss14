@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/01/2026 13:55:00
-  entityCount: 28889
+  entityCount: 28904
 maps:
 - 780
 grids:
@@ -3563,6 +3563,18 @@ entities:
     - type: ChunkContainer
       chunkEntities: []
     - type: GridSplitNode
+- proto: ATM
+  entities:
+  - uid: 28892
+    components:
+    - type: Transform
+      parent: 8364
+      pos: 20.5,-12.5
+  - uid: 28894
+    components:
+    - type: Transform
+      parent: 8364
+      pos: -15.5,-21.5
 - proto: AcousticGuitarInstrument
   entities:
   - uid: 19976
@@ -56539,6 +56551,18 @@ entities:
     - type: Transform
       parent: 8364
       pos: -8.5,-14.5
+- proto: CashRegister
+  entities:
+  - uid: 28895
+    components:
+    - type: Transform
+      parent: 8364
+      pos: 28.5,-4.5
+  - uid: 28896
+    components:
+    - type: Transform
+      parent: 8364
+      pos: 35.5,-10.5
 - proto: Catwalk
   entities:
   - uid: 17
@@ -62253,6 +62277,13 @@ entities:
     - type: Transform
       parent: 8364
       pos: 57.5,15.5
+- proto: ChipExchanger
+  entities:
+  - uid: 28893
+    components:
+    - type: Transform
+      parent: 8364
+      pos: 21.5,-12.5
 - proto: ChunkEntity
   entities:
   - uid: 26839
@@ -80333,6 +80364,65 @@ entities:
       parent: 8364
       rot: 3.141592653589793 rad
       pos: 10.5,22.5
+- proto: FineTerminal
+  entities:
+  - uid: 28897
+    components:
+    - type: Transform
+      parent: 8364
+      pos: -6.5,47.5
+- proto: SlotMachine
+  entities:
+  - uid: 28890
+    components:
+    - type: Transform
+      parent: 8364
+      pos: 26.5,-12.5
+  - uid: 28891
+    components:
+    - type: Transform
+      parent: 8364
+      pos: 27.5,-12.5
+- proto: SlotMachineHighRoller
+  entities:
+  - uid: 28900
+    components:
+    - type: Transform
+      parent: 8364
+      rot: 1.5707963267948966 rad
+      pos: -28.5,-31.5
+- proto: TaskBoard
+  entities:
+  - uid: 28898
+    components:
+    - type: Transform
+      parent: 8364
+      pos: 2.5,47.5
+  - uid: 28899
+    components:
+    - type: Transform
+      parent: 8364
+      pos: -28.5,-22.5
+  - uid: 28901
+    components:
+    - type: Transform
+      parent: 8364
+      pos: 0.5,-54.5
+  - uid: 28902
+    components:
+    - type: Transform
+      parent: 8364
+      pos: 42.5,-22.5
+  - uid: 28903
+    components:
+    - type: Transform
+      parent: 8364
+      pos: 74.5,-22.5
+  - uid: 28904
+    components:
+    - type: Transform
+      parent: 8364
+      pos: 30.5,-12.5
 - proto: d20Dice
   entities:
   - uid: 6522

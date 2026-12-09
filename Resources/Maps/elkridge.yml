@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/04/2026 22:02:58
-  entityCount: 18721
+  entityCount: 18737
 maps:
 - 1
 grids:
@@ -2217,6 +2217,18 @@ entities:
           -13,2:
             2: 4369
         chunkSize: 4
+- proto: ATM
+  entities:
+  - uid: 18724
+    components:
+    - type: Transform
+      parent: 2
+      pos: -14.5,-21.5
+  - uid: 18726
+    components:
+    - type: Transform
+      parent: 2
+      pos: -30.5,-15.5
 - proto: AcousticGuitarInstrument
   entities:
   - uid: 3
@@ -36409,6 +36421,18 @@ entities:
     - type: Transform
       parent: 2
       pos: 13.83231,6.7838364
+- proto: CashRegister
+  entities:
+  - uid: 18727
+    components:
+    - type: Transform
+      parent: 2
+      pos: -1.5,-5.5
+  - uid: 18728
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.5,-0.5
 - proto: Catwalk
   entities:
   - uid: 6325
@@ -42216,6 +42240,13 @@ entities:
     - type: Transform
       parent: 2
       pos: 28.5,10.5
+- proto: ChipExchanger
+  entities:
+  - uid: 18725
+    components:
+    - type: Transform
+      parent: 2
+      pos: -14.5,-20.5
 - proto: ChunkEntity
   entities:
   - uid: 18672
@@ -58629,6 +58660,14 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 31.5,21.5
+- proto: ComputerPeerReview
+  entities:
+  - uid: 18737
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -19.5,-26.5
 - proto: ComputerPowerMonitoring
   entities:
   - uid: 7763
@@ -59788,6 +59827,67 @@ entities:
     - type: Transform
       parent: 2
       pos: -13.486183,14.181927
+- proto: FineTerminal
+  entities:
+  - uid: 18729
+    components:
+    - type: Transform
+      parent: 2
+      pos: -0.5,-12.5
+- proto: SlotMachine
+  entities:
+  - uid: 18722
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -16.5,-25.5
+  - uid: 18723
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -16.5,-24.5
+- proto: SlotMachineHighRoller
+  entities:
+  - uid: 18732
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -28.5,-8.5
+- proto: TaskBoard
+  entities:
+  - uid: 18730
+    components:
+    - type: Transform
+      parent: 2
+      pos: 8.5,-12.5
+  - uid: 18731
+    components:
+    - type: Transform
+      parent: 2
+      pos: 12.5,33.5
+  - uid: 18733
+    components:
+    - type: Transform
+      parent: 2
+      pos: 24.5,-5.5
+  - uid: 18734
+    components:
+    - type: Transform
+      parent: 2
+      pos: 30.5,19.5
+  - uid: 18735
+    components:
+    - type: Transform
+      parent: 2
+      pos: -10.5,16.5
+  - uid: 18736
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,6.5
 - proto: d6Dice
   entities:
   - uid: 7942

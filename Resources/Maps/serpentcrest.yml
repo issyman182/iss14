@@ -7675,6 +7675,18 @@ entities:
     - type: ExplosionAirtightGrid
     - type: TileHistory
       chunkHistory: {}
+- proto: ATM
+  entities:
+  - uid: 29077
+    components:
+    - type: Transform
+      parent: 2
+      pos: 17.5,1.5
+  - uid: 29079
+    components:
+    - type: Transform
+      parent: 2
+      pos: 33.5,36.5
 - proto: AcousticGuitarInstrument
   entities:
   - uid: 6092
@@ -16066,18 +16078,6 @@ entities:
     - type: Transform
       pos: -9.708774,73.47897
       parent: 2
-- proto: ATM
-  entities:
-  - uid: 29080
-    components:
-    - type: Transform
-      parent: 2
-      pos: -17.5,41.5
-  - uid: 29075
-    components:
-    - type: Transform
-      parent: 2
-      pos: -43.5,-13.5
 - proto: AtmosDeviceFanDirectional
   entities:
   - uid: 441
@@ -58106,16 +58106,16 @@ entities:
       parent: 2
 - proto: CashRegister
   entities:
-  - uid: 29082
+  - uid: 29080
     components:
     - type: Transform
       parent: 2
-      pos: 6.5,-13.5
+      pos: 18.5,-4.5
   - uid: 29081
     components:
     - type: Transform
       parent: 2
-      pos: -4.5,54.5
+      pos: 10.5,-10.5
 - proto: Catwalk
   entities:
   - uid: 87
@@ -69939,11 +69939,11 @@ entities:
           Piercing: 0
 - proto: ChipExchanger
   entities:
-  - uid: 29076
+  - uid: 29078
     components:
     - type: Transform
       parent: 2
-      pos: -39.5,-9.5
+      pos: 18.5,1.5
 - proto: ChopSticks
   entities:
   - uid: 4654
@@ -73631,6 +73631,65 @@ entities:
       rot: 3.141592653589793 rad
       pos: -47.5,3.5
       parent: 2
+- proto: FineTerminal
+  entities:
+  - uid: 29082
+    components:
+    - type: Transform
+      parent: 2
+      pos: -11.5,1.5
+- proto: SlotMachine
+  entities:
+  - uid: 29075
+    components:
+    - type: Transform
+      parent: 2
+      pos: 20.5,1.5
+  - uid: 29076
+    components:
+    - type: Transform
+      parent: 2
+      pos: 21.5,1.5
+- proto: SlotMachineHighRoller
+  entities:
+  - uid: 29085
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 62.5,-26.5
+- proto: TaskBoard
+  entities:
+  - uid: 29083
+    components:
+    - type: Transform
+      parent: 2
+      pos: -0.5,15.5
+  - uid: 29084
+    components:
+    - type: Transform
+      parent: 2
+      pos: 56.5,-15.5
+  - uid: 29086
+    components:
+    - type: Transform
+      parent: 2
+      pos: -52.5,13.5
+  - uid: 29087
+    components:
+    - type: Transform
+      parent: 2
+      pos: 16.5,-39.5
+  - uid: 29088
+    components:
+    - type: Transform
+      parent: 2
+      pos: 50.5,12.5
+  - uid: 29089
+    components:
+    - type: Transform
+      parent: 2
+      pos: 21.5,45.5
 - proto: computerBodyScanner
   entities:
   - uid: 3294
@@ -84370,13 +84429,6 @@ entities:
     - type: Transform
       pos: 1.5953732,52.5
       parent: 2
-- proto: FineTerminal
-  entities:
-  - uid: 29083
-    components:
-    - type: Transform
-      parent: 2
-      pos: -5.5,5.5
 - proto: FireAxeCabinetFilled
   entities:
   - uid: 7746
@@ -152338,25 +152390,6 @@ entities:
     - type: Transform
       pos: -39.56589,-19.64216
       parent: 2
-- proto: SlotMachine
-  entities:
-  - uid: 29078
-    components:
-    - type: Transform
-      parent: 2
-      pos: -43.5,-14.5
-  - uid: 29077
-    components:
-    - type: Transform
-      parent: 2
-      pos: -44.5,-13.5
-- proto: SlotMachineHighRoller
-  entities:
-  - uid: 29079
-    components:
-    - type: Transform
-      parent: 2
-      pos: -39.5,-8.5
 - proto: SmartFridge
   entities:
   - uid: 22119
@@ -162484,48 +162517,6 @@ entities:
     - type: Transform
       pos: 3.5,19.5
       parent: 2
-- proto: TaskBoard
-  entities:
-  - uid: 29085
-    components:
-    - type: Transform
-      parent: 2
-      pos: -12.5,43.5
-- proto: TaskBoardCargo
-  entities:
-  - uid: 29086
-    components:
-    - type: Transform
-      parent: 2
-      pos: 49.5,-15.5
-- proto: TaskBoardEngineering
-  entities:
-  - uid: 29087
-    components:
-    - type: Transform
-      parent: 2
-      pos: 48.5,-13.5
-- proto: TaskBoardMedical
-  entities:
-  - uid: 29088
-    components:
-    - type: Transform
-      parent: 2
-      pos: -56.5,3.5
-- proto: TaskBoardScience
-  entities:
-  - uid: 29089
-    components:
-    - type: Transform
-      parent: 2
-      pos: 12.5,-48.5
-- proto: TaskBoardSecurity
-  entities:
-  - uid: 29084
-    components:
-    - type: Transform
-      parent: 2
-      pos: -13.5,47.5
 - proto: TegCenter
   entities:
   - uid: 27067

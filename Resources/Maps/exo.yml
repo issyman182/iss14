@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/01/2026 02:18:30
-  entityCount: 20126
+  entityCount: 20140
 maps:
 - 1
 grids:
@@ -2512,6 +2512,18 @@ entities:
       - 18406
       - 18409
     - type: GridSplitNode
+- proto: ATM
+  entities:
+  - uid: 20220
+    components:
+    - type: Transform
+      parent: 2
+      pos: 10.5,-68.5
+  - uid: 20222
+    components:
+    - type: Transform
+      parent: 2
+      pos: 23.5,-62.5
 - proto: ActionStethoscope
   entities:
   - uid: 6661
@@ -36599,6 +36611,13 @@ entities:
       parent: 2
       rot: 0.08726646259971647 rad
       pos: 54.526653,-42.457447
+- proto: CashRegister
+  entities:
+  - uid: 20223
+    components:
+    - type: Transform
+      parent: 2
+      pos: 35.5,-45.5
 - proto: Catwalk
   entities:
   - uid: 488
@@ -39569,6 +39588,13 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: 27.466145,-45.479877
+- proto: ChipExchanger
+  entities:
+  - uid: 20221
+    components:
+    - type: Transform
+      parent: 2
+      pos: 10.5,-67.5
 - proto: ChunkEntity
   entities:
   - uid: 17527
@@ -48329,6 +48355,14 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: -53.5,-41.5
+- proto: ComputerPeerReview
+  entities:
+  - uid: 20232
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -0.5,-68.5
 - proto: ComputerPowerMonitoring
   entities:
   - uid: 3647
@@ -49727,6 +49761,65 @@ entities:
     - type: Transform
       parent: 2
       pos: 67.5,-46.5
+- proto: FineTerminal
+  entities:
+  - uid: 20224
+    components:
+    - type: Transform
+      parent: 2
+      pos: 64.5,-39.5
+- proto: SlotMachine
+  entities:
+  - uid: 20218
+    components:
+    - type: Transform
+      parent: 2
+      pos: 5.5,-65.5
+  - uid: 20219
+    components:
+    - type: Transform
+      parent: 2
+      pos: 6.5,-65.5
+- proto: SlotMachineHighRoller
+  entities:
+  - uid: 20227
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 17.5,-94.5
+- proto: TaskBoard
+  entities:
+  - uid: 20225
+    components:
+    - type: Transform
+      parent: 2
+      pos: 64.5,-40.5
+  - uid: 20226
+    components:
+    - type: Transform
+      parent: 2
+      pos: 9.5,-97.5
+  - uid: 20228
+    components:
+    - type: Transform
+      parent: 2
+      pos: -19.5,-66.5
+  - uid: 20229
+    components:
+    - type: Transform
+      parent: 2
+      pos: 19.5,-22.5
+  - uid: 20230
+    components:
+    - type: Transform
+      parent: 2
+      pos: -18.5,-19.5
+  - uid: 20231
+    components:
+    - type: Transform
+      parent: 2
+      pos: 34.5,-39.5
 - proto: d2Dice
   entities:
   - uid: 3695
@@ -106204,11 +106297,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 0.5,-68.5
-  - uid: 2259
-    components:
-    - type: Transform
-      parent: 2
-      pos: -0.5,-68.5
   - uid: 2262
     components:
     - type: Transform
