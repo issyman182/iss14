@@ -2,6 +2,15 @@ Name: Changelog
 Order: 0
 Entries:
 - author: issyman182
+  version: iss14:1.15.0
+  time: '2026-12-09'
+  changes:
+  - message: The game menu (Esc) now has its own ISS Changelog button right below the regular changelog, so the fork's changes can be read without going back to the main menu.
+    type: Add
+  - message: The server is in sync with the current upstream Space Station 14 again (engine 298). Everything upstream changed since the last sync is listed in the regular changelog.
+    type: Tweak
+  id: 27
+- author: issyman182
   version: iss14:1.14.0
   time: '2026-10-02'
   changes:

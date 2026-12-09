@@ -2,6 +2,15 @@ Name: Maps
 Order: 2
 Entries:
 - author: issyman182
+  version: iss14:1.15.0
+  time: '2026-12-09'
+  changes:
+  - message: All station maps are back in sync with upstream and pick up the upstream map fixes. ATMs, cash registers, the chip exchanger, slot machines, the legal terminal, task boards and the Peer Review Console were placed again; on Bagel and Elkridge a task board and the slot machines moved a few tiles.
+    type: Tweak
+  - message: Gear and Hike, the two new upstream stations, come with the economy and casino devices as well.
+    type: Add
+  id: 4
+- author: issyman182
   version: iss14:1.8.3
   time: '2026-08-28'
   changes:

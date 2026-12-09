@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "trigger": "commit",
+  "adapter": "custom",
+  "customAdapter": "Docs/Changelog/iss-changelog-adapter.md",
+  "path": "Resources/IssChangelog",
+  "language": "en",
+  "audience": "players of the ISS14 server, reading the ISS Changelog window inside the game",
+  "ignore": ["Docs/**", "Tools/**", "Content.IntegrationTests/**", "Content.Tests/**", "Resources/Changelog/**"],
+  "notes": "Never write to Resources/Changelog: those are the upstream files. Fork entries only go to Resources/IssChangelog."
+}
