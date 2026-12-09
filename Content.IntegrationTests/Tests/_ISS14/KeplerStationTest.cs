@@ -54,6 +54,10 @@ public sealed class KeplerStationTest : GameTest
         server.CfgMan.SetCVar(CCVars.EmergencyShuttleEnabled, true);
         server.CfgMan.SetCVar(CCVars.GameDummyTicker, false);
         server.CfgMan.SetCVar(CCVars.GameMap, "Kepler");
+        // AtmosphereSystem's delta pressure job calls the server RNG from several worker threads at once. The pool
+        // seeds that RNG, and a seeded System.Random that loses such a race returns 0 forever, after which DeviceNet
+        // address generation never terminates. With Kepler's ~500 windows that happened in two of five runs.
+        server.CfgMan.SetCVar(CCVars.DeltaPressureDamage, false);
 
         await server.WaitPost(() => ticker.RestartRound());
         await pair.RunTicksSync(25);
@@ -235,6 +239,7 @@ public sealed class KeplerStationTest : GameTest
         TestContext.Out.WriteLine($"evac shuttle docked with {docked} airlocks");
         Assert.That(docked, Is.EqualTo(4), "the emergency shuttle docks with all four of its west side airlocks");
 
+        server.CfgMan.SetCVar(CCVars.DeltaPressureDamage, true);
         server.CfgMan.SetCVar(CCVars.GameMap, PoolManager.TestStation);
     }
 }

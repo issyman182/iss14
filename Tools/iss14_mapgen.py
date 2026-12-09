@@ -257,6 +257,8 @@ class PipeNet:
         return seen
 
 
+INTERCOM = {"Command": "Command", "Engineering": "Engineering", "Medical": "Medical", "Science": "Science",
+            "Security": "Security", "Service": "Service", "Supply": "Supply"}
 LIGHT_PROTOS = ("Poweredlight", "PoweredSmallLight", "PoweredLED", "PoweredDim", "PoweredWarm", "EmergencyLight")
 CAMERA = {"Command": "Command", "Engineering": "Engineering", "Medical": "Medical", "Science": "Science",
           "Security": "Security", "Service": "Service", "Supply": "Supply", "General": "General"}
@@ -286,9 +288,11 @@ class Gen:
         self.no_air = set()
         self.substations = []       # (tile, name)
         self.hv_root = None
-        self.disposal_units, self.disposal_edges, self.disposal_out = [], {}, None
+        self.disposal_units, self.disposal_out = [], None       # disposal_out: (outlet tile, direction)
         self.problems = []
         self.firelock_lines = []
+        self.after_doors = []       # callbacks that need the door entities (signal links)
+        self.door_ents = {}
         self._mv_trees = {}
         self._smes_tiles = set()
         self._hv_keepout = set()
@@ -410,6 +414,36 @@ class Gen:
         e = self.add(proto, wall[0], wall[1], into, comps, name, block=False)
         e.room = self.room_at.get(step(wall, into))
         return e
+
+    @staticmethod
+    def link(source, targets, ports):
+        """Signal links: `source` (button, lever, timer) drives `targets` through (source port, sink port) pairs."""
+        out = "    - type: DeviceLinkSource\n      linkedPorts:\n"
+        for t in targets:
+            out += f"        {t.uid}:\n" + "".join(f"        - - {a}\n          - {b}\n" for a, b in ports)
+        source.comps += out
+
+    def sign(self, proto, door, towards, comps=""):
+        """Hang something on the wall beside a door, on the side facing `towards` (N/E/S/W from the door)."""
+        for side in (turn(towards, 1), turn(towards, -1)):
+            for n in (1, 2):
+                w = step(door, side, n)
+                if self.walls.get(w) in ("wall", "rwall") and (w, towards) not in self.slots \
+                        and step(w, towards) in self.room_at:
+                    return self.mount(proto, w, towards, comps)
+        self.problems.append(f"no wall beside the door at {door} for {proto}")
+        return None
+
+    def _trims(self):
+        """A coloured line along the walls of rooms that ask for one (corridors by department)."""
+        for r in self.rooms:
+            if not r.trim:
+                continue
+            for t in r.tiles():
+                for d in DIRS:
+                    n = step(t, d)
+                    if n in self.walls or n in self.doors:
+                        self.decal(f"BrickTileWhiteLine{d}", t[0], t[1], r.trim)
 
     def decal(self, did, x, y, color=None, angle=None, z=0):
         self.decals[(did, color, angle, z)].append((x, y))
@@ -535,6 +569,10 @@ class Gen:
                 r.fire_ent = take("FireAlarm")
             if r.kind == "corridor" or (r.kind == "room" and r.area >= 70):
                 take("ExtinguisherCabinetFilled")
+            if r.kind == "corridor" and r.dept == "General":
+                take("IntercomCommon")
+            elif r.kind in ("room", "corridor") and r.area >= 40 and r.dept in INTERCOM:
+                take("Intercom" + INTERCOM[r.dept])
         self._lights(r, small)
         self._vents(r)
         if r.camera if r.camera is not None else (r.kind in ("room", "corridor") and r.area >= 12):
@@ -788,11 +826,8 @@ class Gen:
             for a, b in zip(path, path[1:]):
                 parent[a] = b
         self.disposal_parent = parent
-        self.disposal_out = (outlet, out_dir)
 
     def _disposal_ents(self):
-        if not self.disposal_out:
-            return
         parent = self.disposal_parent
         outlet, out_dir = self.disposal_out
         kids = defaultdict(list)
@@ -845,10 +880,17 @@ class Gen:
         for r in self.rooms:
             self.auto_room(r)
         self._door_ents()
+        for fn in self.after_doors:
+            fn()
         self._device_links()
+        if self.disposal_out:
+            self.disposal_units = [e for e in self.ents if e.proto == "DisposalUnit"]
+            self.disposal_tree(*self.disposal_out)
+            self._disposal_ents()
         self._power()
         self._pipes()
         self._markers()
+        self._trims()
 
     def _door_ents(self):
         for t, proto in self.doors.items():
@@ -863,7 +905,7 @@ class Gen:
             rooms = [self.room_at[step(t, d)] for d in sides]
             pick = sorted(rooms, key=lambda r: (r.kind != "corridor", r.kind == "maint"))
             self.floor[t] = pick[0].floor if pick and not external else "Plating"
-            self.add(proto, t[0], t[1], rot, name=name, block=False)
+            self.door_ents[t] = self.add(proto, t[0], t[1], rot, name=name, block=False)
             if firelock is None:
                 firelock = not external and any(r.kind == "corridor" for r in rooms) and "Maint" not in proto
             if firelock:
@@ -1109,8 +1151,6 @@ class Gen:
 
     # ---- output ---------------------------------------------------------------------------------------------
     def write(self, path):
-        self._mv_trees = dict(self._mv_trees)
-        self._disposal_ents()
         for t, w in self.walls.items():
             if w.startswith("window:"):
                 self.add("Grille", t[0], t[1], block=False)
