@@ -1070,7 +1070,7 @@
     solution: food
   - type: Bloodstream
     bloodReagent: Sugar # iss14: classic bloodstream has a single blood reagent (upstream: sugar, butter)
-    bloodMaxVolume: 60
+    bloodMaxVolume: 120
   - type: Solution
     solution:
       reagents:

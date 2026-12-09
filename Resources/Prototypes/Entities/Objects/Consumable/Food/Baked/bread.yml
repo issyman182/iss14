@@ -941,7 +941,7 @@
         Quantity: 25
   - type: Bloodstream
     bloodReagent: Nutriment # iss14: classic bloodstream has a single blood reagent (upstream: nutriment, protein, vitamin)
-    bloodMaxVolume: 60
+    bloodMaxVolume: 120
   - type: Sprite
     noRot: true
     drawdepth: Mobs

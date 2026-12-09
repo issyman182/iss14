@@ -52,7 +52,7 @@
     damageModifierSet: Slime
   - type: Bloodstream
     bloodReagent: Slime
-    bloodMaxVolume: 150
+    bloodMaxVolume: 300
     bloodlossDamage:
       types:
         Bloodloss:

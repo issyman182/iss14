@@ -83,7 +83,7 @@
         recursive: false
   - type: Bloodstream
     bloodReagent: Blood
-    bloodMaxVolume: 50
+    bloodMaxVolume: 100
   - type: Respirator
     damage:
       types:
@@ -264,7 +264,7 @@
     damageModifierSet: Zombie
   - type: Bloodstream
     bloodReagent: UnstableMutagen
-    bloodMaxVolume: 50
+    bloodMaxVolume: 100
   - type: Solution
     solution:
       reagents:

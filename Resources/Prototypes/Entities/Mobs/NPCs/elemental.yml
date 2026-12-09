@@ -349,7 +349,7 @@
       50: 0.4
   - type: Bloodstream
     bloodReagent: Water
-    bloodMaxVolume: 100
+    bloodMaxVolume: 200
   - type: StatusEffects
     allowed:
     - Electrocution
@@ -418,7 +418,7 @@
   components:
   - type: Bloodstream
     bloodReagent: Beer
-    bloodMaxVolume: 100
+    bloodMaxVolume: 200
   - type: PointLight
     color: "#cfa85f"
   - type: Sprite
@@ -436,7 +436,7 @@
   components:
   - type: Bloodstream
     bloodReagent: Pax
-    bloodMaxVolume: 100
+    bloodMaxVolume: 200
   - type: PointLight
     color: "#AAAAAA"
   - type: Sprite
@@ -457,7 +457,7 @@
   components:
   - type: Bloodstream
     bloodReagent: Nocturine
-    bloodMaxVolume: 100
+    bloodMaxVolume: 200
   - type: PointLight
     color: "#128e80"
   - type: Sprite
@@ -478,7 +478,7 @@
   components:
   - type: Bloodstream
     bloodReagent: THC
-    bloodMaxVolume: 100
+    bloodMaxVolume: 200
   - type: PointLight
     color: "#808080"
   - type: Sprite
@@ -496,7 +496,7 @@
   components:
   - type: Bloodstream
     bloodReagent: Bicaridine
-    bloodMaxVolume: 100
+    bloodMaxVolume: 200
   - type: PointLight
     color: "#ffaa00"
   - type: Sprite
@@ -514,7 +514,7 @@
   components:
   - type: Bloodstream
     bloodReagent: Toxin
-    bloodMaxVolume: 100
+    bloodMaxVolume: 200
   - type: PointLight
     color: "#cf3600"
   - type: Sprite
@@ -532,7 +532,7 @@
   components:
   - type: Bloodstream
     bloodReagent: Napalm
-    bloodMaxVolume: 100
+    bloodMaxVolume: 200
   - type: PointLight
     color: "#FA00AF"
   - type: Sprite
@@ -550,7 +550,7 @@
   components:
   - type: Bloodstream
     bloodReagent: Omnizine
-    bloodMaxVolume: 100
+    bloodMaxVolume: 200
   - type: PointLight
     color: "#fcf7f9"
   - type: Sprite
@@ -568,7 +568,7 @@
   components:
   - type: Bloodstream
     bloodReagent: MuteToxin
-    bloodMaxVolume: 100
+    bloodMaxVolume: 200
   - type: PointLight
     color: "#0f0f0f"
   - type: Sprite
@@ -586,7 +586,7 @@
   components:
   - type: Bloodstream
     bloodReagent: NorepinephricAcid
-    bloodMaxVolume: 100
+    bloodMaxVolume: 200
   - type: PointLight
     color: "#96a8b5"
   - type: Sprite
@@ -604,7 +604,7 @@
   components:
   - type: Bloodstream
     bloodReagent: Ephedrine
-    bloodMaxVolume: 100
+    bloodMaxVolume: 200
   - type: PointLight
     color: "#D2FFFA"
   - type: Sprite
@@ -622,7 +622,7 @@
   components:
   - type: Bloodstream
     bloodReagent: RobustHarvest
-    bloodMaxVolume: 100
+    bloodMaxVolume: 200
   - type: PointLight
     color: "#3e901c"
   - type: Sprite

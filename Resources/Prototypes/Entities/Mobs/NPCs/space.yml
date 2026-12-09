@@ -40,7 +40,7 @@
   - type: MovementAlwaysTouching
   - type: Bloodstream
     bloodReagent: Cryoxadone
-    bloodMaxVolume: 300
+    bloodMaxVolume: 600
   - type: CombatMode
   - type: Temperature
   - type: TemperatureDamage
@@ -237,7 +237,7 @@
       prob: 0.5
   - type: Bloodstream
     bloodReagent: Cryoxadone
-    bloodMaxVolume: 250
+    bloodMaxVolume: 500
   - type: Fixtures
     fixtures:
       fix1:
@@ -352,7 +352,7 @@
         prob: 0.3
     - type: Bloodstream
       bloodReagent: Cryoxadone
-      bloodMaxVolume: 200
+      bloodMaxVolume: 400
     - type: Fixtures
       fixtures:
         fix1:
@@ -626,7 +626,7 @@
     combatToggleAction: ActionCombatModeToggleOff
   - type: Bloodstream
     bloodReagent: Cryoxadone
-    bloodMaxVolume: 30
+    bloodMaxVolume: 60
   - type: CanEscapeInventory
   - type: MobPrice
     price: 50

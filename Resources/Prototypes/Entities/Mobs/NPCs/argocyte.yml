@@ -18,7 +18,7 @@
     accent: xeno
   - type: Bloodstream
     bloodReagent: FerrochromicAcid
-    bloodMaxVolume: 75
+    bloodMaxVolume: 150
     bloodlossDamage:
       types:
         Bloodloss:

@@ -54,7 +54,7 @@
     baseSprintSpeed : 2.00
   - type: Bloodstream
     bloodReagent: Blood
-    bloodMaxVolume: 350
+    bloodMaxVolume: 700
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -412,7 +412,7 @@
     count: 1
   - type: Bloodstream
     bloodReagent: Blood
-    bloodMaxVolume: 200
+    bloodMaxVolume: 400
   - type: NpcFactionMember
     factions:
     - SimpleHostile

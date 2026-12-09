@@ -51,7 +51,7 @@
     flavorKind: station-event-random-sentience-flavor-organic
   - type: Bloodstream
     bloodReagent: Blood
-    bloodMaxVolume: 50
+    bloodMaxVolume: 100
   - type: ReplacementAccent
     accent: mouse
   - type: MeleeWeapon
@@ -138,7 +138,7 @@
     accent: crab
   - type: Bloodstream
     bloodReagent: CopperBlood
-    bloodMaxVolume: 50
+    bloodMaxVolume: 100
   - type: Tag
     tags:
     - VimPilot
@@ -191,7 +191,7 @@
       path: /Audio/Animals/goose_honk.ogg
   - type: Bloodstream
     bloodReagent: Blood
-    bloodMaxVolume: 100
+    bloodMaxVolume: 200
   - type: NpcFactionMember
     factions:
     - Passive
@@ -234,7 +234,7 @@
       amount: 4
   - type: Bloodstream
     bloodReagent: Blood
-    bloodMaxVolume: 300
+    bloodMaxVolume: 600
     # if you fuck with the gorilla he will harambe you
   - type: MeleeWeapon
     soundHit:
@@ -420,7 +420,7 @@
       path: /Audio/Animals/lizard_happy.ogg
   - type: Bloodstream
     bloodReagent: Blood
-    bloodMaxVolume: 150
+    bloodMaxVolume: 300
   - type: Damageable
     damageModifierSet: Scale
   - type: Tag
@@ -473,7 +473,7 @@
     interactSuccessSpawn: EffectHearts
   - type: Bloodstream
     bloodReagent: Blood
-    bloodMaxVolume: 50
+    bloodMaxVolume: 100
 
 - type: entity
   name: frog
@@ -530,7 +530,7 @@
       path: /Audio/Animals/frog_ribbit.ogg
   - type: Bloodstream
     bloodReagent: Blood
-    bloodMaxVolume: 50
+    bloodMaxVolume: 100
   - type: Tag
     tags:
     - VimPilot
@@ -621,7 +621,7 @@
       path: /Audio/Animals/parrot_raught.ogg
   - type: Bloodstream
     bloodReagent: Blood
-    bloodMaxVolume: 50
+    bloodMaxVolume: 100
 
 - type: entity
   parent: MobParrotBase
@@ -808,7 +808,7 @@
     interactSuccessSpawn: EffectHearts
   - type: Bloodstream
     bloodReagent: Blood
-    bloodMaxVolume: 50
+    bloodMaxVolume: 100
   - type: Damageable
     damageModifierSet: Scale
 
@@ -996,7 +996,7 @@
       gender: epicene
   - type: Bloodstream
     bloodReagent: Blood
-    bloodMaxVolume: 100
+    bloodMaxVolume: 200
   - type: MeleeWeapon
     angle: 0
     animation: WeaponArcBite
@@ -1156,7 +1156,7 @@
       gender: epicene
   - type: Bloodstream
     bloodReagent: DemonsBlood
-    bloodMaxVolume: 150
+    bloodMaxVolume: 300
   - type: Damageable
     damageModifierSet: Infernal
   - type: Injurable
@@ -1577,7 +1577,7 @@
     templateId: pet
   - type: Bloodstream
     bloodReagent: Sap
-    bloodMaxVolume: 60
+    bloodMaxVolume: 120
   - type: DamageStateVisuals
     states:
       Alive:
@@ -1679,7 +1679,7 @@
       amount: 4
   - type: Bloodstream
     bloodReagent: Blood
-    bloodMaxVolume: 300
+    bloodMaxVolume: 600
     # Horns though
   - type: MeleeWeapon
     damage:

@@ -56,7 +56,7 @@
   - type: IgnoreSpiderWeb
   - type: Bloodstream
     bloodReagent: CopperBlood # iss14: bloodstream rollback
-    bloodMaxVolume: 150
+    bloodMaxVolume: 300
   - type: Speech
     speechVerb: Arachnid
     speechSounds: Arachnid

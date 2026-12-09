@@ -48,7 +48,7 @@
     - id: FoodMeat
   - type: Bloodstream
     bloodReagent: Blood
-    bloodMaxVolume: 100
+    bloodMaxVolume: 200
   - type: CombatMode
   - type: MeleeWeapon
     soundHit:
@@ -247,7 +247,7 @@
     - id: FoodMeat
   - type: Bloodstream
     bloodReagent: Blood
-    bloodMaxVolume: 100
+    bloodMaxVolume: 200
   - type: CombatMode
   - type: MeleeWeapon
     soundHit:

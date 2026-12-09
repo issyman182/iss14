@@ -28,7 +28,7 @@
     damageModifierSet: Cockroach
   - type: Bloodstream
     bloodReagent: InsectBlood
-    bloodMaxVolume: 20
+    bloodMaxVolume: 40
   - type: Item
     size: Tiny
   - type: Edible

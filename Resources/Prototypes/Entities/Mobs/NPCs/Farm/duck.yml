@@ -62,7 +62,7 @@
       path: /Audio/Animals/duck_quack_happy.ogg
   - type: Bloodstream
     bloodReagent: Blood
-    bloodMaxVolume: 100
+    bloodMaxVolume: 200
   - type: EntityProducerAction
     insufficientSatiationPopup: action-popup-lay-egg-too-hungry
     userPopup: action-popup-lay-egg-user

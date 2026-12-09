@@ -149,7 +149,7 @@
         state: alive
   - type: Bloodstream
     bloodReagent: JuiceTomato
-    bloodMaxVolume: 50
+    bloodMaxVolume: 100
   - type: DamageStateVisuals
     states:
       Alive:

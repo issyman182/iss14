@@ -72,7 +72,7 @@
         recursive: false
   - type: Bloodstream
     bloodReagent: Blood
-    bloodMaxVolume: 60
+    bloodMaxVolume: 120
   - type: Respirator
     damage:
       types:

@@ -14,7 +14,7 @@
       enum.SurgeryUIKey.Key:
         type: SurgeryBui
   - type: Bloodstream
-    bloodMaxVolume: 650
+    bloodMaxVolume: 1300
     bleedReductionAmount: 5 #goob
   - type: GhostRole
     allowMovement: true

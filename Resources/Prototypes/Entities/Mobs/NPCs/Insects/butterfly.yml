@@ -52,7 +52,7 @@
     size: Tiny
   - type: Bloodstream
     bloodReagent: InsectBlood
-    bloodMaxVolume: 0.1
+    bloodMaxVolume: 0.2
   - type: Solution
     solution:
       reagents:
