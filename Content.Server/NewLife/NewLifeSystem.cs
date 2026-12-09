@@ -71,6 +71,7 @@ public sealed partial class NewLifeSystem : EntitySystem
     private static readonly TimeSpan SyncInterval = TimeSpan.FromSeconds(1);
     private static readonly TimeSpan StragglerCooldown = TimeSpan.FromMinutes(1);
     private static readonly ProtoId<StartingGearPrototype> StragglerGear = "StragglerGear";
+    private static readonly HashSet<string> StragglerIgnoredSpecies = new() { "Vox" };
 
     public override void Initialize()
     {
@@ -269,6 +270,9 @@ public sealed partial class NewLifeSystem : EntitySystem
     {
         var session = args.SenderSession;
 
+        if (_gameTicker.RunLevel != GameRunLevel.InRound)
+            return;
+
         if (_stragglerCooldowns.TryGetValue(session.UserId, out var cooldownEnd)
             && _timing.CurTime < cooldownEnd)
         {
@@ -287,7 +291,8 @@ public sealed partial class NewLifeSystem : EntitySystem
 
         // Build the replacement entity before abandoning the old mind so a missing/invalid grid
         // cannot strand the player without a character.
-        var profile = HumanoidCharacterProfile.Random();
+        // The gear comes with an oxygen tank, which is poison for vox.
+        var profile = HumanoidCharacterProfile.Random(StragglerIgnoredSpecies);
         var mob = _stationSpawning.SpawnPlayerMob(spawnCoordinates, null, profile, null);
         _stationSpawning.EquipStartingGear(mob, StragglerGear);
         _stragglerCooldowns[session.UserId] = _timing.CurTime + StragglerCooldown;
@@ -305,11 +310,23 @@ public sealed partial class NewLifeSystem : EntitySystem
     {
         coordinates = EntityCoordinates.Invalid;
         var grids = new List<(EntityUid Grid, MapGridComponent Component, List<TileRef> Tiles)>();
+
+        // Only wrecks and debris floating around a station count. Grids on other maps (CentComm,
+        // antagonist outposts, expeditions) are not a place to drop a straggler.
+        var stationMaps = new HashSet<EntityUid>();
+        var stationQuery = EntityQueryEnumerator<StationMemberComponent, TransformComponent>();
+        while (stationQuery.MoveNext(out _, out _, out var stationXform))
+        {
+            if (stationXform.MapUid is { } stationMap)
+                stationMaps.Add(stationMap);
+        }
+
         var query = EntityQueryEnumerator<MapGridComponent, TransformComponent>();
 
         while (query.MoveNext(out var uid, out var grid, out var transform))
         {
-            if (transform.MapUid == null
+            if (transform.MapUid is not { } mapUid
+                || !stationMaps.Contains(mapUid)
                 || TerminatingOrDeleted(uid)
                 || HasComp<StationMemberComponent>(uid)
                 || HasComp<TradeStationComponent>(uid))

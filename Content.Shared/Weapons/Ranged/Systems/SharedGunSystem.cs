@@ -31,6 +31,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
+using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Serialization;
@@ -352,7 +353,8 @@ public abstract partial class SharedGunSystem : EntitySystem
         }
 
         // The server owns the roll so clients cannot desynchronise the firearm's jam state.
-        if (_netManager.IsServer && shots > 0 && Random.Prob(0.02f))
+        // Only a gun fired by a player can jam: turrets, ship guns and NPCs have nobody to clear the jam.
+        if (_netManager.IsServer && shots > 0 && user != gun.Owner && HasComp<ActorComponent>(user) && Random.Prob(0.02f))
         {
             gun.Comp.Jammed = true;
             gun.Comp.ClearingJam = false;

@@ -7,6 +7,12 @@ Entries:
   changes:
   - message: The game menu (Esc) now has its own ISS Changelog button right below the regular changelog, so the fork's changes can be read without going back to the main menu.
     type: Add
+  - message: Guns can jam. Every shot fired by a player has a 2% chance to jam the gun; alt-click it or use "Clear Jam" to clear it in 5 seconds. Turrets, ship guns and NPCs do not jam.
+    type: Add
+  - message: 'Stragglers: ghosts get a Straggler button. Confirming it gives up your old character and drops you as a random castaway with an EVA suit, mini jetpack, oxygen and a mass scanner on a wreck near the station - find your way back.'
+    type: Add
+  - message: 'New random event: the common cold. A crew member starts coughing, takes very minor poison damage and infects living crew within two tiles for 20 minutes. Ghosts, cyborgs and the AI are not affected.'
+    type: Add
   - message: The server is in sync with the current upstream Space Station 14 again (engine 298). Everything upstream changed since the last sync is listed in the regular changelog.
     type: Tweak
   id: 27
