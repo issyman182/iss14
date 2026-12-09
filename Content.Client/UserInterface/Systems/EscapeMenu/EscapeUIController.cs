@@ -23,6 +23,7 @@ public sealed partial class EscapeUIController : UIController, IOnStateEntered<G
     [Dependency] private IUriOpener _uri = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private ChangelogUIController _changelog = default!;
+    [Dependency] private IssChangelogUIController _issChangelog = default!; // iss14
     [Dependency] private InfoUIController _info = default!;
     [Dependency] private OptionsUIController _options = default!;
     [Dependency] private GuidebookUIController _guidebook = default!;
@@ -76,6 +77,13 @@ public sealed partial class EscapeUIController : UIController, IOnStateEntered<G
         {
             CloseEscapeWindow();
             _changelog.ToggleWindow();
+        };
+
+        // iss14: the fork's own changelog
+        _escapeWindow.IssChangelogButton.OnPressed += _ =>
+        {
+            CloseEscapeWindow();
+            _issChangelog.ToggleWindow();
         };
 
         _escapeWindow.RulesButton.OnPressed += _ =>
