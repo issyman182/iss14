@@ -13,7 +13,7 @@
   id: PartMonkey
   components:
   - type: Sprite
-    sprite: Mobs/Animals/monkey.rsi
+    sprite: Mobs/Animals/Ancestors/monkey.rsi
   - type: Extractable
     juiceSolution:
       reagents:

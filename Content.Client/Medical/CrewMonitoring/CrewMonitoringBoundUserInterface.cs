@@ -48,7 +48,7 @@ public sealed partial class CrewMonitoringBoundUserInterface : BoundUserInterfac
         {
             case CrewMonitoringState st:
                 EntMan.TryGetComponent<TransformComponent>(Owner, out var xform);
-                _menu?.ShowSensors(st.Sensors, Owner, xform?.Coordinates);
+                _menu?.ShowSensors(st.Sensors, Owner, st.StationUid, xform?.Coordinates);
                 break;
         }
     }

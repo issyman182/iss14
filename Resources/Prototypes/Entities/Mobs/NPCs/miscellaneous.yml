@@ -101,7 +101,7 @@
       Flammable: [ Touch ]
       Extinguish: [ Touch ]
     reactions:
-    - reagents: [ Water ]
+    - reagents: [ Water, Holywater ]
       methods: [ Touch ]
       effects:
       - !type:EvenHealthChange
@@ -141,10 +141,6 @@
   - type: HTN
     rootTask:
       task: KillerTomatoCompound
-  - type: NPCImprintingOnSpawnBehaviour
-    whitelist:
-      components:
-      - HumanoidAppearance # Shitmed: HumanoidAppearance no longer exists
   - type: Sprite
     sprite: Mobs/Demons/tomatokiller.rsi
     noRot: true

@@ -1,3 +1,4 @@
+using System.Linq;
 // Goobstation - MartialArts (ported from Goob-Station)
 using System.Diagnostics.CodeAnalysis;
 using Content.Goobstation.Common.MartialArts;
@@ -139,7 +140,7 @@ public abstract partial class SharedMartialArtsSystem
         if (ev.HitEntities.Count == 0)
             return;
 
-        var target = ev.HitEntities[0];
+        var target = ev.HitEntities.First();
         if (target == uid
             || !HasComp<MobStateComponent>(target)
             || !IsWeaponValid(uid, ev.Weapon, out _))

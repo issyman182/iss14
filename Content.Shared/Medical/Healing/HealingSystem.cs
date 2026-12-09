@@ -1,3 +1,4 @@
+using Content.Shared.FixedPoint;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
@@ -6,13 +7,11 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
-using Content.Shared.FixedPoint;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
-using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Stacks;
 using Robust.Shared.Audio.Systems;
@@ -42,9 +41,9 @@ public sealed partial class HealingSystem : EntitySystem
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedStackSystem _stacks = default!;
     [Dependency] private SharedInteractionSystem _interactionSystem = default!;
-    [Dependency] private MobThresholdSystem _mobThresholdSystem = default!;
     [Dependency] private SharedPopupSystem _popupSystem = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
+    [Dependency] private HealthSeveritySystem _severity = default!;
 
     // Shitmed Change
     [Dependency] private SharedBodySystem _bodySystem = default!;
@@ -148,7 +147,7 @@ public sealed partial class HealingSystem : EntitySystem
         }
         else
         {
-            PredictedQueueDel(args.Used.Value);
+            QueueDel(args.Used.Value);
         }
 
         if (target.Owner != args.User)
@@ -604,10 +603,7 @@ public sealed partial class HealingSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp1, ref ent.Comp2, false))
             return mod;
 
-        if (!_mobThresholdSystem.TryGetThresholdForState(ent, MobState.Critical, out var amount, ent.Comp2))
-            return 1;
-
-        var percentDamage = (float)(_damageable.GetTotalDamage(ent) / amount);
+        var percentDamage = _severity.GetDamagePercent((ent.Owner, null, ent.Comp2, ent.Comp1), MobState.Alive);
         // Shitmed Change Start
         if (TryComp<ConsciousnessComponent>(ent.Owner, out var consciousness))
             percentDamage *= (float) (consciousness.Threshold / consciousness.Cap - consciousness.Consciousness);

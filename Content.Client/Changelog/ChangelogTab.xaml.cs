@@ -60,7 +60,7 @@ public sealed partial class ChangelogTab : Control
             else if (day == today.AddDays(-1))
                 dayNice = Loc.GetString("changelog-yesterday");
             else
-                dayNice = day.ToShortDateString();
+                dayNice = day.Date.ToString("yyyy-MM-dd");
 
             // Append the fork release version for this group, when one is recorded (e.g. "iss14:1.4.0").
             if (!string.IsNullOrWhiteSpace(version))

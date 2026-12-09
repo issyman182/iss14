@@ -119,9 +119,11 @@
   name: legal terminal crate
   description: A crate with a legal terminal flatpack inside. Justice, now self-service.
   components:
-  - type: StorageFill
-    contents:
-    - id: FineTerminalFlatpack
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: FineTerminalFlatpack
 
 - type: entity
   parent: Paper

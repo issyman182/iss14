@@ -7,6 +7,7 @@ using Content.Server.Mind;
 using Content.Server.Roles.Jobs;
 using Content.Shared.Actions;
 using Content.Shared.CCVar;
+using Content.Shared.Chat;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
@@ -105,6 +106,7 @@ namespace Content.Server.Ghost
             SubscribeNetworkEvent<GhostnadoRequestEvent>(OnGhostnadoRequest);
             SubscribeNetworkEvent<WarpToRandomFollowedRequestEvent>(OnWarpToRandomFollowedRequest);
             SubscribeNetworkEvent<WarpToRandomRequestEvent>(OnWarpToRandomRequest);
+            SubscribeNetworkEvent<GhostChatWarpRequest>(OnGhostChatWarpRequest);
 
             SubscribeLocalEvent<GhostComponent, ToggleGhostHearingActionEvent>(OnGhostHearingAction);
             SubscribeLocalEvent<GhostComponent, InsertIntoEntityStorageAttemptEvent>(OnEntityStorageInsertAttempt);
@@ -188,7 +190,7 @@ namespace Content.Server.Ghost
             Dirty(uid, component);
         }
 
-        private void OnGhostShutdown(EntityUid uid, GhostComponent component, ComponentShutdown args)
+        private void OnGhostShutdown(EntityUid uid, GhostComponent component, ref ComponentShutdown args)
         {
             // Perf: If the entity is deleting itself, no reason to change these back.
             if (Terminating(uid))
@@ -270,6 +272,20 @@ namespace Content.Server.Ghost
 
             entity = sessionEntity;
             return true;
+        }
+
+        private void OnGhostChatWarpRequest(GhostChatWarpRequest msg, EntitySessionEventArgs args)
+        {
+            var warpEntity = msg.WarpEntity;
+            var warpTarget = GetEntity(warpEntity);
+
+            if (!CanGhostWarp(args.SenderSession, out var player))
+                return;
+
+            if (!CheckCanChatWarp(player, warpTarget))
+                return;
+
+            _follower.StartFollowingEntity(player, warpTarget);
         }
 
         private void OnGhostWarpsRequest(GhostWarpsRequestEvent msg, EntitySessionEventArgs args)

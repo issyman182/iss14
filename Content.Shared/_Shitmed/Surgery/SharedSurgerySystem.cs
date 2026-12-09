@@ -533,8 +533,8 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
         _allSurgeries.Clear();
         foreach (var entity in _prototypes.EnumeratePrototypes<EntityPrototype>())
-            if (entity.HasComponent<SurgeryComponent>()
-                && !entity.HasComponent<SurgeryDisabledComponent>()) // iss14: disabled surgeries aren't offered anywhere
+            if (entity.HasComp<SurgeryComponent>(_compFactory)
+                && !entity.HasComp<SurgeryDisabledComponent>(_compFactory)) // iss14: disabled surgeries aren't offered anywhere
                 _allSurgeries.Add(new EntProtoId(entity.ID));
     }
 }

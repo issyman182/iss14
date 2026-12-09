@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared.Alert;
+using Content.Shared.Body.Systems;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
@@ -29,6 +30,7 @@ public sealed partial class MobThresholdSystem : EntitySystem
     [Dependency] private WoundSystem _wound = default!; // Shitmed Change
     [Dependency] private SharedBodySystem _body = default!; // Shitmed Change
     [Dependency] private INetManager _net = default!; // Shitmed Change
+    [Dependency] private HealthSeveritySystem _severity = default!;
 
     public override void Initialize()
     {
@@ -37,7 +39,6 @@ public sealed partial class MobThresholdSystem : EntitySystem
 
         SubscribeLocalEvent<MobThresholdsComponent, ComponentShutdown>(MobThresholdShutdown);
         SubscribeLocalEvent<MobThresholdsComponent, ComponentStartup>(MobThresholdStartup);
-        SubscribeLocalEvent<MobThresholdsComponent, DamageChangedEvent>(OnDamaged);
         SubscribeLocalEvent<MobThresholdsComponent, MobStateChangedEvent>(OnThresholdsMobState);
         SubscribeLocalEvent<MobThresholdsComponent, WoundableIntegrityChangedOnBodyEvent>(OnWoundableDamage); // Shitmed Change
     }
@@ -446,17 +447,10 @@ public sealed partial class MobThresholdSystem : EntitySystem
                 return;
             }
 
-            if (TryGetNextState(target, currentMobState, out var nextState, threshold) &&
-                TryGetPercentageForState(target, nextState.Value, CheckVitalDamage(target, damageable), out var percentage)) // Goobstation
-            {
-                percentage = FixedPoint2.Clamp(percentage.Value, 0, 1);
-
-                severity = (short) MathF.Round(
-                    MathHelper.Lerp(
-                        _alerts.GetMinSeverity(currentAlert),
-                        _alerts.GetMaxSeverity(currentAlert),
-                        percentage.Value.Float()));
-            }
+            // iss14: upstream's HealthSeveritySystem, which uses the Goobstation vital damage here.
+            severity = (short)(_severity.GetDamageSeverity(target,
+                currentMobState,
+                _alerts.GetSeverityRange(currentAlert)) + _alerts.GetMinSeverity(currentAlert));
             _alerts.ShowAlert(target, currentAlert, severity);
         }
         else
@@ -465,20 +459,21 @@ public sealed partial class MobThresholdSystem : EntitySystem
         }
     }
 
-    private void OnDamaged(EntityUid target, MobThresholdsComponent thresholds, DamageChangedEvent args)
+    [SubscribeLocalEvent]
+    private void OnDamaged(Entity<MobThresholdsComponent> ent, ref DamageChangedEvent args)
     {
-        if (!TryComp<MobStateComponent>(target, out var mobState))
+        if (!TryComp<MobStateComponent>(ent, out var mobState))
             return;
 
-        CheckThresholds(target, mobState, thresholds, args.Damageable, args.Origin);
+        CheckThresholds(ent, mobState, ent.Comp, args.Damageable, args.Origin);
 
         if (_net.IsServer) // Shitmed Change
-            RaiseNetworkEvent(new MobThresholdChecked(GetNetEntity(target)), target);
+            RaiseNetworkEvent(new MobThresholdChecked(GetNetEntity(ent.Owner)), ent.Owner);
 
         var checkedEv = new MobThresholdsChecked(); // iss14
-        RaiseLocalEvent(target, ref checkedEv);
+        RaiseLocalEvent(ent.Owner, ref checkedEv);
 
-        UpdateAlerts(target, mobState.CurrentState, thresholds, args.Damageable);
+        UpdateAlerts(ent, mobState.CurrentState, ent.Comp, args.Damageable);
     }
 
     // Shitmed Change Start
@@ -509,7 +504,7 @@ public sealed partial class MobThresholdSystem : EntitySystem
         UpdateAllEffects((target, thresholds, mobState, damageable), mobState.CurrentState);
     }
 
-    private void MobThresholdShutdown(EntityUid target, MobThresholdsComponent component, ComponentShutdown args)
+    private void MobThresholdShutdown(EntityUid target, MobThresholdsComponent component, ref ComponentShutdown args)
     {
         if (component.TriggersAlerts)
             _alerts.ClearAlertCategory(target, component.HealthAlertCategory);

@@ -94,15 +94,13 @@ public sealed partial class CargoSystem
         }
 
         var orderId = args.OrderId;
-        var order = orderDatabase.Orders[ent.Comp.Account].Find(o => orderId == o.OrderId && !o.Approved);
+        var order = orderDatabase.Orders.Find(o => orderId == o.OrderId && !o.Approved);
         if (order == null)
             return;
 
+        // The order stays in the database: once approved, upstream's delivery loop sends it out.
         if (TryPayPrivately(ent, player, order, station.Value, orderDatabase))
-        {
-            orderDatabase.Orders[ent.Comp.Account].Remove(order);
-            UpdateOrders(station.Value);
-        }
+            DeliverPrivateOrder(station.Value, orderDatabase);
     }
 
     /// <summary>
@@ -130,19 +128,30 @@ public sealed partial class CargoSystem
             return;
 
         var requester = args.Requester.Length > 0 ? args.Requester : _identity.GetIdentityShortInfo(player, ent.Owner) ?? string.Empty;
-        var order = new CargoOrderData(GenerateOrderId(orderDatabase), product.ID, args.Amount, requester, args.Reason, ent.Comp.Account);
+        var order = new CargoOrderData(GenerateOrderId(orderDatabase), product.ID, args.Amount, requester, args.Reason, ent.Comp.Account, ent.Comp.AnnouncementChannel);
 
         if (!TryPayPrivately(ent, player, order, station.Value, orderDatabase))
             return;
 
+        orderDatabase.Orders.Add(order);
+        DeliverPrivateOrder(station.Value, orderDatabase);
+
         _adminLogger.Add(LogType.Action, LogImpact.Low,
             $"{ToPrettyString(player):user} placed private order [orderId:{order.OrderId}, quantity:{order.OrderQuantity}, product:{order.Product}, requester:{order.Requester}, reason:{order.Reason}]");
-        UpdateOrders(station.Value);
+    }
+
+    /// <summary>Hands freshly approved private orders to the delivery loop and refreshes the consoles.</summary>
+    private void DeliverPrivateOrder(EntityUid station, StationCargoOrderDatabaseComponent orderDatabase)
+    {
+        // Prevent unnecessary close checks
+        orderDatabase.NextOrderCheck = Timing.CurTime + orderDatabase.OrderCheckDelay;
+        TryDeliverAllUndeliveredOrders((station, orderDatabase));
+        UpdateOrders(station);
     }
 
     /// <summary>
     /// Approves <paramref name="order"/> paid from the player's own bank account (ID card they carry, fingerprint
-    /// policy as everywhere else) and sends it on its way. The caller removes it from any request list.
+    /// policy as everywhere else) and marks it approved. The caller hands it to the delivery loop.
     /// </summary>
     private bool TryPayPrivately(Entity<CargoOrderConsoleComponent> ent, EntityUid player, CargoOrderData order, EntityUid station, StationCargoOrderDatabaseComponent orderDatabase)
     {
@@ -172,7 +181,7 @@ public sealed partial class CargoSystem
 
         var error = EconomyPaymentError.None;
         if (!_idCardSystem.TryFindIdCard(player, out var card)
-            || !_economy.TryGetCardPayer(card, player, out var payer, out error))
+            || !_economy.TryGetCardPayer(card.Value, player, out var payer, out error))
         {
             _popup.PopupCursor(error == EconomyPaymentError.None
                 ? Loc.GetString("cargo-console-private-no-card")
@@ -213,26 +222,7 @@ public sealed partial class CargoSystem
         order.ApprovingConsole = GetNetEntity(ent.Owner);
         order.Approved = true;
 
-        var ev = new FulfillCargoOrderEvent((station, stationData), order);
-        RaiseLocalEvent(ref ev);
-        ev.FulfillmentEntity ??= station;
-
-        if (!ev.Handled)
-        {
-            ev.FulfillmentEntity = TryFulfillOrder((station, stationData), order.Account, order, orderDatabase);
-
-            if (ev.FulfillmentEntity == null)
-            {
-                _popup.PopupCursor(Loc.GetString("cargo-console-unfulfilled"), player);
-                PlayDenySound(ent);
-                order.Approver = null;
-                order.ApprovingConsole = null;
-                order.Approved = false;
-                return false;
-            }
-        }
-
-        // Charge only once the order is actually on its way. Private money leaves the station economy (CentComm sells).
+        // Private money leaves the station economy (CentComm sells).
         if (!_economy.TryCharge(payer, cost,
                 $"private cargo order #{order.OrderId}: {order.OrderQuantity}x {order.Product} by {order.Requester}", out error))
         {
@@ -255,7 +245,8 @@ public sealed partial class CargoSystem
                 ("orderAmount", order.OrderQuantity),
                 ("approver", order.Approver ?? string.Empty),
                 ("cost", cost));
-            _radio.SendRadioMessage(ent.Owner, message, account.RadioChannel, ent.Owner, escapeMarkup: false);
+            if (account.RadioChannel != null)
+                _radio.SendRadioMessage(ent.Owner, message, account.RadioChannel.Value, ent.Owner, escapeMarkup: false);
             if (CargoOrderConsoleComponent.BaseAnnouncementChannel != account.RadioChannel)
                 _radio.SendRadioMessage(ent.Owner, message, CargoOrderConsoleComponent.BaseAnnouncementChannel, ent.Owner, escapeMarkup: false);
         }

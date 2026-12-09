@@ -839,7 +839,7 @@ public sealed partial class CashRegisterSystem : EntitySystem
             if (ent.Comp.Bill == null)
                 Deny(ent, args.User, Loc.GetString("cash-register-no-bill"));
             else
-                PayWithCard(ent, args.User, card);
+                PayWithCard(ent, args.User, card.Value);
             return;
         }
 
@@ -898,7 +898,7 @@ public sealed partial class CashRegisterSystem : EntitySystem
             return;
         }
 
-        PayWithCard(ent, args.Actor, card);
+        PayWithCard(ent, args.Actor, card.Value);
     }
 
     private void PayWithCard(Entity<CashRegisterComponent> ent, EntityUid user, EntityUid card)

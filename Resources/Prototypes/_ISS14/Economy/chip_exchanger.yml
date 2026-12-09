@@ -78,6 +78,8 @@
   name: chip exchanger crate
   description: A crate with a chip exchanger flatpack inside. Turn your spesos into gambling tokens.
   components:
-  - type: StorageFill
-    contents:
-    - id: ChipExchangerFlatpack
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ChipExchangerFlatpack

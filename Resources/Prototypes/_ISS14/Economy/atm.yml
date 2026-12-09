@@ -118,6 +118,8 @@
   name: ATM crate
   description: A crate with an ATM flatpack inside. Capitalism, now self-service.
   components:
-  - type: StorageFill
-    contents:
-    - id: ATMFlatpack
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ATMFlatpack

@@ -11,7 +11,7 @@
   description: A dummy monkey meant to be used in character setup.
   components:
   - type: Icon
-    sprite: Mobs/Animals/monkey.rsi
+    sprite: Mobs/Animals/Ancestors/monkey.rsi
     state: full
   - type: Appearance
   - type: HumanoidAppearance
@@ -32,7 +32,7 @@
   description: A dummy kobold meant to be used in character setup.
   components:
   - type: Icon
-    sprite: Mobs/Animals/kobold.rsi
+    sprite: Mobs/Animals/Ancestors/kobold.rsi
     state: full
   - type: Appearance
   - type: HumanoidAppearance

@@ -13,7 +13,7 @@
   id: PartKobold
   components:
   - type: Sprite
-    sprite: Mobs/Animals/kobold.rsi
+    sprite: Mobs/Animals/Ancestors/kobold.rsi
   - type: Extractable
     juiceSolution:
       reagents:

@@ -66,7 +66,7 @@ public sealed partial class IdPermissionsCommand : LocalizedCommands
             return;
         }
 
-        Open(idCard.Owner, admin);
+        Open(idCard.Value.Owner, admin);
     }
 
     private void Open(EntityUid idCard, Robust.Shared.Player.ICommonSession admin)

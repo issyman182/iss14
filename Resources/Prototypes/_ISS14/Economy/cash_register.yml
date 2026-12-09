@@ -185,6 +185,8 @@
   name: cash register crate
   description: A crate with a cash register flatpack inside. Unpack it with a multitool, move it with a wrench.
   components:
-  - type: StorageFill
-    contents:
-    - id: CashRegisterFlatpack
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: CashRegisterFlatpack

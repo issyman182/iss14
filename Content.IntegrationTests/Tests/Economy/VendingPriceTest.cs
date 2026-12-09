@@ -40,8 +40,11 @@ public sealed class VendingPriceTest : InteractionTest
 
 - type: vendingMachineInventory
   id: EconomyTestVendingInventory
-  startingInventory:
-    {ItemProto}: 5
+  categories:
+  - name: vending-machine-category-all
+    icon: {{ entity: {ItemProto} }}
+    startingInventory:
+      {ItemProto}: 5
 
 - type: entity
   id: {VendorProto}

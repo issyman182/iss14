@@ -1,3 +1,4 @@
+using System.Linq;
 // Goobstation - Grab (ported from Goob-Station)
 using Content.Goobstation.Common.Grab;
 using Content.Goobstation.Shared.GrabIntent;
@@ -81,7 +82,7 @@ public sealed partial class GrabbingItemSystem : EntitySystem
         if (!TryComp(args.User, out PullerComponent? puller))
             return;
 
-        var hitEntity = args.HitEntities[0];
+        var hitEntity = args.HitEntities.First();
 
         if (puller.Pulling != null)
         {

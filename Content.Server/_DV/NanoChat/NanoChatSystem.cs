@@ -1,3 +1,4 @@
+using Content.Shared.Kitchen.Components;
 // SPDX-FileCopyrightText: 2024 Milon <milonpl.git@proton.me>
 // SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 // SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>

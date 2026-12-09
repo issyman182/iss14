@@ -90,3 +90,5 @@ trait-lobotomized-desc = At some point someone put a drill to your skull, and yo
 # iss14: ported from Trauma-Station
 trait-swedish-name = Swedish
 trait-swedish-desc = A horrible mutation originating from the distant past. Makes you speak like a real svede.
+trait-blink-dyspraxia-name = Blink Dyspraxia
+trait-blink-dyspraxia-desc = Your eyelids lack coordination. Blinking requires conscious effort, and sometimes your eyes just refuse to sync up.

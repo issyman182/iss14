@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "https://github.com/tgstation/tgstation/blob/8024397cc81c5f47f74cf4279e35728487d0a1a7/icons/mob/human_parts.dmi for acting as a base, modified by PixelTheKermit (github) for SS14",
+  "copyright": "https://github.com/tgstation/tgstation/blob/8024397cc81c5f47f74cf4279e35728487d0a1a7/icons/mob/human_parts.dmi for acting as a base, modified by PixelTheKermit (github) for SS14. eyelid* by qrwas (GitHub).",
   "size": {
     "x": 32,
     "y": 32
@@ -72,6 +72,38 @@
     },
     {
       "name": "template",
+      "directions": 4
+    },
+    {
+      "name": "eyelid-left-1",
+      "directions": 4
+    },
+    {
+      "name": "eyelid-left-2",
+      "directions": 4
+    },
+    {
+      "name": "eyelid-left-3",
+      "directions": 4
+    },
+    {
+      "name": "eyelid-left-4",
+      "directions": 4
+    },
+    {
+      "name": "eyelid-right-1",
+      "directions": 4
+    },
+    {
+      "name": "eyelid-right-2",
+      "directions": 4
+    },
+    {
+      "name": "eyelid-right-3",
+      "directions": 4
+    },
+    {
+      "name": "eyelid-right-4",
       "directions": 4
     }
   ]

@@ -4,9 +4,11 @@
   name: slot machine crate
   description: A crate with a slot machine inside, everything you need to start your own gambling addiction!
   components:
-  - type: StorageFill
-    contents:
-    - id: SlotMachineFlatpack
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: SlotMachineFlatpack
 
 - type: entity
   id: CrateCoinFlipper
@@ -14,9 +16,11 @@
   name: coin flipper crate
   description: A crate with a coin flipper inside, 50/50 odds are good!
   components:
-  - type: StorageFill
-    contents:
-    - id: CoinFlipperFlatPack
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: CoinFlipperFlatPack
 
 - type: entity
   id: CrateClawMachine
@@ -24,6 +28,8 @@
   name: claw machine crate
   description: A crate with a claw machine inside, plushies included with every purchase!
   components:
-  - type: StorageFill
-    contents:
-    - id: ClawMachineFlatPack
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClawMachineFlatPack

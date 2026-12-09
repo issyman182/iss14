@@ -190,3 +190,5 @@
     - type: RatvarianLanguage
     # iss14: upstream removed ClumsyComponent in favour of status effects, which cannot
     # be attached to an organ. Lobotomy no longer grants clumsiness - needs reimplementing.
+
+# iss14: upstream's BlinkDyspraxia trait is left out - the classic humanoid body has no blinking eyes.

@@ -22,7 +22,7 @@ namespace Content.Server.Anomaly.Effects;
 public sealed partial class InnerBodyAnomalySystem : SharedInnerBodyAnomalySystem
 {
     [Dependency] private IAdminLogManager _adminLog = default!;
-    [Dependency] private AnomalySystem _anomaly = default!;
+    [Dependency] private ServerAnomalySystem _anomaly = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private BodySystem _body = default!;
     [Dependency] private IChatManager _chat = default!;
@@ -200,6 +200,9 @@ public sealed partial class InnerBodyAnomalySystem : SharedInnerBodyAnomalySyste
 
     private void OnCompShutdown(Entity<InnerBodyAnomalyComponent> ent, ref ComponentShutdown args)
     {
+        if (args.LifeStage >= EntityLifeStage.Terminating)
+            return;
+
         RemoveAnomalyFromBody(ent);
     }
 
@@ -211,7 +214,10 @@ public sealed partial class InnerBodyAnomalySystem : SharedInnerBodyAnomalySyste
         if (ProtoMan.Resolve(ent.Comp.InjectionProto, out var injectedAnom))
             EntityManager.RemoveComponents(ent, injectedAnom.Components);
 
-        _stun.TryUpdateParalyzeDuration(ent, TimeSpan.FromSeconds(ent.Comp.StunDuration));
+        // AnomalyShutdownEvent also reaches this and it's causing test implosion
+        // There's probably a better way to do this.
+        if (!TerminatingOrDeleted(ent))
+            _stun.TryUpdateParalyzeDuration(ent, TimeSpan.FromSeconds(ent.Comp.StunDuration));
 
         if (ent.Comp.EndMessage is not null &&
             _mind.TryGetMind(ent, out _, out var mindComponent) &&

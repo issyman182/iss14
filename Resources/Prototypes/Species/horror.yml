@@ -1,0 +1,97 @@
+# iss14: changeling horror form, ported from upstream to the classic (Shitmed) humanoid species format.
+# It needs to be a species so that the changeling can morph into it.
+- type: species
+  id: Horror
+  name: species-name-horror
+  roundStart: false
+  prototype: MobHorror
+  sprites: MobHorrorSprites
+  markingLimits: MobHorrorMarkingLimits
+  dollPrototype: MobHorrorDummy
+  skinColoration: HumanToned
+  defaultSkinTone: "#FFFFFFFF"
+
+- type: markingPoints # there will never be markings here
+  id: MobHorrorMarkingLimits
+  points: {}
+
+- type: speciesBaseSprites
+  id: MobHorrorSprites
+  sprites:
+    Head: MobHorrorHead
+    Chest: MobHorrorChest
+    LArm: MobHorrorLArm
+    RArm: MobHorrorRArm
+    LHand: MobHorrorLHand
+    RHand: MobHorrorRHand
+    LLeg: MobHorrorLLeg
+    RLeg: MobHorrorRLeg
+    LFoot: MobHorrorLFoot
+    RFoot: MobHorrorRFoot
+    Eyes: MobHorrorEyes
+
+- type: humanoidBaseSprite
+  id: MobHorrorHead
+  baseSprite:
+    sprite: Mobs/Species/Horror/parts.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: MobHorrorChest
+  baseSprite:
+    sprite: Mobs/Species/Horror/parts.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: MobHorrorLArm
+  baseSprite:
+    sprite: Mobs/Species/Horror/parts.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: MobHorrorRArm
+  baseSprite:
+    sprite: Mobs/Species/Horror/parts.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: MobHorrorLHand
+  baseSprite:
+    sprite: Mobs/Species/Horror/parts.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: MobHorrorRHand
+  baseSprite:
+    sprite: Mobs/Species/Horror/parts.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: MobHorrorLLeg
+  baseSprite:
+    sprite: Mobs/Species/Horror/parts.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: MobHorrorRLeg
+  baseSprite:
+    sprite: Mobs/Species/Horror/parts.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: MobHorrorLFoot
+  baseSprite:
+    sprite: Mobs/Species/Horror/parts.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: MobHorrorRFoot
+  baseSprite:
+    sprite: Mobs/Species/Horror/parts.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: MobHorrorEyes
+  baseSprite:
+    sprite: Mobs/Species/Horror/parts.rsi
+    state: eyes
