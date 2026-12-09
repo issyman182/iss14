@@ -1,411 +1,573 @@
 #!/usr/bin/env python3
-"""iss14: places economy / casino devices on station maps.
+"""iss14: places the economy / casino devices on station maps.
 
-Text-based: reads a map yaml, builds a tile + entity occupancy index of the main grid, finds free floor tiles next
-to anchor entities (bar vendor, records console, cargo consoles ...) and appends new entities with fresh uids.
-Never touches existing entities. Run with --dry to only print the plan.
+    python Tools/iss14_place_devices.py [--write] [--preview DIR] Resources/Maps/packed.yml ...
+
+Without --write nothing is changed: the plan is printed (and drawn with --preview). The tool owns its devices: every
+run removes the ones it placed before and places the full set again, so it can be re-run after an upstream map
+update. A map whose devices already match the plan is left untouched.
+
+Every position has to pass hard rules (see Placer.floor_ok); a device that finds no such tile is NOT placed and is
+reported instead. Single positions can be pinned in Tools/iss14_placements.json:
+
+    { "packed": { "atm_hop": [39, 27], "board_medical": [12, -3, "N"], "register_kitchen": null } }
+
+[x, y] or [x, y, facing] pins a slot to a tile (facing N/E/S/W, default: away from the wall), null leaves it out.
+
+Slots: slot_1 slot_2 slot_highroller atm_casino chip_exchanger atm_hop register_bar register_kitchen fine_terminal
+       board_service board_cargo board_engineering board_medical board_science board_security service_console
 """
-import base64, math, re, struct, sys
-from collections import defaultdict
+import json, math, os, sys
 
-CHUNK = 16
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from iss14_maplib import MapFile, ProtoDB, Grid, N4, RING
 
-# Prototype name prefixes that do NOT block a tile: under-floor / wall-mounted / floor-flush infrastructure.
-PASSABLE = ("CableApcExtension", "CableMV", "CableHV", "CableTerminal", "GasPipe", "GasPort", "GasVent", "GasPassiveVent",
-            "GasScrubber", "GasDualPort", "Catwalk", "Carpet", "Poweredlight", "PoweredSmallLight", "PoweredLight",
-            "PoweredlightEmpty", "AlwaysPoweredLight", "LightTube", "APC", "Apc", "SurveillanceCamera", "Poster",
-            "Signs", "Sign", "AirAlarm", "FireAlarm", "ExtinguisherCabinet", "Intercom", "WarpPoint", "EmergencyLight",
-            "Sprinkler", "AtmosDeviceFan", "Wire", "DirtTile", "FloorDrain", "Mirror", "Painting", "Noticeboard",
-            "Clock", "TelecomServer", "StationMap", "NavMapBeacon", "DefaultStationBeacon", "DefibrillatorCabinet",
-            "DisposalPipe", "DisposalTrunk", "DisposalJunction", "DisposalBend", "DisposalTagger", "DisposalRouter",
-            "DisposalSignalRouter", "DisposalYJunction", "Railing", "ButtonFrame", "SignalButton", "LightSwitch",
-            "RandomPosters", "RandomPainting", "Puddle", "CrayonDecal", "AirSensor", "Doorbell", "AtmosFix", "Screen",
-            "WallmountTelescreen", "Telescreen", "SignalSwitch", "TwoWayLever")
+# Prototypes this tool owns on a map. Legacy ids are removed and come back as the current prototype.
+OWN = {"ATM", "ChipExchanger", "SlotMachine", "SlotMachineHighRoller", "CashRegister", "FineTerminal", "TaskBoard",
+       "TaskBoardCargo", "TaskBoardEngineering", "TaskBoardMedical", "TaskBoardScience", "TaskBoardSecurity",
+       "CashRegisterSecurity", "CashRegisterCargo", "CashRegisterMedical", "CashRegisterScience",
+       "CashRegisterEngineering"}
+SERVICE_CONSOLE = "ComputerCargoOrdersService"
+NOT_STATIONS = {"centcomm", "cloud"}     # cloud.yml is generated with its devices by iss14_gen_cloud.py
 
-WALLISH = ("Wall", "Window", "Grille", "Shutter", "Airlock", "Door", "Firelock", "Blast")
-DOORISH = ("Airlock", "Door", "Firelock", "Blast")
-
-
-def tile_of(pos):
-    x, y = pos
-    return (math.floor(x), math.floor(y))
+FACING = {(0, -1): 0.0, (1, 0): math.pi / 2, (0, 1): math.pi, (-1, 0): -math.pi / 2}   # facing vector -> rot
+FACING_NAME = {"S": (0, -1), "E": (1, 0), "N": (0, 1), "W": (-1, 0)}
+HEAD_SPAWNS = ("SpawnPointCaptain", "SpawnPointHeadOfPersonnel", "SpawnPointHeadOfSecurity", "SpawnPointChiefEngineer",
+               "SpawnPointChiefMedicalOfficer", "SpawnPointResearchDirector", "SpawnPointQuartermaster")
+LV_RANGE = 2        # tiles; ExtensionCableReceiver reaches 3, stay inside it
 
 
-class MapFile:
-    def __init__(self, path):
-        self.path = path
-        self.text = open(path, encoding="utf-8").read()
-        self.lines = self.text.split("\n")
-        self.grid = None
-        self.entities = []          # (proto, uid, (x,y), parent, line_index_of_uid, rot)
-        self.floor = set()          # tiles with a non-space tile on the main grid
-        self.max_uid = 0
-        self._parse()
+def add(t, d, n=1):
+    return (t[0] + d[0] * n, t[1] + d[1] * n)
 
-    # ---- parsing -------------------------------------------------------------------------------------------
-    def _parse(self):
-        m = re.search(r"^grids:\n- (\d+)", self.text, re.M)
-        self.grid = m.group(1)
-        self._parse_tiles()
-        proto = None
-        uid = None
-        uid_line = None
-        pos = None
-        parent = None
-        rot = None
-        in_transform = False
-        for i, line in enumerate(self.lines):
-            if line.startswith("- proto: "):
-                proto = line[9:].strip()
-                continue
-            if line.startswith("  - uid: "):
-                if uid is not None:
-                    self._add(proto, uid, pos, parent, uid_line, rot)
-                uid = int(line[9:])
-                self.max_uid = max(self.max_uid, uid)
-                uid_line = i
-                pos = parent = rot = None
-                in_transform = False
-                continue
-            if uid is None:
-                continue
-            if line.startswith("    - type: "):
-                in_transform = line.strip() == "- type: Transform"
-                continue
-            if in_transform:
-                s = line.strip()
-                if s.startswith("pos: "):
-                    x, y = s[5:].split(",")
-                    pos = (float(x), float(y))
-                elif s.startswith("parent: "):
-                    parent = s[8:].strip()
-                elif s.startswith("rot: "):
-                    rot = s[5:].strip()
-        if uid is not None:
-            self._add(proto, uid, pos, parent, uid_line, rot)
 
-    def _add(self, proto, uid, pos, parent, uid_line, rot):
-        self.entities.append((proto, uid, pos, parent, uid_line, rot))
+def dist(a, b):
+    return math.hypot(a[0] - b[0], a[1] - b[1])
 
-    def _parse_tiles(self):
-        # Only the main grid's chunk block.
-        start = self.text.index(f"  - uid: {self.grid}\n")
-        block_end = self.text.find("\n  - uid: ", start + 10)
-        block = self.text[start:block_end if block_end != -1 else None]
-        for m in re.finditer(r"ind: (-?\d+),(-?\d+)\n\s+tiles: ([A-Za-z0-9+/=]+)", block):
-            cx, cy = int(m.group(1)), int(m.group(2))
-            data = base64.b64decode(m.group(3))
-            n = len(data) // 7
-            for k in range(n):
-                tid = struct.unpack_from("<i", data, k * 7)[0]
-                if tid == 0:
-                    continue
-                x = k % CHUNK
-                y = k // CHUNK
-                self.floor.add((cx * CHUNK + x, cy * CHUNK + y))
 
-    # ---- queries -------------------------------------------------------------------------------------------
-    def index(self):
-        self.at = defaultdict(list)
-        for proto, uid, pos, parent, _, _ in self.entities:
-            if parent != self.grid or pos is None:
-                continue
-            self.at[tile_of(pos)].append(proto)
+class Placer:
+    def __init__(self, grid: Grid, log):
+        self.g = grid
+        self.log = log
+        self.taken = {}          # tile -> slot (floor devices placed in this run)
+        self.fronts = set()      # tiles that have to stay free in front of placed devices
+        self.tables_used = set()
+        self.result = []         # (slot, proto, tile, facing, extra yaml)
+        self._room_of = {}
+        self._rooms = []
+        self.by_proto = {}
+        for t, l in grid.at.items():
+            for k, e in l:
+                self.by_proto.setdefault(k.proto, []).append(t)
+        self.lv = set(self.by_proto.get("CableApcExtension", ()))
+        # everything a passenger reaches without an ID, from arrivals and the passenger spawns
+        # (stations split into parts, like Tram, have no walkable path between them)
+        self.public = grid.flood(self.tiles_of("SpawnPointLatejoin", "SpawnPointPassenger"))
+        # a part that is only reached by tram has neither: its bar counts if it opens into a big area
+        # (not a theatre backroom or an abandoned bar in maintenance)
+        for t in self.tiles_of("StoolBar"):
+            if t not in self.public and len(grid.flood([t], limit=200)) >= 200:
+                self.public |= grid.flood([t])
 
-    def find(self, proto):
-        return [(uid, pos) for p, uid, pos, parent, _, _ in self.entities if p == proto and parent == self.grid and pos]
+    # ---- lookups ----
+    def tiles_of(self, *protos, prefix=False):
+        out = []
+        for p, ts in self.by_proto.items():
+            if p in protos or prefix and p.startswith(protos):
+                out += ts
+        return out
 
-    def is_wallish(self, t):
-        return any(any(p.startswith(w) or w in p for w in WALLISH) for p in self.at.get(t, ()))
+    def room(self, t):
+        i = self._room_of.get(t)
+        if i is None:
+            r = self.g.room(t)
+            if not r:
+                return frozenset()
+            i = len(self._rooms)
+            self._rooms.append(frozenset(r))
+            for x in r:
+                self._room_of[x] = i
+        return self._rooms[i]
 
-    def is_door(self, t):
-        return any(any(d in p for d in DOORISH) for p in self.at.get(t, ()))
-
-    def blocked(self, t, allow_table=False):
-        if t not in self.floor:
-            return True
-        for p in self.at.get(t, ()):
-            if allow_table and p.startswith("Table"):
-                continue
-            if any(p.startswith(w) or w in p for w in WALLISH):
-                return True
-            if any(p.startswith(a) for a in PASSABLE):
-                continue
-            return True
-        return False
-
-    def has_table(self, t):
-        return any(p.startswith("Table") for p in self.at.get(t, ()))
-
-    MACHINE_ON_TABLE = ("Fax", "Kitchen", "Computer", "Vending", "Rack", "Microwave", "Reagent", "Chem", "Soda",
-                        "Beer", "Dispenser", "Drink" "Booze", "Juicer", "Grinder", "Cash", "Telephone", "Lathe",
-                        "Printer", "Monitor", "Jukebox", "Griddle", "Oven", "Hotplate", "Cabinet")
-
-    def table_free(self, t):
-        """A table tile that is not crowded: at most two small items and no machine on it."""
-        if not self.has_table(t):
-            return False
-        items = 0
-        for p in self.at.get(t, ()):
-            if p.startswith("Table"):
-                continue
-            if any(p.startswith(a) for a in PASSABLE):
-                continue
-            if any(p.startswith(m) for m in self.MACHINE_ON_TABLE):
-                return False
-            items += 1
-        return items <= 2
-
-    def lv_near(self, t, r=3):
-        for dx in range(-r, r + 1):
-            for dy in range(-r, r + 1):
-                for p in self.at.get((t[0] + dx, t[1] + dy), ()):
-                    if p == "CableApcExtension":
-                        return True
-        return False
-
-    def neighbors(self, t):
-        x, y = t
-        return [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
-
-    def score(self, t):
-        """Higher is better: against a wall, not in a doorway, powered, not in a corridor junction."""
-        s = 0
-        walls = sum(1 for n in self.neighbors(t) if self.is_wallish(n) and not self.is_door(n))
-        s += 3 if walls == 1 else (1 if walls == 2 else 0)
-        if any(self.is_door(n) for n in self.neighbors(t)):
-            s -= 6
-        for n in self.neighbors(t):
-            for nn in self.neighbors(n):
-                if self.is_door(nn):
-                    s -= 1
-        if self.lv_near(t):
-            s += 2
-        free = sum(1 for n in self.neighbors(t) if not self.blocked(n))
-        if free == 0:
-            s -= 10
-        return s
-
-    def room(self, origin, radius):
-        """Floor tiles reachable from the origin without passing doors or blocking furniture (same room)."""
-        start = tile_of(origin)
-        seen = {start}
-        frontier = [start]
+    def zone(self, seeds, focus, radius=20):
+        """Staff area around a department: reachable through its own (locked) doors, not through public,
+        maintenance or external ones."""
+        g = self.g
+        seen = set(s for s in seeds)
+        frontier = list(seen)
         while frontier:
             t = frontier.pop()
-            for n in self.neighbors(t):
-                if n in seen or abs(n[0] - start[0]) > radius or abs(n[1] - start[1]) > radius:
+            for d in N4:
+                n = add(t, d)
+                if n in seen or dist(n, focus) > radius or g.solid(n):
                     continue
-                if n not in self.floor or self.is_door(n) or self.is_wallish(n):
+                if g.has(n, "door") and not g.has(n, "table"):
+                    if any(k.door and (not k.locked or k.closed or "Maint" in k.proto or "External" in k.proto or
+                                       "Shuttle" in k.proto) for k, _ in g.at[n]):
+                        continue
+                elif not g.walkable(n):
                     continue
                 seen.add(n)
                 frontier.append(n)
         return seen
 
-    def free_near(self, origin, radius, taken, allow_table=False, want_table=False):
+    def room_has(self, room, *protos, prefix=False):
+        return sum(1 for t in self.tiles_of(*protos, prefix=prefix) if t in room)
+
+    def free(self, t):
+        """Open floor a person can use: nothing solid, no fence piece, nothing that spawns furniture."""
+        g = self.g
+        return g.walkable(t) and t not in self.taken and not g.has(t, "edge") and not g.has(t, "spawner")
+
+    def powered(self, t):
+        return any((t[0] + dx, t[1] + dy) in self.lv
+                   for dx in range(-LV_RANGE, LV_RANGE + 1) for dy in range(-LV_RANGE, LV_RANGE + 1))
+
+    # ---- the rules ----
+    def floor_ok(self, t, public=None, why=None):
+        """Facing vectors a floor device may have on this tile ([] = not allowed here)."""
+        g = self.g
+        if not str(g.tiles.get(t, "")).startswith("Floor") or t in self.taken or t in self.fronts:
+            return self._no(why, 'tile')
+        if not all(k.clear for k, _ in g.at.get(t, ())):                   # nothing else on the tile
+            return self._no(why, 'occupied')
+        if public is not None and (t in self.public) != public:
+            return self._no(why, 'access')
+        if not self.powered(t):
+            return self._no(why, 'power')
+        for d in N4:
+            n = add(t, d)
+            if g.has(n, "door") and not g.has(n, "table"):                 # never next to a door
+                return self._no(why, 'door')
+            if g.has(n, "mount_interactive"):                              # APC, air alarm, extinguisher ...
+                return self._no(why, 'mount')
+            if g.has(n, "table") and (g.has(n, "door") or g.has(n, "edge")):   # service hatch: keep it clear
+                return self._no(why, 'counter')
+            # do not wall in a neighbour: whatever stands there (machine, locker, table, chair, spawn point,
+            # things lying around) needs another free side
+            if n in self.taken or any(not (k.wall or k.window or k.clear or k.mount) for k, _ in g.at.get(n, ())):
+                if not g.solid(n) and not any(self.free(m) and m != t and not g.fenced(n, e)
+                                              for e in N4 for m in (add(n, e),)):
+                    return self._no(why, 'walls-in-neighbour')
+            if g.fenced(t, d):                                                 # a fence piece right at this tile
+                return self._no(why, 'fence')
+        # walking around it must stay possible without a detour: the free tiles around it stay connected
+        ring = [add(t, d) for d in RING]
+        open_ = [self.free(n) for n in ring]
+        if sum(open_) < 3:
+            return self._no(why, 'few-free')
+        runs = sum(1 for i in range(8) if open_[i] and not open_[i - 1])
+        # a diagonal tile only connects through its two straight neighbours
+        for i in (1, 3, 5, 7):
+            if open_[i] and not open_[i - 1] and not open_[(i + 1) % 8]:
+                return self._no(why, 'pocket')
+        if runs > 1:
+            return self._no(why, 'splits-path')
+        out = []
+        for d in N4:                                                       # d = towards the wall behind it
+            back, f1, f2 = add(t, d), add(t, d, -1), add(t, d, -2)
+            if not (g.has(back, "wall") or g.has(back, "window")) or not g.floor(back) and not g.at.get(back):
+                continue
+            if not self.free(f1) or not self.free(f2):                     # two free tiles in front
+                continue
+            out.append((-d[0], -d[1]))
+        # prefer a real wall over a window behind it
+        if not out:
+            return self._no(why, 'no-wall-or-front')
+        out.sort(key=lambda f: not g.has(add(t, f, -1), "wall"))
+        return out
+
+    @staticmethod
+    def _no(why, reason):
+        if why is not None:
+            why[reason] = why.get(reason, 0) + 1
+        return []
+
+    def counter_ok(self, t, staff):
+        """A free counter tile with staff on one side and a customer on the other. Returns the customer side."""
+        g = self.g
+        if t in self.tables_used or not self.powered(t):
+            return None
+        on = g.at.get(t, ())
+        if not any(k.table and k.proto.startswith("Table") for k, _ in on):
+            return None
+        # shutters and windoors over the counter are fine (a service hatch is where a register belongs), so are
+        # small things lying on the table or spawned there; machines on it (microwave, fax ...) are not
+        if any(not (k.table or k.clear or k.firelock or k.door or k.item or k.spawner) for k, _ in on):
+            return None
+        for d in N4:
+            a, b = add(t, d), add(t, d, -1)
+            if a in staff and g.walkable(a) and b not in staff and g.walkable(b):
+                return (-d[0], -d[1])
+        return None
+
+    # ---- placing ----
+    def put(self, slot, proto, t, facing, extra="", note=""):
+        self.taken[t] = slot
+        self.fronts.add(add(t, facing))
+        self.result.append((slot, proto, t, facing, extra))
+        self.log(f"  {slot:17s} {proto:26s} @ {t[0]},{t[1]} {note}")
+
+    def put_table(self, slot, proto, t, facing, note=""):
+        self.tables_used.add(t)
+        self.result.append((slot, proto, t, facing, ""))
+        self.log(f"  {slot:17s} {proto:26s} @ {t[0]},{t[1]} {note}")
+
+    def skip(self, slot, why):
+        self.log(f"  {slot:17s} NOT PLACED: {why}")
+        self.result.append((slot, None, None, None, why))
+
+    def cost(self, t, f, floor=None):
+        """Smaller is better: a real wall behind it, not showing its back to the viewer, on the room's own floor."""
+        c = 0 if self.g.has(add(t, f, -1), "wall") else 3
+        c += {(0, -1): 0, (1, 0): 1, (-1, 0): 1, (0, 1): 4}[f]
+        if floor and self.g.tiles.get(t) not in floor:
+            c += 8
+        return c
+
+    def best(self, tiles, focus, public=None, limit=14, floor=None):
+        """The allowed tile closest to the focus point."""
         best = None
-        best_s = -99
-        ox, oy = tile_of(origin)
-        room = self.room(origin, radius)
-        for dx in range(-radius, radius + 1):
-            for dy in range(-radius, radius + 1):
-                t = (ox + dx, oy + dy)
-                if t in taken or t not in room:
-                    continue
-                if want_table:
-                    if not self.table_free(t):
-                        continue
-                    s = -abs(dx) - abs(dy)
-                else:
-                    if self.blocked(t, allow_table):
-                        continue
-                    s = self.score(t) - 0.3 * (abs(dx) + abs(dy))
-                if s > best_s:
-                    best, best_s = t, s
-        return best
+        for t in tiles:
+            dd = dist(t, focus)
+            if dd > limit:
+                continue
+            for f in self.floor_ok(t, public):
+                score = dd + self.cost(t, f, floor)
+                if best is None or (score, t) < (best[0], best[1]):
+                    best = (score, t, f)
+        return best and (best[1], best[2])
 
-    # ---- writing -------------------------------------------------------------------------------------------
-    def add_entity(self, proto, tile, extra_yaml=""):
-        self.max_uid += 1
-        uid = self.max_uid
-        x, y = tile[0] + 0.5, tile[1] + 0.5
-        pos = f"{x:g},{y:g}" if x != int(x) else f"{x:.1f},{y:.1f}"
-        pos = f"{tile[0] + 0.5},{tile[1] + 0.5}"
-        entry = (f"  - uid: {uid}\n    components:\n    - type: Transform\n      parent: {self.grid}\n      pos: {pos}\n" + extra_yaml)
-        marker = f"- proto: {proto}\n  entities:\n"
-        idx = self.text.find("\n" + marker)
-        if idx == -1:
-            # insert a new proto block in alphabetical position among "- proto:" blocks (before the first that sorts after)
-            blocks = [(m.start(), m.group(1)) for m in re.finditer(r"^- proto: (\S+)$", self.text, re.M)]
-            insert_at = None
-            for start, name in blocks:
-                if name.lower() > proto.lower():
-                    insert_at = start
-                    break
-            block = marker + entry
-            if insert_at is None:
-                insert_at = self.text.index("\n", blocks[-1][0])  # fallback: after the last block start line
-                # find end of last block: next top-level key
-                m = re.search(r"^\S", self.text[blocks[-1][0] + 1:], re.M)
-                insert_at = blocks[-1][0] + 1 + (m.start() if m else len(self.text) - blocks[-1][0] - 1)
-            self.text = self.text[:insert_at] + block + self.text[insert_at:]
+    def row(self, tiles, focus, n, public=None, limit=14, floor=None):
+        """n allowed tiles side by side along one wall, closest to the focus."""
+        tiles = set(tiles)
+        best = None
+        for t in sorted(tiles):
+            if dist(t, focus) > limit:
+                continue
+            for f in self.floor_ok(t, public):
+                side = (abs(f[1]), abs(f[0]))
+                run = [add(t, side, i) for i in range(n)]
+                if not all(r in tiles for r in run):
+                    continue
+                placed, trial_fronts = [], []
+                ok = True
+                for r in run:                      # rules are re-checked with the earlier ones standing
+                    if f not in self.floor_ok(r, public):
+                        ok = False
+                        break
+                    self.taken[r] = "?"
+                    placed.append(r)
+                    if add(r, f) not in self.fronts:
+                        self.fronts.add(add(r, f))
+                        trial_fronts.append(add(r, f))
+                for r in placed:
+                    del self.taken[r]
+                for x in trial_fronts:
+                    self.fronts.discard(x)
+                if not ok:
+                    continue
+                score = sum(dist(r, focus) + self.cost(r, f, floor) for r in run) / n
+                if best is None or score < best[0]:
+                    best = (score, run, f)
+        return best and (best[1], best[2])
+
+
+def centroid(tiles):
+    return (sum(t[0] for t in tiles) / len(tiles), sum(t[1] for t in tiles) / len(tiles))
+
+
+def plan(mf: MapFile, db: ProtoDB, pins, log):
+    own = [e for e in mf.on_grid() if e.proto in OWN]
+    if own:
+        first_uid = min(e.uid for e in own)
+        for e in mf.on_grid():
+            if e.proto == SERVICE_CONSOLE and e.uid >= first_uid:
+                body = mf.text[e.start:e.end]
+                if body.count("- type: ") == 1 + body.count("- type: DeviceLinkSource"):
+                    own.append(e)
+    g = Grid(mf, db, ignore=own)
+    p = Placer(g, log)
+    pins = pins or {}
+
+    def pinned(slot, proto, extra=""):
+        if slot not in pins:
+            return False
+        v = pins[slot]
+        if v is None:
+            p.skip(slot, "left out in iss14_placements.json")
+            return True
+        t = (int(v[0]), int(v[1]))
+        fs = p.floor_ok(t)
+        f = FACING_NAME[v[2].upper()] if len(v) > 2 else (fs[0] if fs else (0, -1))
+        if g.has(t, "table"):
+            p.put_table(slot, proto, t, f, "(pinned)")
         else:
-            at = idx + 1 + len(marker)
-            self.text = self.text[:at] + entry + self.text[at:]
-        self.at[tile].append(proto)
-        self.entities.append((proto, uid, (tile[0] + 0.5, tile[1] + 0.5), self.grid, -1, None))
-        return uid
+            p.put(slot, proto, t, f, extra, "(pinned)" if fs else "(pinned, breaks the placement rules!)")
+        return True
 
-    def bump_count(self, n):
-        self.text = re.sub(r"^  entityCount: (\d+)$", lambda m: f"  entityCount: {int(m.group(1)) + n}", self.text, count=1, flags=re.M)
+    def one(slot, proto, tiles, focus, public=None, limit=14, extra="", note="", floor=None, more=()):
+        if pinned(slot, proto, extra):
+            return
+        if focus is None:
+            return p.skip(slot, "nothing on this map to place it next to")
+        got = p.best(tiles, focus, public, limit, floor)
+        for other in more:                      # wider areas, tried in order
+            got = got or p.best(other, focus, public, limit, floor)
+        if got is None:
+            why = {}
+            for t in tiles:
+                if dist(t, focus) <= limit:
+                    p.floor_ok(t, public, why)
+            top = ", ".join(f"{k} {v}" for k, v in sorted(why.items(), key=lambda kv: -kv[1])[:4])
+            return p.skip(slot, f"no tile near {int(focus[0])},{int(focus[1])} passes the rules ({top or 'no tiles'})")
+        p.put(slot, proto, got[0], got[1], extra, note)
 
-    def save(self):
-        open(self.path, "w", encoding="utf-8", newline="\n").write(self.text)
+    def area(focus, radius=14):
+        """Tiles of the room around a point (big open rooms and halls are cut to the radius)."""
+        t = (math.floor(focus[0]), math.floor(focus[1]))
+        return [x for x in p.room(t) if dist(x, focus) <= radius]
 
+    def office(room, avoid):
+        """A head's office (a big open room with the head's desk in it is not one) or a freezer."""
+        return len(room) <= 70 and p.room_has(room, *avoid) or p.room_has(room, "AtmosFix", prefix=True)
 
-def dist(a, b):
-    return abs(a[0] - b[0]) + abs(a[1] - b[1])
+    def department(spawns, anchors, avoid=HEAD_SPAWNS):
+        """(room tiles, focus) of the department's common room: where its regular staff spawns / works."""
+        best = None
+        seen = set()
+        for t in p.tiles_of(*spawns) + p.tiles_of(*anchors, prefix=True):
+            room = p.room(t)
+            if not room or id(room) in seen:
+                continue
+            seen.add(id(room))
+            if office(room, avoid):
+                continue
+            inside = [x for x in p.tiles_of(*anchors, prefix=True) if x in room]
+            staff = [x for x in p.tiles_of(*spawns) if x in room]
+            score = 6 * len(staff) + 3 * min(len(inside), 4)
+            if best is None or score > best[0]:
+                best = (score, staff or inside, centroid(staff or inside))
+        if best is None:
+            return None, None
+        return [t for t in p.zone(best[1], best[2]) if not office(p.room(t), avoid)], best[2]
 
+    # -- casino corner: two slot machines in a row, ATM and chip exchanger next to each other, all public --
+    attractions = (p.tiles_of("SpaceVillainArcade", "BlockGameArcade", "RandomArcade", prefix=True) * 3 +
+                   p.tiles_of("VendingMachineGames") * 3 + p.tiles_of("StoolBar", "Jukebox") +
+                   p.tiles_of("VendingMachineBooze") * 2)
+    attractions = [t for t in attractions if p.room(t) & p.public]
+    casino = None
+    if attractions:
+        rooms = {}
+        for t in attractions:
+            rooms.setdefault(p.room(t), []).append(t)
+        ranked = sorted(rooms.items(), key=lambda kv: -len(kv[1]))
+        for wide in (False, True):              # the room itself first, then the public floor around it
+            for room, pts in ranked:
+                focus = centroid(pts)
+                tiles = [x for x in (p.public if wide else room) if dist(x, focus) <= 14]
+                if sum(1 for x in tiles if p.floor_ok(x, True)) >= 5:
+                    casino = (tiles, focus)
+                    break
+            if casino:
+                break
+    floors = {}
+    for t in attractions:
+        floors[g.tiles.get(t)] = floors.get(g.tiles.get(t), 0) + 1
+    own_floor = {max(floors, key=floors.get)} if floors else None
+    slots = [("slot_1", "SlotMachine"), ("slot_2", "SlotMachine")]
+    bank = [("atm_casino", "ATM"), ("chip_exchanger", "ChipExchanger")]
+    for group in (slots, bank):
+        todo = [(s, pr) for s, pr in group if not pinned(s, pr)]
+        if not todo:
+            continue
+        if casino is None:
+            for s, pr in todo:
+                p.skip(s, "no public bar / arcade room with enough free wall found")
+            continue
+        tiles, focus = casino
+        near = [t for s, _, t, _, _ in p.result if t and s.startswith("slot")]
+        if group is bank and near:
+            focus = centroid(near)
+        # inside the bar / arcade first (its own floor), as a row if possible; the hallway outside comes last
+        inside = [t for t in tiles if g.tiles.get(t) in own_floor]
+        wider = [x for x in p.public if dist(x, focus) <= 14]
+        got = p.row(inside, focus, len(todo), True)
+        if got is None and sum(1 for t in inside if p.floor_ok(t, True)) < len(todo) + 2:
+            got = p.row(tiles, focus, len(todo), True) or p.row(wider, focus, len(todo), True)
+        if got:
+            for (s, pr), t in zip(todo, got[0]):
+                p.put(s, pr, t, got[1], note="(row)")
+        else:
+            for s, pr in todo:
+                one(s, pr, inside, focus, True, more=(tiles, wider))
 
-def plan(mapfile: MapFile, log):
-    m = mapfile
-    m.index()
-    taken = set()
-    placed = []
+    # -- second ATM: public, in front of the HoP office --
+    hop = p.tiles_of("SpawnPointHeadOfPersonnel") or p.tiles_of("LockerHeadOfPersonnelFilled")
+    atm = [t for s, _, t, _, _ in p.result if s == "atm_casino" and t]
+    if not pinned("atm_hop", "ATM"):
+        if not hop:
+            p.skip("atm_hop", "no HoP office on this map")
+        else:
+            cand = [t for t in p.public if dist(t, hop[0]) <= 12 and all(dist(t, a) > 14 for a in atm)]
+            got = p.best(cand, hop[0], True, 12)
+            if not got:                         # office deep inside the bridge: the nearest public hallway
+                cand = [t for t in p.public if dist(t, hop[0]) <= 20 and all(dist(t, a) > 14 for a in atm)]
+                got = p.best(cand, hop[0], True, 20)
+            if got:
+                p.put("atm_hop", "ATM", got[0], got[1], note="(HoP line)")
+            else:
+                why = {}
+                for t in cand:
+                    p.floor_ok(t, True, why)
+                top = ", ".join(f"{k} {v}" for k, v in sorted(why.items(), key=lambda kv: -kv[1])[:5])
+                p.skip("atm_hop", f"no public tile near the HoP office passes the rules ({top or 'no public tiles'})")
 
-    def all_pos(proto):
-        return [pos for _, pos in m.find(proto)]
-
-    def room_score(origin, bonus_protos):
-        room = m.room(origin, 8)
-        free = sum(1 for t in room if not m.blocked(t))
-        bonus = 0
-        for t in room:
-            for p in m.at.get(t, ()):
-                for name, val in bonus_protos.items():
-                    if p.startswith(name):
-                        bonus += val
-        return free + bonus
-
-    def best_anchor(proto, bonus_protos):
-        cands = all_pos(proto)
-        if not cands:
-            return None
-        return max(cands, key=lambda pos: room_score(pos, bonus_protos))
-
-    def place(proto, anchors, radius=5, allow_table=False, want_table=False, extra="", label=""):
-        anchors = [a for a in anchors if a is not None]
-        if not anchors:
-            log(f"  skip {proto}: no anchor")
-            return None
-        for r in (radius, radius + 4):
-            for anchor in anchors:
-                t = m.free_near(anchor, r, taken, allow_table, want_table)
-                if t is None:
+    # -- cash registers: on the counter between staff and customers --
+    def register(slot, anchors, worker):
+        if pinned(slot, "CashRegister"):
+            return
+        if not p.tiles_of(*[a for grp in anchors for a in grp]):
+            return p.skip(slot, "no " + " / ".join(anchors[0]) + " on this map")
+        workers = p.tiles_of(worker)
+        best = None
+        for group in anchors:                   # kinds of anchors, most telling first
+            ts = p.tiles_of(*group)
+            if ts and workers:                  # the real bar / kitchen, not an abandoned one in maintenance
+                near = {t: min(dist(t, w) for w in workers) for t in ts}
+                ts = [t for t in ts if near[t] <= min(near.values()) + 8]
+            for a in ts:
+                staff = g.flood([a] + [add(a, d) for d in N4], through_open_doors=False)
+                if not staff or len(staff) > 400:
                     continue
-                taken.add(t)
-                uid = m.add_entity(proto, t, extra)
-                placed.append((proto, t))
-                log(f"  {proto:28s} @ {t[0]},{t[1]} {label}")
-                return uid
-        log(f"  skip {proto}: no free tile near {[tile_of(a) for a in anchors]}")
-        return None
+                for s in staff:
+                    for d in N4:
+                        t = add(s, d)
+                        f = p.counter_ok(t, staff)
+                        if f is None:
+                            continue
+                        # customers have to be able to get there without an ID
+                        if add(t, f) not in p.public:
+                            continue
+                        score = dist(t, a)
+                        if best is None or (score, t) < (best[0], best[1]):
+                            best = (score, t, f)
+            if best:
+                break
+        if best is None:
+            return p.skip(slot, "no free counter tile between staff and the public")
+        p.put_table(slot, "CashRegister", best[1], best[2], "(counter)")
 
-    def exists(proto):
-        return len(m.find(proto)) > 0
+    register("register_bar", [["BoozeDispenser", "VendingMachineBooze"], ["SpawnPointBartender"]],
+             "SpawnPointBartender")
+    register("register_kitchen", [["VendingMachineChefvend"], ["SpawnPointChef"], ["KitchenMicrowave"]],
+             "SpawnPointChef")
 
-    def first(proto):
-        f = m.find(proto)
-        return f[0][1] if f else None
+    # -- staff devices: in the department's common room, never in a head's office --
+    sec_room, sec_focus = department(["SpawnPointSecurityOfficer", "SpawnPointSecurityCadet"],
+                                     ["ComputerCriminalRecords", "VendingMachineSec", "LockerSecurityFilled"],
+                                     HEAD_SPAWNS + ("SpawnPointDetective",))
+    one("fine_terminal", "FineTerminal", sec_room or (), sec_focus, limit=20)
+    one("board_security", "TaskBoard", sec_room or (), sec_focus, limit=20)
+    for slot, spawns, anchors in (
+            ("board_cargo", ["SpawnPointCargoTechnician"], ["ComputerCargoOrders", "VendingMachineCargoDrobe"]),
+            ("board_engineering", ["SpawnPointStationEngineer", "SpawnPointTechnicalAssistant"],
+             ["VendingMachineEngivend", "VendingMachineYouTool", "LockerEngineerFilled"]),
+            ("board_medical", ["SpawnPointMedicalDoctor", "SpawnPointMedicalIntern"],
+             ["VendingMachineMedical", "LockerMedicalFilled", "ComputerCrewMonitoring"]),
+            ("board_science", ["SpawnPointScientist", "SpawnPointResearchAssistant"],
+             ["ComputerResearchAndDevelopment", "Protolathe", "LockerScienceFilled"])):
+        room, focus = department(spawns, anchors)
+        one(slot, "TaskBoard", room or (), focus, limit=20)
+        if slot == "board_cargo":
+            # the QM's personal slot machine: in the QM's office, else in the cargo staff area, never public
+            qm = p.tiles_of("SpawnPointQuartermaster") or p.tiles_of("LockerQuarterMasterFilled")
+            if qm:
+                office_tiles = [t for t in p.room(qm[0]) if t not in p.public] if len(p.room(qm[0])) <= 120 else []
+                rest = [t for t in (room or ()) if t not in p.public]
+                one("slot_highroller", "SlotMachineHighRoller", office_tiles, qm[0], limit=25,
+                    note="(QM office / cargo)", more=(rest, list(room or ())))
+            else:
+                staff = [t for t in (room or ()) if t not in p.public]
+                one("slot_highroller", "SlotMachineHighRoller", staff, focus, limit=25, note="(cargo)")
 
-    arcade_bonus = {"ArcadeMachine": 25, "SpaceVillain": 25, "BlockGame": 25, "StoolBar": 5, "VendingMachineBooze": 15, "Jukebox": 15, "SpawnPoint": -8, "Locker": -6}
-    games = best_anchor("VendingMachineGames", arcade_bonus)
-    booze = best_anchor("VendingMachineBooze", {"StoolBar": 3, "VendingMachineGames": 4, "Jukebox": 4})
-    chef = best_anchor("VendingMachineChefvend", {"KitchenMicrowave": 3, "KitchenReagentGrinder": 2}) or first("KitchenMicrowave")
-    records = best_anchor("ComputerCriminalRecords", {"LockerWardenFilled": 40, "ComputerCargoOrdersSecurity": 25, "SpawnPointWarden": 40, "SpawnPointSecurityOfficer": 15, "VendingMachineSec": 25, "ComputerCrewMonitoring": -10, "LockerHeadOfPersonnel": -40}) or first("ComputerCriminalRecords")
-    hop = first("LockerHeadOfPersonnelFilled")
-    cargo = first("ComputerCargoOrders")
-    svc = first("ComputerCargoOrdersService")
-    def any_of(*protos):
-        for p in protos:
-            f = first(p)
-            if f is not None:
-                return f
-        return None
-
-    eng = any_of("ComputerCargoOrdersEngineering", "ComputerPowerMonitoringConsole", "LockerChiefEngineerFilledHardsuit",
-                 "LockerChiefEngineerFilled", "ComputerAtmosMonitoring", "LockerEngineerFilledHardsuit", "LockerEngineerFilled")
-    med = any_of("ComputerCargoOrdersMedical", "LockerChiefMedicalOfficerFilledHardsuit", "LockerChiefMedicalOfficerFilled",
-                 "VendingMachineMedical", "LockerMedicalFilled") \
-          or best_anchor("ComputerMedicalRecords", {"MedicalBed": 2, "VendingMachineMedical": 4})
-    sci = any_of("ComputerCargoOrdersScience", "ComputerResearchAndDevelopment", "LockerResearchDirectorFilledHardsuit",
-                 "LockerResearchDirectorFilled", "LockerScienceFilled", "ComputerAnalysisConsole")
-    sec = first("ComputerCargoOrdersSecurity") or records
-    telepad = m.find("CargoTelepad")
-
-    # Casino corner: ATM, chip exchanger and slot machines in the arcade / bar.
-    casino = [games, booze]
-    if not exists("ATM"):
-        place("ATM", casino, 6, label="(casino / bar)")
-    if not exists("ChipExchanger"):
-        place("ChipExchanger", casino, 6)
-    if not exists("SlotMachine"):
-        place("SlotMachine", casino, 7)
-        place("SlotMachine", casino, 7)
-    if not exists("SlotMachineHighRoller"):
-        place("SlotMachineHighRoller", casino, 7)
-
-    # Second ATM in a different public spot (service orders / HoP line).
-    atms = [t for p, t in placed if p == "ATM"]
-    for anchor in (svc, hop):
-        if anchor is not None and all(dist(tile_of(anchor), t) > 14 for t in atms):
-            place("ATM", [anchor], 6, label="(public, second)")
-            break
-
-    # Registers on the bar and kitchen counters.
-    if not exists("CashRegister"):
-        if place("CashRegister", [booze], 7, want_table=True, label="(bar counter)") is None:
-            place("CashRegister", [booze], 5, label="(bar, floor)")
-        if chef is not None and (booze is None or dist(tile_of(chef), tile_of(booze)) > 4):
-            if place("CashRegister", [chef], 7, want_table=True, label="(kitchen counter)") is None:
-                place("CashRegister", [chef], 5, label="(kitchen, floor)")
-
-    # Legal terminal + security board at the records console.
-    if not exists("FineTerminal"):
-        place("FineTerminal", [records], 5)
-    if not exists("TaskBoardSecurity"):
-        place("TaskBoardSecurity", [sec, records], 5)
-
-    # Department boards.
-    if not exists("TaskBoard"):
-        place("TaskBoard", [svc, booze, hop], 6, label="(service)")
-    if not exists("TaskBoardCargo"):
-        place("TaskBoardCargo", [cargo], 5)
-    if not exists("TaskBoardEngineering"):
-        place("TaskBoardEngineering", [eng], 5)
-    if not exists("TaskBoardMedical"):
-        place("TaskBoardMedical", [med], 5)
-    if not exists("TaskBoardScience"):
-        place("TaskBoardScience", [sci], 5)
-
-    # Service order console where missing.
-    if not exists("ComputerCargoOrdersService") and (hop is not None or booze is not None):
+    # -- service: order console (only if the map has none) and board, in the service staff area --
+    svc_room, svc_focus = department(["SpawnPointBartender", "SpawnPointChef", "SpawnPointBotanist",
+                                      "SpawnPointServiceWorker"], [SERVICE_CONSOLE, "VendingMachineBooze"], ())
+    if p.tiles_of(SERVICE_CONSOLE):
+        at = p.tiles_of(SERVICE_CONSOLE)[0]
+        near = p.zone([add(at, d) for d in N4 if g.walkable(add(at, d))], at)
+        one("board_service", "TaskBoard", near, at, limit=20, more=(area(at), svc_room or ()))
+    else:
+        telepad = [e for e in mf.on_grid() if e.proto == "CargoTelepad"]
         extra = ""
         if telepad:
-            extra = (f"    - type: DeviceLinkSource\n      linkedPorts:\n        {telepad[0][0]}:\n        - - OrderSender\n          - OrderReceiver\n")
-        place("ComputerCargoOrdersService", [hop, booze], 6, extra=extra, label="(service orders)")
+            extra = (f"    - type: DeviceLinkSource\n      linkedPorts:\n        {telepad[0].uid}:\n"
+                     f"        - - OrderSender\n          - OrderReceiver\n")
+        one("service_console", SERVICE_CONSOLE, svc_room or (), svc_focus, limit=20, extra=extra)
+        one("board_service", "TaskBoard", svc_room or (), svc_focus, limit=20)
+    return own, p
 
-    m.bump_count(len(placed))
-    return placed
+
+def facing_rot(f):
+    return FACING[f]
+
+
+def apply(mf, own, placer, db):
+    """True if the file changed."""
+    def no_rot(proto):          # Transform.noRot: the game logs an error for such an entity saved with a rotation
+        return bool((db.comps(proto).get("Transform") or {}).get("noRot"))
+
+    want = sorted((proto, t, False) for _, proto, t, _, _ in placer.result if proto)
+    have = sorted((e.proto, e.tile, no_rot(db.current(e.proto)) and "      rot: " in mf.text[e.start:e.end])
+                  for e in own)
+    if want == have:
+        return False
+    mf.remove(own)
+    mf.commit()
+    mf._parse()
+    for _, proto, t, f, extra in placer.result:
+        if proto:
+            mf.add(proto, t, 0.0 if no_rot(proto) else facing_rot(f), extra)
+    mf.commit()
+    return True
+
+
+def main(argv):
+    write = "--write" in argv
+    preview = None
+    paths = []
+    it = iter(argv)
+    for a in it:
+        if a == "--preview":
+            preview = next(it)
+        elif not a.startswith("--"):
+            paths.append(a)
+    if not paths:
+        print(__doc__)
+        return 1
+    pins_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "iss14_placements.json")
+    pins = json.load(open(pins_path, encoding="utf-8")) if os.path.exists(pins_path) else {}
+    db = ProtoDB()
+    for path in paths:
+        name = os.path.splitext(os.path.basename(path))[0]
+        if name in NOT_STATIONS:
+            print(f"== {name}: skipped (not handled by this tool)")
+            continue
+        print(f"== {name}")
+        mf = MapFile(path)
+        own, placer = plan(mf, db, pins.get(name), print)
+        placed = [r for r in placer.result if r[1]]
+        print(f"  -> {len(placed)} placed, {len(placer.result) - len(placed)} not placed, {len(own)} old removed")
+        if preview:
+            from iss14_map_preview import render_plan
+            os.makedirs(preview, exist_ok=True)
+            render_plan(mf, db, own, placer, os.path.join(preview, name + ".png"))
+        if write:
+            print("  written" if apply(mf, own, placer, db) and not mf.save() else "  unchanged")
+    return 0
 
 
 if __name__ == "__main__":
-    dry = "--dry" in sys.argv
-    paths = [a for a in sys.argv[1:] if not a.startswith("--")]
-    for path in paths:
-        print(f"== {path}")
-        mf = MapFile(path)
-        placed = plan(mf, print)
-        if not dry and placed:
-            mf.save()
-        print(f"  -> {len(placed)} entities")
+    sys.exit(main(sys.argv[1:]))
