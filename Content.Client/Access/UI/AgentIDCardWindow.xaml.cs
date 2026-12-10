@@ -12,7 +12,6 @@ using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using System.Linq; // DeltaV
-using System.Numerics;
 
 namespace Content.Client.Access.UI;
 
