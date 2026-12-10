@@ -2,62 +2,34 @@ Name: Changelog
 Order: 0
 Entries:
 - author: issyman182
-  version: iss14:1.15.0
-  time: '2026-12-09'
+  version: iss14:1.9.0
+  time: '2026-12-10'
   changes:
-  - message: The game menu (Esc) now has its own ISS Changelog button right below the regular changelog, so the fork's changes can be read without going back to the main menu.
+  - message: 'GIFs in chat: a new GIF button next to the chat box opens a picker (search or trending, powered by GifSnap) and posts the GIF to OOC or LOOC. GIFs animate inline in the chat panel at a fixed size; sending needs 2 hours of playtime by default and is rate limited.'
     type: Add
-  - message: Guns can jam. Every shot fired by a player has a 2% chance to jam the gun; alt-click it or use "Clear Jam" to clear it in 5 seconds. Turrets, ship guns and NPCs do not jam.
+  - message: 'New uplink item in the Deception category: the Cybersun MIMIC-5, a weak holo-lattice baton (5 blunt) that can be disguised as any other weapon. Use it in hand or pick "Change disguise" to choose a weapon from a searchable menu; everyone sees the disguise, but it never gains the mimicked weapon''s damage, ammo or abilities.'
     type: Add
-  - message: 'Stragglers: ghosts get a Straggler button. Confirming it gives up your old character and drops you as a random castaway with an EVA suit, mini jetpack, oxygen and a mass scanner on a wreck near the station - find your way back.'
+  - message: 'Playing cards, ported from Goobstation (EstacaoPirata): the games vendor now sells sealed black deck boxes. Open the box to get a 53-card deck - click it to draw the top card, use a card in hand to flip it, and alt-click a deck to shuffle, split it in half or flip the whole deck face up or down. Click a card with another card to form a hand, which fans out in your grip; alt-click a hand to pick a specific card from a radial menu, shuffle it, flip it or turn it back into a deck. The joker is a throwing card.'
     type: Add
-  - message: 'New random event: the common cold. A crew member starts coughing, takes very minor poison damage and infects living crew within two tiles for 20 minutes. Ghosts, cyborgs and the AI are not affected.'
+  - message: 'Poker chips, ported from Goobstation: stackable play money (up to 500 per stack) sold by the games vendor.'
     type: Add
-  - message: The server is in sync with the current upstream Space Station 14 again (engine 298). Everything upstream changed since the last sync is listed in the regular changelog.
+  - message: 'An emagged games vendor dispenses a Syndicate deck box, which is also available in the uplink (Pointless, 3 TC). Its joker is a razor-sharp throwing card that injects a stamina toxin and clown chemicals.'
+    type: Add
+  - message: The Quartermaster locker now also holds a High Roller slot machine flatpack.
     type: Tweak
-  id: 27
-- author: issyman182
-  version: iss14:1.14.0
-  time: '2026-10-02'
-  changes:
-  - message: 'Character editor: new Store tab. Pick per character which bought title it wears (account default, none or any owned title) and open the store right from the editor.'
+  - message: 'Money! Every player now has one persistent bank account that survives rounds and is shared by all their characters. You earn a salary for the time you spend alive in your job each round (paid on round end or when you leave; "balance" in the console shows your account), and your ID card is bound to your account on spawn.'
     type: Add
-  - message: Loadout items locked behind a store purchase show an "Open store" button next to them and unlock immediately after buying, without reopening the loadout window.
+  - message: 'New ATM machine (cargo service catalogue, flatpack also in the HoP locker): insert an ID card to see the balance, withdraw spesos or deposit a stack of cash. Whoever holds the card can use the account, so guard it - the "Verify holder" button checks whether the user''s fingerprint matches the card''s owner.'
     type: Add
-  - message: Store items can require another store item first (unlock chains); the store shows the requirement and the server enforces it.
+  - message: 'New chip exchanger machine (cargo service catalogue): trades spesos for poker chips and back.'
     type: Add
-  id: 25
-- author: issyman182
-  version: iss14:1.13.0
-  time: '2026-10-02'
-  changes:
-  - message: 'New map: Cloud Station - a compact Box-style station for low to mid pop (0-40 players, in the default map pool). Central bar and kitchen inside a ring corridor, command to the north, service/dorms north-west, evac and arrivals lobby north-east, engineering and atmos west, medbay/chemistry/science east, security/brig/armory and cargo with its own shuttle dock south, plus an arcade with the casino hardware. Fully wired (generators, SMES, substation, APCs), piped (distribution and waste loops, vents and scrubbers in every room), air alarms, firelocks and spawn points for every job.'
+  - message: 'Vending machines can optionally charge your bank account (off by default; the price shows in the menu when on). Emagged vendors are free.'
     type: Add
-  id: 24
-- author: issyman182
-  version: iss14:1.12.1
-  time: '2026-10-02'
-  changes:
-  - message: 'All stations now come with the economy and casino hardware pre-placed: an ATM, chip exchanger and three slot machines in the arcade/bar, a second ATM near the service desk, cash registers on the bar and kitchen counters, a legal terminal in security and a task board for every department. Every station also has a service cargo order console.'
-    type: Add
-  - message: 'Janitors: service task boards now generate "Clean up N messes" tasks that count automatically while claimed - each mopped puddle (real dirt only, not water you spread yourself) and every graffiti or stain scrubbed off with cleaner counts.'
-    type: Add
-  - message: Legal terminal and task boards got their own sprites.
-    type: Tweak
-  - message: Store titles are also shown in radio and whisper messages.
-    type: Tweak
-  - message: 'Station radio port fixes: duplicate circuit board recipes, the radio host loadout, radio receiver speech verb and a missing vinyl are sorted out.'
-    type: Fix
-  id: 23
-- author: issyman182
-  version: iss14:1.12.0
-  time: '2026-10-02'
-  changes:
   - message: 'Salary rework: everyone with a job is paid once per round, at round end - even if you logged out before. Your pay is the time-weighted average of the base salaries of the jobs you held, scaled by how much of the round you were present (20% if you barely showed up, 100% at three quarters of the round, 150% for the whole round). Time while dead still counts; observing and cryo do not.'
     type: Tweak
   - message: 'Department money: the station''s accounts (Logistics, Engineering, Medical, Science, Security, Service) are now the economy''s department budgets. Heads of staff (and the Captain) can spend their department account; all money movement is logged.'
     type: Add
-  - message: 'Cash register (bar/kitchen lockers, HoP locker, cargo): staff with service access see what lies on the counter, set prices (defaults from the item''s appraised value, resettable) and write a bill. Customers swipe their ID card or hand over spesos (change is returned). Sales go to the Service account; the cashier keeps a 20% commission.'
+  - message: 'Cash register (bar/kitchen lockers, HoP locker, cargo; delivered as a flatpack): one powered, anchored register for everyone. The cashier''s ID decides which price catalogs they sell from (bar, kitchen, hydroponics, medical) and which department account the sale is booked to; the cashier keeps a 20% commission. Bills are put together as a draft from the catalog and whatever lies on the counter (click the register with an item to scan it), prices default to the item''s appraised value and can be changed and reset, and drinks are priced by what is in them. Customers get their own window showing the open bill and pay with the ID card they carry, by swiping their ID or by handing over spesos (change is returned).'
     type: Add
   - message: 'Cargo: every order can now be paid privately from your own bank account ("Pay privately", 1.5x price, no console access needed - Logistics still delivers). Logistics can edit a per-shift blocklist of products that may not be bought privately (default: armory, security and emergency goods) or switch it off.'
     type: Add
@@ -69,58 +41,70 @@ Entries:
     type: Add
   - message: 'Store: a new Store button in the lobby sells titles (and, in future, loadout items) for your persistent balance. A worn title shows on your ID card, when examined and in front of your name in local chat.'
     type: Add
-  - message: 'Department task boards (head lockers hold a flatpack for each department; cargo sells a crate with all of them): the board generates tasks for its department - deliveries you hand in at the board (burgers, trash, steel sheets, brute packs...) and jobs a head confirms (clean the bar, repair the hull...). Heads can post their own contracts paid from the department account; CentComm tasks pay from outside.'
+  - message: 'Task boards (head lockers hold a flatpack; cargo sells a crate with two): one board for all departments. Your ID decides which departments'' tasks you see (the Captain sees all). The board generates tasks per department - deliveries you hand in at the board (burgers, trash, steel sheets, brute packs...), jobs a head confirms (clean the bar, repair the hull...) and, for Medical and Security, tasks that complete on their own - treating damage on other people, house calls to a station beacon, patrols, detaining criminals and catching wanted persons. The Security contraband task takes 2-4 serious contraband items, and heads cannot confirm a task they claimed themselves. Heads can post their own contracts paid from the department account; CentComm tasks pay from outside.'
     type: Add
   - message: 'Chip exchanger: cashing out chips now costs a 5% house fee and is limited to 20000 credits per shift.'
     type: Tweak
-  id: 22
-- author: issyman182
-  version: iss14:1.11.0
-  time: '2026-10-02'
-  changes:
-  - message: 'Money! Every player now has one persistent bank account that survives rounds and is shared by all their characters. You earn a salary for the time you spend alive in your job each round (paid on round end or when you leave; "balance" in the console shows your account), and your ID card is bound to your account on spawn.'
+  - message: 'All stations now come with the economy and casino hardware pre-placed: an ATM, chip exchanger and three slot machines in the arcade/bar, a second ATM near the service desk, cash registers on the bar and kitchen counters, a legal terminal in security and a task board for every department. Every station also has a service cargo order console.'
     type: Add
-  - message: 'New ATM machine (cargo service catalogue, flatpack also in the HoP locker): insert an ID card to see the balance, withdraw spesos or deposit a stack of cash. Whoever holds the card can use the account, so guard it - the "Verify holder" button checks whether the user''s fingerprint matches the card''s owner.'
+  - message: 'Janitors: service task boards now generate "Clean up N messes" tasks that count automatically while claimed - each mopped puddle (real dirt only, not water you spread yourself) and every graffiti or stain scrubbed off with cleaner counts.'
     type: Add
-  - message: 'New chip exchanger machine (cargo service catalogue): trades spesos for poker chips and back.'
-    type: Add
-  - message: 'Vending machines can optionally charge your bank account (off by default; the price shows in the menu when on). Emagged vendors are free.'
-    type: Add
-  id: 21
-- author: issyman182
-  version: iss14:1.10.0
-  time: '2026-10-01'
-  changes:
-  - message: 'Playing cards, ported from Goobstation (EstacaoPirata): the games vendor now sells sealed black deck boxes. Open the box to get a 53-card deck - click it to draw the top card, use a card in hand to flip it, and alt-click a deck to shuffle, split it in half or flip the whole deck face up or down. Click a card with another card to form a hand, which fans out in your grip; alt-click a hand to pick a specific card from a radial menu, shuffle it, flip it or turn it back into a deck. The joker is a throwing card.'
-    type: Add
-  - message: 'Poker chips, ported from Goobstation: stackable play money (up to 500 per stack) sold by the games vendor.'
-    type: Add
-  - message: 'An emagged games vendor dispenses a Syndicate deck box, which is also available in the uplink (Pointless, 3 TC). Its joker is a razor-sharp throwing card that injects a stamina toxin and clown chemicals.'
-    type: Add
-  - message: The Quartermaster locker now also holds a High Roller slot machine flatpack.
+  - message: Legal terminal and task boards got their own sprites.
     type: Tweak
-  id: 20
-- author: issyman182
-  version: iss14:1.10.0
-  time: '2026-10-01'
-  changes:
-  - message: 'New uplink item in the Deception category: the Cybersun MIMIC-5, a weak holo-lattice baton (5 blunt) that can be disguised as any other weapon. Use it in hand or pick "Change disguise" to choose a weapon from a searchable menu; everyone sees the disguise, but it never gains the mimicked weapon''s damage, ammo or abilities.'
+  - message: Store titles are also shown in radio and whisper messages.
+    type: Tweak
+  - message: 'New map: Cloud Station - a compact Box-style station for low to mid pop (0-40 players, in the default map pool). Central bar and kitchen inside a ring corridor, command to the north, service/dorms north-west, evac and arrivals lobby north-east, engineering and atmos west, medbay/chemistry/science east, security/brig/armory and cargo with its own shuttle dock south, plus an arcade with the casino hardware. Fully wired (generators, SMES, substation, APCs), piped (distribution and waste loops, vents and scrubbers in every room), air alarms, firelocks and spawn points for every job.'
     type: Add
+  - message: 'Character editor: new Store tab. Pick per character which bought title it wears (account default, none or any owned title) and open the store right from the editor.'
+    type: Add
+  - message: Loadout items locked behind a store purchase show an "Open store" button next to them and unlock immediately after buying, without reopening the loadout window.
+    type: Add
+  - message: Store items can require another store item first (unlock chains); the store shows the requirement and the server enforces it.
+    type: Add
+  - message: The game menu (Esc) now has its own ISS Changelog button right below the regular changelog, so the fork's changes can be read without going back to the main menu.
+    type: Add
+  - message: Guns can jam. Every shot fired by a player has a 2% chance to jam the gun; alt-click it or use "Clear Jam" to clear it in 5 seconds. Turrets, ship guns and NPCs do not jam.
+    type: Add
+  - message: 'Stragglers: ghosts get a Straggler button. Confirming it gives up your old character and drops you as a random castaway with an EVA suit, mini jetpack, oxygen and a mass scanner on a wreck near the station - find your way back.'
+    type: Add
+  - message: 'New random event: the common cold. A crew member starts coughing, takes very minor poison damage and infects living crew within two tiles for 20 minutes. Ghosts, cyborgs and the AI are not affected.'
+    type: Add
+  - message: The server is in sync with the current upstream Space Station 14 again (engine 298). Everything upstream changed since the last sync is listed in the regular changelog.
+    type: Tweak
+  - message: 'New species: the Chitinid, ported from Goobstation (DeltaV). An ant-like people with 80% radiation resistance that passively heal light radiation damage until they have to cough up a radioactive Chitzite. They have a bio-light, get hungry faster, are weak to cold and shock, and their shell stops syringes (hyposprays still work).'
+    type: Add
+  - message: New Gulp and Belch emotes, ported from Goobstation and Frontier.
+    type: Add
+  - message: 'Station radio, ported from Starlight: a vinyl player, radio rig and radio server broadcast music to every station radio on the same grid, and the server doubles as a microphone on the new Radio Show channel. Radios can be switched off and have a range boost toggle, and the audio options have a new "Station radio volume" slider.'
+    type: Add
+  - message: 'New Service job: the Radio Host, with its own PDA, ID, headset, loadouts and studio. Vinyl and ad crates can be ordered from cargo.'
+    type: Add
+  - message: The mothership core can shunt into unoccupied xenoborgs; the Station AI no longer can. A chassis a player already controls now says so instead of claiming another AI is using it.
+    type: Tweak
+  - message: Docked escape pods open their airlocks when the emergency shuttle arrives.
+    type: Add
+  - message: The pride vendor now sells pride cloaks.
+    type: Add
+  - message: 'New hat: the capotain, found in maintenance.'
+    type: Add
+  - message: The Booze-O-Mat carries more glasses, bar tools and bottles.
+    type: Tweak
+  - message: Organs fit into trash bags - except the brain.
+    type: Tweak
+  - message: The CentComm's Favorite store title is worn as the short title "CCF".
+    type: Tweak
+  - message: The missing-arm traits no longer leave you with a usable hand.
+    type: Fix
+  - message: Fixed crashes in wound healing when a body part was removed or deleted while healing.
+    type: Fix
   id: 19
-- author: issyman182
-  version: iss14:1.9.0
-  time: '2026-10-01'
-  changes:
-  - message: 'GIFs in chat: a new GIF button next to the chat box opens a picker (search or trending, powered by GifSnap) and posts the GIF to OOC or LOOC. GIFs animate inline in the chat panel at a fixed size; sending needs 2 hours of playtime by default and is rate limited.'
-    type: Add
-  id: 18
 - author: issyman182
   version: iss14:1.8.4
   time: '2026-10-14'
   changes:
   - message: Updated the game engine (RobustToolbox) from 289.0.0 to 289.0.5 to match the engine the launcher now downloads. Fixes everyone getting "Failed to deserialize packet" or a connection timeout when joining.
     type: Fix
-  id: 26
+  id: 18
 - author: issyman182
   version: iss14:1.8.3
   time: '2026-08-28'

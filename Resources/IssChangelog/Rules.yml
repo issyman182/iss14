@@ -2,6 +2,7 @@ Name: Rules
 Order: 1
 Entries:
 - author: issyman182
+  version: iss14:1.5.0
   time: '2026-06-24'
   changes:
   - message: Tab created. Fork rule changes will be tracked here.

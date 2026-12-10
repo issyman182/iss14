@@ -21,15 +21,21 @@ One piece of work can need entries in more than one file, for example a new devi
 `Resources/Changelog/` is the upstream changelog. Never add fork entries there and never
 change those files; upstream merges overwrite them.
 
-A new entry goes **at the top** of the `Entries:` list, directly below the `Entries:` line.
-The files are sorted newest first. Do not use the plugin's `ss14-add-entry.mjs` script:
+Each file has **exactly one entry per release**. While a release is not published yet,
+its entry is the top one in the file: add new changes to the end of that entry's `changes`
+list and leave its `version` and `id` alone. Only when the top entry belongs to a release
+that is already published does a new entry go **at the top** of the `Entries:` list,
+directly below the `Entries:` line. A tab that has nothing to report for a release gets no
+entry; when a tab has no entry for the unreleased version yet, create one at the top. The
+entry describes the state the release ships: a fix or rework of something that is new in
+the same unreleased release gets no line of its own, correct the existing line instead. The files are sorted newest first. Do not use the plugin's `ss14-add-entry.mjs` script:
 it appends at the end and does not write the `version` field.
 
 ## 2. Format of one entry
 
 ```yaml
 - author: issyman182
-  version: iss14:1.14.0
+  version: iss14:1.9.0
   time: '2026-10-02'
   changes:
   - message: Store items can require another store item first (unlock chains); the store shows the requirement and the server enforces it.
@@ -51,16 +57,21 @@ it appends at the end and does not write the `version` field.
 
 ## 3. Ids, dates, authors, versions
 
-- `id`: highest id in **that file** plus one. Each file counts on its own.
-- `time`: today's date as `'YYYY-MM-DD'`, in quotes, no time of day.
+- `id`: for a new entry the highest id in **that file** plus one. Each file counts on its
+  own. Extending the unreleased entry does not change its id.
+- `time`: today's date as `'YYYY-MM-DD'`, in quotes, no time of day. When the unreleased
+  entry is extended, set it to today's date.
 - `author`: `issyman182`, unless the user names someone else.
-- `version`: `iss14:<major>.<minor>.<patch>`, the release the change ships in. Take the
-  highest version in `Changelog.yml` and raise it: the minor number for new features or
-  noticeable changes (`1.14.0` becomes `1.15.0`), the patch number for a pure bug fix or
-  hotfix (`1.14.0` becomes `1.14.1`). Entries for the same piece of work in the other tabs
-  carry the same version. If the top entry was written earlier in the same, not yet
-  committed piece of work, extend that entry instead of raising the version again. When
-  the user names a version, use that.
+- `version`: `iss14:<major>.<minor>.<patch>`, the version of the release the entry ships
+  in. The releases are the branches `release/x.y.z`. As long as a release has not been
+  published, the one entry for it in every tab carries the same next version, and that
+  version is **not** raised per feature or per commit. Currently the last release is `1.8.4`, so
+  all new entries carry `iss14:1.9.0`. Only after a release has been published is the next
+  version decided: the minor number goes up when features follow (`1.9.0` becomes
+  `1.10.0`), the patch number for a pure bug fix release or hotfix (`1.9.0` becomes
+  `1.9.1`). To find the current version, compare the highest version in `Changelog.yml`
+  with the newest `release/x.y.z` branch: if that version is not released yet, reuse it;
+  if it is, raise it as described. When the user names a version, use that.
 
 ## 4. Category mapping
 

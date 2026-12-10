@@ -3,30 +3,24 @@ Order: 3
 AdminOnly: true
 Entries:
 - author: issyman182
-  version: iss14:1.12.0
-  time: '2026-10-02'
-  changes:
-  - message: 'The moneyconfig panel now has tabs: Settings (every economy.* cvar - salary factors, fingerprint policy, ATM, vending, cash registers, chips, cargo private orders, lawyer fee, heists, store, tasks) and Salaries (per-job base salary with database-persisted overrides and reset).'
-    type: Tweak
-  - message: 'New commands: banklog <player|account> [count] lists the newest bank transactions (all bookings are stored in bank_transaction); storegrant/storerevoke <player> <storeItem> manage store unlocks. Economy admin logs now cover registers, cargo private orders, fines, mandates, heists and tasks.'
-    type: Add
-  id: 15
-- author: issyman182
-  version: iss14:1.11.0
-  time: '2026-10-02'
-  changes:
-  - message: 'New moneyconfig panel (also in the admin menu) for the economy: max balance, salary on/off, default rate and multiplier, ATM fingerprint check, per-round withdrawal limit and fee, vending prices on/off and multiplier, chip rate.'
-    type: Add
-  - message: 'New bank commands: bank <player> shows a balance, bankset <player> <amount> sets it, bankadd <player> <delta> [reason] adjusts it, banktop [n] lists the richest accounts. All work for offline players. Every balance change is written to the admin logs (type Economy) with its reason.'
-    type: Add
-  id: 14
-- author: issyman182
   version: iss14:1.9.0
-  time: '2026-10-01'
+  time: '2026-12-10'
   changes:
   - message: New gifconfig panel (also in the admin menu) — toggle GIF chat, set send/search cooldowns, frame box size, frame and size caps, allowed channels and the required playtime (edits the hidden GifSender role requirement; it also shows up in the role requirement editor).
     type: Add
   - message: 'New chat moderation commands: timeout/untimeout/timeouts block a player from all chat for N minutes, gifmute/gifunmute/gifmutes block only GIFs. Both are in-memory, survive reconnects and expire automatically.'
+    type: Add
+  - message: 'New moneyconfig panel (also in the admin menu) for the economy, with three tabs: Settings (every economy.* cvar - max balance, salary factors, fingerprint policy, ATM, vending, cash registers, chips, cargo private orders, lawyer fee, heists, store, tasks), Salaries (per-job base salary with database-persisted overrides and reset) and Default prices (station-wide cash register catalog prices).'
+    type: Add
+  - message: 'New bank commands: bank <player> shows a balance, bankset <player> <amount> sets it, bankadd <player> <delta> [reason] adjusts it, banktop [n] lists the richest accounts. All work for offline players. Every balance change is written to the admin logs (type Economy) with its reason.'
+    type: Add
+  - message: 'New commands: banklog <player|account> [count] lists the newest bank transactions (all bookings are stored in bank_transaction); storegrant/storerevoke <player> <storeItem> manage store unlocks. Economy admin logs now cover registers, cargo private orders, fines, mandates, heists and tasks.'
+    type: Add
+  - message: 'New entityfinder panel (also in the admin menu): lists entities by name or prototype search, category (anchored, machines, economy devices, lockers, items, mobs, players, beacons) and radius around you, nearest first, with grid position, world position, distance and a Teleport button per row.'
+    type: Add
+  - message: 'New freepower [on|off] command: every APC power receiver counts as powered regardless of the grid, for testing without restoring station power. Resets on round restart.'
+    type: Add
+  - message: 'Voting config: a fallback gamemode (default Extended) is used after a gamemode failed to start twice in a row, and a fallback map when no map of the pool is available. Both are announced in chat and saved with the rest of the config.'
     type: Add
   id: 13
 - author: issyman182

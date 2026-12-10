@@ -2,7 +2,7 @@ Name: Maps
 Order: 2
 Entries:
 - author: issyman182
-  version: iss14:1.15.0
+  version: iss14:1.9.0
   time: '2026-12-09'
   changes:
   - message: All station maps are back in sync with upstream and pick up the upstream map fixes. ATMs, cash registers, the chip exchanger, slot machines, the legal terminal, task boards and the Peer Review Console were placed again; on Bagel and Elkridge a task board and the slot machines moved a few tiles.
@@ -25,6 +25,7 @@ Entries:
     type: Add
   id: 2
 - author: issyman182
+  version: iss14:1.5.0
   time: '2026-06-24'
   changes:
   - message: Tab created. Fork map changes will be tracked here.
