@@ -5,6 +5,7 @@ using Content.Server.Administration.Managers;
 using Content.Server.EUI;
 using Content.Server.NewLife;
 using Content.Server.StationEvents.Components;
+using Content.Shared.StationEvents.Components; // iss14: StationEventComponent moved to shared upstream
 using Content.Shared.Administration;
 using Content.Shared.Eui;
 using Robust.Shared.Prototypes;

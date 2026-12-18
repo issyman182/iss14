@@ -55,7 +55,7 @@ public sealed partial class GameMapManager : IGameMapManager
 
         _configurationManager.OnValueChanged(CCVars.GameMap, value =>
         {
-            if (TryLookupMap(value, out GameMapPrototype? map))
+            if (TryLookupMap(value, out var map))
             {
                 _configSelectedMap = map;
                 return;
@@ -67,9 +67,9 @@ public sealed partial class GameMapManager : IGameMapManager
                 return;
             }
 
-            if (_configurationManager.GetCVar<bool>(CCVars.UsePersistence))
+            if (_configurationManager.GetCVar(CCVars.UsePersistence))
             {
-                var startMap = _configurationManager.GetCVar<string>(CCVars.PersistenceMap);
+                var startMap = _configurationManager.GetCVar(CCVars.PersistenceMap);
                 _configSelectedMap = _prototypeManager.Index<GameMapPrototype>(startMap);
 
                 var mapPath = new ResPath(value);
@@ -135,7 +135,14 @@ public sealed partial class GameMapManager : IGameMapManager
                 return arr;
         }
 
-        var maps = AllVotableMaps().Where(IsMapEligible).ToArray();
+        var maps = _mapRotationEnabled
+            ? AllVotableMaps()
+                .Where(IsMapEligible)
+                .OrderByDescending(x => GetMapRotationQueuePriority(x.ID))
+                .ToArray()
+            : AllVotableMaps()
+                .Where(IsMapEligible)
+                .ToArray();
         if (maps.Length != 0)
             return maps;
 
@@ -245,19 +252,29 @@ public sealed partial class GameMapManager : IGameMapManager
         _fallbackMapAnnounced = false;
     }
 
-    public bool TrySelectMapIfEligible(string gameMap)
+    public bool TrySelectMapIfEligible(ProtoId<GameMapPrototype> gameMap)
     {
-        if (!TryLookupMap(gameMap, out var map) || !IsMapEligible(map))
+        if (!_prototypeManager.Resolve(gameMap, out var map) || !IsMapEligible(map))
             return false;
         _selectedMap = map;
+
         return true;
     }
 
-    public void SelectMap(string gameMap)
+    public void SelectMap(ProtoId<GameMapPrototype> gameMap)
     {
         if (!TryLookupMap(gameMap, out var map))
             throw new ArgumentException($"The map \"{gameMap}\" is invalid!");
         _selectedMap = map;
+    }
+
+    public bool TrySelectMap(ProtoId<GameMapPrototype> gameMap)
+    {
+        if (!_prototypeManager.Resolve(gameMap, out var map))
+            return false;
+
+        _selectedMap = map;
+        return true;
     }
 
     public void SelectMapRandom()
@@ -269,7 +286,15 @@ public sealed partial class GameMapManager : IGameMapManager
             AnnounceFallbackMap(_selectedMap);
     }
 
-    public void SelectMapFromRotationQueue(bool markAsPlayed = false)
+    public void SelectMapFromRotationQueue()
+    {
+        var map = GetFirstInRotationQueue();
+
+        _selectedMap = map;
+    }
+
+    [Obsolete("The selected map is automatically queued at roundstart when needed. Use version without bool.")]
+    public void SelectMapFromRotationQueue(bool markAsPlayed)
     {
         var map = GetFirstInRotationQueue();
 
@@ -284,7 +309,7 @@ public sealed partial class GameMapManager : IGameMapManager
         if (_mapRotationEnabled)
         {
             _log.Info("selecting the next map from the rotation queue");
-            SelectMapFromRotationQueue(true);
+            SelectMapFromRotationQueue();
         }
         else
         {
@@ -293,9 +318,30 @@ public sealed partial class GameMapManager : IGameMapManager
         }
     }
 
+    public GameMapPrototype EnsureMapAndQueue()
+    {
+        if (_configSelectedMap != null)
+        {
+            _selectedMap = _configSelectedMap; // Prevent fucking things up by removing forced map midround
+            return _configSelectedMap;
+        }
+
+        if (_selectedMap == null)
+        {
+            if (_mapRotationEnabled)
+                _selectedMap = GetFirstInRotationQueue();
+            else
+                SelectMapRandom(); // iss14: goes through the admin fallback map and its announcement
+        }
+
+        EnqueueMap(_selectedMap.ID);
+
+        return _selectedMap;
+    }
+
     public bool CheckMapExists(string gameMap)
     {
-        return TryLookupMap(gameMap, out _);
+        return _prototypeManager.HasIndex<GameMapPrototype>(gameMap);
     }
 
     private bool IsMapEligible(GameMapPrototype map)

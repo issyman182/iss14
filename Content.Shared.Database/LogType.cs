@@ -498,4 +498,9 @@ public enum LogType
     /// iss14: Economy — bank balance changes (salary, ATM, vending, admin edits).
     /// </summary>
     Economy = 107,
+
+    /// <summary>
+    /// A player has withdrawn from a store
+    /// </summary>
+    StoreWithdrawal = 108,
 }

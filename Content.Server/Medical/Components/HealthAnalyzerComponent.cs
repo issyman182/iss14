@@ -80,4 +80,10 @@ public sealed partial class HealthAnalyzerComponent : Component
     /// </summary>
     [DataField]
     public HealthAnalyzerMode CurrentMode = HealthAnalyzerMode.Body;
+
+    /// <summary>
+    /// Should the scan pause when you drop the health analyzer from your hands.
+    /// </summary>
+    [DataField]
+    public bool CancelOnDrop = true;
 }

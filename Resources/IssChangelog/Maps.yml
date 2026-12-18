@@ -2,6 +2,13 @@ Name: Maps
 Order: 2
 Entries:
 - author: issyman182
+  version: iss14:1.10.0
+  time: '2026-12-18'
+  changes:
+  - message: Bagel, Box, Elkridge, Exo, Hike, Marathon, Plasma, Snowball, Sushi and Tram are back in sync with upstream and pick up the upstream map updates. The economy and casino devices, task boards and the Peer Review Console were placed again on each of them.
+    type: Tweak
+  id: 5
+- author: issyman182
   version: iss14:1.9.0
   time: '2026-12-09'
   changes:

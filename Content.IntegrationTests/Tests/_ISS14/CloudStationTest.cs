@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.GameTicking;
 using Content.Shared.NodeContainer;
+using Content.Shared.APC;
 using Content.Server.Power.Components;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
