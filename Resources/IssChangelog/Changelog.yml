@@ -62,8 +62,6 @@ Entries:
     type: Tweak
   - message: Store titles are also shown in radio and whisper messages.
     type: Tweak
-  - message: 'New map: Cloud Station - a compact Box-style station for low to mid pop (0-40 players, in the default map pool). Central bar and kitchen inside a ring corridor, command to the north, service/dorms north-west, evac and arrivals lobby north-east, engineering and atmos west, medbay/chemistry/science east, security/brig/armory and cargo with its own shuttle dock south, plus an arcade with the casino hardware. Fully wired (generators, SMES, substation, APCs), piped (distribution and waste loops, vents and scrubbers in every room), air alarms, firelocks and spawn points for every job.'
-    type: Add
   - message: 'Character editor: new Store tab. Pick per character which bought title it wears (account default, none or any owned title) and open the store right from the editor.'
     type: Add
   - message: Loadout items locked behind a store purchase show an "Open store" button next to them and unlock immediately after buying, without reopening the loadout window.
