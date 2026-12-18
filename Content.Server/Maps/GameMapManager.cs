@@ -277,6 +277,7 @@ public sealed partial class GameMapManager : IGameMapManager
         return true;
     }
 
+    [MemberNotNull(nameof(_selectedMap))]
     public void SelectMapRandom()
     {
         var maps = GetEligibleMaps(out var usedFallback);
