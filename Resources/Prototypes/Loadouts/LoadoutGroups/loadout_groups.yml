@@ -208,6 +208,7 @@
   - AncientJumpsuit
   - RainbowJumpsuit
   - RainbowJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: PassengerFace

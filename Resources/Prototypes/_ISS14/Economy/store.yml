@@ -32,3 +32,12 @@
   kind: Title
   titleText: CCF
   price: 25000
+
+- type: storeItem
+  id: OutfitHighRollerTracksuit
+  name: store-outfit-high-roller-tracksuit
+  description: store-outfit-high-roller-tracksuit-desc
+  kind: Loadout
+  category: store-category-loadouts
+  loadout: HighRollerTracksuit
+  price: 3000

@@ -1,0 +1,8 @@
+# iss14: Economy — loadouts that are unlocked in the lobby store (see Economy/store.yml)
+- type: loadout
+  id: HighRollerTracksuit
+  effects:
+  - !type:UnlockLoadoutEffect
+    unlock: OutfitHighRollerTracksuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHighRollerTracksuit

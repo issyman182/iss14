@@ -45,6 +45,9 @@ store-title-high-roller-desc = The casino knows your name.
 store-title-centcomm-favorite = CentComm's Favorite
 store-title-centcomm-favorite-desc = Someone up there likes you. Worn as the short title "CCF" so it does not clutter the chat.
 
+store-outfit-high-roller-tracksuit = High roller tracksuit
+store-outfit-high-roller-tracksuit-desc = Black tracksuit with gold stripes. Unlocks it as a jumpsuit choice in the passenger loadout.
+
 cmd-storegrant-desc = Grants a player a store item without payment.
 cmd-storegrant-help = Usage: storegrant <player> <storeItem>
 cmd-storegrant-invalid-arguments = Usage: storegrant <player> <storeItem>
