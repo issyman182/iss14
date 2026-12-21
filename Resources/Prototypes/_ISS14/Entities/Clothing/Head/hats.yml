@@ -12,3 +12,23 @@
     tags:
     - ClothMade
     - WhitelistChameleon
+
+# iss14: Economy — store outfits
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatChristmasGreen
+  name: green Christmas hat
+  description: Santa's helpers wear green. The pompom is real synthetic snow.
+  components:
+  - type: Sprite
+    sprite: _ISS14/Clothing/Head/Hats/christmas_hat_green.rsi
+  - type: Clothing
+    sprite: _ISS14/Clothing/Head/Hats/christmas_hat_green.rsi
+  - type: HideLayerClothing
+    layers:
+      Hair: HEAD
+      HeadTop: HEAD
+  - type: Tag
+    tags:
+    - ClothMade
+    - WhitelistChameleon

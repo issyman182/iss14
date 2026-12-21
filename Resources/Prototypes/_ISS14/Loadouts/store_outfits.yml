@@ -6,3 +6,22 @@
     unlock: OutfitHighRollerTracksuit
   equipment:
     jumpsuit: ClothingUniformJumpsuitHighRollerTracksuit
+
+# Trinkets: handed out in the backpack, so every job can take them.
+- type: loadout
+  id: ChristmasSweaterOutfit
+  effects:
+  - !type:UnlockLoadoutEffect
+    unlock: OutfitChristmasSweater
+  storage:
+    back:
+    - ClothingUniformJumpsuitChristmasSweater
+
+- type: loadout
+  id: ChristmasHatGreen
+  effects:
+  - !type:UnlockLoadoutEffect
+    unlock: OutfitChristmasHatGreen
+  storage:
+    back:
+    - ClothingHeadHatChristmasGreen

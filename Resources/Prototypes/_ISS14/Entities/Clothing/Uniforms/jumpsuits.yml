@@ -9,3 +9,14 @@
     sprite: _ISS14/Clothing/Uniforms/Jumpsuits/highroller_tracksuit.rsi
   - type: Clothing
     sprite: _ISS14/Clothing/Uniforms/Jumpsuits/highroller_tracksuit.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitChristmasSweater
+  name: Christmas sweater outfit
+  description: A green knitted sweater with a snowy pattern and bright red trousers. Itchy, but festive.
+  components:
+  - type: Sprite
+    sprite: _ISS14/Clothing/Uniforms/Jumpsuits/christmas_sweater.rsi
+  - type: Clothing
+    sprite: _ISS14/Clothing/Uniforms/Jumpsuits/christmas_sweater.rsi

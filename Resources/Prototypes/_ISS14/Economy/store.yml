@@ -41,3 +41,21 @@
   category: store-category-loadouts
   loadout: HighRollerTracksuit
   price: 3000
+
+- type: storeItem
+  id: OutfitChristmasSweater
+  name: store-outfit-christmas-sweater
+  description: store-outfit-christmas-sweater-desc
+  kind: Loadout
+  category: store-category-loadouts
+  loadout: ChristmasSweaterOutfit
+  price: 2000
+
+- type: storeItem
+  id: OutfitChristmasHatGreen
+  name: store-outfit-christmas-hat-green
+  description: store-outfit-christmas-hat-green-desc
+  kind: Loadout
+  category: store-category-loadouts
+  loadout: ChristmasHatGreen
+  price: 1000

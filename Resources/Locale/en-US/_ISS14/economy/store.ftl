@@ -47,6 +47,10 @@ store-title-centcomm-favorite-desc = Someone up there likes you. Worn as the sho
 
 store-outfit-high-roller-tracksuit = High roller tracksuit
 store-outfit-high-roller-tracksuit-desc = Black tracksuit with gold stripes. Unlocks it as a jumpsuit choice in the passenger loadout.
+store-outfit-christmas-sweater = Christmas sweater outfit
+store-outfit-christmas-sweater-desc = Green knitted sweater with red trousers. Pick it as a trinket in your loadout and it starts in your backpack.
+store-outfit-christmas-hat-green = Green Christmas hat
+store-outfit-christmas-hat-green-desc = A green Christmas hat with a white pompom. Pick it as a trinket in your loadout and it starts in your backpack.
 
 cmd-storegrant-desc = Grants a player a store item without payment.
 cmd-storegrant-help = Usage: storegrant <player> <storeItem>
