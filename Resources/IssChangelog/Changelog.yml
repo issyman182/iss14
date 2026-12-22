@@ -3,7 +3,7 @@ Order: 0
 Entries:
 - author: issyman182
   version: iss14:1.10.0
-  time: '2026-12-21'
+  time: '2026-12-22'
   changes:
   - message: Updated upstream Space Station 14 to the 2026-12-18 build (145 new upstream changes) and the game engine (RobustToolbox) from 298.0.0 to 299.1.0. Everything upstream changed is listed in the regular changelog.
     type: Tweak
@@ -11,6 +11,8 @@ Entries:
     type: Tweak
   - message: The common cold random event has been removed. Crew members no longer catch or spread the cold.
     type: Remove
+  - message: Glasses and HUDs worn by Ian, Old Ian and Lisa now sit on their eyes instead of covering them in flickering pixels.
+    type: Fix
   id: 20
 - author: issyman182
   version: iss14:1.9.0
