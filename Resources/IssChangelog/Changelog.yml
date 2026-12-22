@@ -28,6 +28,8 @@ Entries:
   - message: Hellspawn and the corrupted corgis take holy damage again.
   - message: Glasses and HUDs worn by Ian, Old Ian and Lisa now sit on their eyes instead of covering them in flickering pixels.
     type: Fix
+  - message: 'New outfits in the store: the high roller tracksuit (3000), a Christmas sweater outfit (2000), a green Christmas hat and the santa hat (1000 each). Bought outfits can be picked in the loadout of every job, and each store entry explains how the item is worn.'
+    type: Add
   id: 20
 - author: issyman182
   version: iss14:1.9.0
