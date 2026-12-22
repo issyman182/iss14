@@ -48,6 +48,8 @@
   result: FoodPretzel
   time: 10
   group: Breads
+  reagents:
+    Water: 5 # iss14: without a reagent, two dough ropes meant for two bagels made a pretzel instead
   solids:
     FoodDoughRope: 2
 
@@ -68,6 +70,8 @@
   result: FoodPretzelCotton
   time: 10
   group: Moth
+  reagents:
+    Water: 5 # iss14: see RecipePretzel
   solids:
     FoodDoughCottonRope: 2
 

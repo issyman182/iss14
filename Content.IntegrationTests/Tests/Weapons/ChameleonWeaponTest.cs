@@ -179,10 +179,17 @@ public sealed class ChameleonWeaponTest : InteractionTest
             Assert.That(comp.Selected, Is.EqualTo(new EntProtoId(Shotgun)), "client did not receive the selection");
 
             var shotgunProto = CProtoMan.Index<EntityPrototype>(Shotgun);
-            Assert.That(shotgunProto.TryComp(out SpriteComponent? protoSprite, CEntMan.ComponentFactory));
+
+            // A sprite component read straight from a prototype has never been initialized and has no base RSI,
+            // so compare against a real client-side shotgun instead.
+            var reference = CEntMan.Spawn(Shotgun);
+            var expectedRsi = CComp<SpriteComponent>(reference).BaseRSI;
+            CEntMan.DeleteEntity(reference);
+            Assert.That(expectedRsi, Is.Not.Null, "reference shotgun has no base RSI");
+
             var sprite = CComp<SpriteComponent>(cuid);
             Assert.That(sprite.BaseRSI, Is.Not.Null, "disguised sprite has no base RSI");
-            Assert.That(sprite.BaseRSI!.Path, Is.EqualTo(protoSprite!.BaseRSI!.Path),
+            Assert.That(sprite.BaseRSI?.Path, Is.EqualTo(expectedRsi?.Path),
                 "client sprite does not use the disguise's RSI");
 
             var meta = CEntMan.GetComponent<MetaDataComponent>(cuid);

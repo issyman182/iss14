@@ -1,0 +1,152 @@
+# iss14: additional jukebox tracks taken from Starlight, Goob-Station and Trauma Station.
+# Only tracks whose license permits commercial use are listed, see the attributions.yml next to each file.
+
+- type: jukebox
+  id: StarlightCueBall
+  name: Christofori - Cue Ball
+  path:
+    path: /Audio/_Starlight/Music/Jukebox/cue_ball_by_christofori.ogg
+
+- type: jukebox
+  id: StarlightDrunkReflections
+  name: JAM - Drunk Reflections
+  path:
+    path: /Audio/_Starlight/Music/Jukebox/drunk_reflections_by_JAM.ogg
+
+- type: jukebox
+  id: StarlightJazzicalInterpolation
+  name: Christofori - Jazzical Interpolation
+  path:
+    path: /Audio/_Starlight/Music/Jukebox/jazzical_interpolation_by_christofori.ogg
+
+- type: jukebox
+  id: StarlightShadesOfFutility
+  name: Christofori - Shades of Futility
+  path:
+    path: /Audio/_Starlight/Music/Jukebox/shades_of_futility_by_christofori.ogg
+
+- type: jukebox
+  id: StarlightTheDrunkenMonkey
+  name: Christofori - The Drunken Monkey
+  path:
+    path: /Audio/_Starlight/Music/Jukebox/the_drunken_monkey_by_christofori.ogg
+
+- type: jukebox
+  id: StarlightTheMidnightCry
+  name: Christofori - The Midnight Cry
+  path:
+    path: /Audio/_Starlight/Music/Jukebox/the_midnight_cry_by_christofori.ogg
+
+- type: jukebox
+  id: StarlightTheStation
+  name: A-Guy173 - The Station
+  path:
+    path: /Audio/_Starlight/Music/Jukebox/thestation.ogg
+
+- type: jukebox
+  id: StarlightEndlessSpace
+  name: SolusLunes - Endless Space
+  path:
+    path: /Audio/_Starlight/Music/Jukebox/endless_space.ogg
+
+- type: jukebox
+  id: StarlightTimefracture
+  name: Bad History - Timefracture
+  path:
+    path: /Audio/_Starlight/Music/Jukebox/timefracture.ogg
+
+- type: jukebox
+  id: StarlightEchoesInTheDeep
+  name: Nightyshade - Echoes in the Deep
+  path:
+    path: /Audio/_Starlight/Music/Jukebox/echoes-in-the-deep.ogg
+
+- type: jukebox
+  id: StarlightBurnChamber
+  name: Randy Goffe - HOME Burn Chamber
+  path:
+    path: /Audio/_Starlight/Music/Jukebox/HOME_Burn_Chamber_Starlight.ogg
+
+- type: jukebox
+  id: StarlightStenchOfWhiskey
+  name: Hermitsabee - Stench of Whiskey
+  path:
+    path: /Audio/_Starlight/Music/Jukebox/stenchOfWhiskey.ogg
+
+- type: jukebox
+  id: Sunset
+  name: PigeonBeans - Sunset
+  path:
+    path: /Audio/Jukebox/sunset.ogg
+
+- type: jukebox
+  id: GoobViolet
+  name: Mrjajkes - Violet
+  path:
+    path: /Audio/_Goobstation/RadioStation/Vinyls/music/mrjajkes/violet.ogg
+
+- type: jukebox
+  id: GoobGreytideSong
+  name: Mrjajkes - The Greytide Song
+  path:
+    path: /Audio/_Goobstation/Music/the_gray_tide_song.ogg
+
+- type: jukebox
+  id: GoobBlatantlyNuclear
+  name: Mrjajkes - Blatantly Nuclear
+  path:
+    path: /Audio/_Trauma/Jukebox/blatantly_nuclear.ogg
+
+- type: jukebox
+  id: GoobLastCall
+  name: Mrjajkes - Last Call
+  path:
+    path: /Audio/_Trauma/Jukebox/last_call.ogg
+
+- type: jukebox
+  id: GoobCountdown
+  name: Qwertyquerty - Countdown
+  path:
+    path: /Audio/_Trauma/Jukebox/countdown.ogg
+
+- type: jukebox
+  id: GoobRunningOut
+  name: Bolgarich - Running Out
+  path:
+    path: /Audio/_Trauma/Jukebox/running_out.ogg
+
+- type: jukebox
+  id: GoobSoundStation14
+  name: Donchan - Sound Station 14
+  path:
+    path: /Audio/_Trauma/Jukebox/sound_station_14.ogg
+
+- type: jukebox
+  id: GoobRunningIn
+  name: Q/\ntum - Running In (feat. Z.W.E.I.)
+  path:
+    path: /Audio/_Goobstation/Music/running_in.ogg
+
+- type: jukebox
+  id: GoobAbductor
+  name: Crockitz - Abductor
+  path:
+    path: /Audio/_Goobstation/Music/Abductor.ogg
+
+- type: jukebox
+  id: GoobBlackSwarm
+  name: Bobik-music - Black Swarm
+  path:
+    path: /Audio/_Goobstation/Music/Black_Swarm.ogg
+
+- type: jukebox
+  id: GoobTheFinalBattle
+  name: Bobik-music - The Final Battle
+  path:
+    path: /Audio/_Trauma/Jukebox/Colonial_Marines_The_Final_Battle.ogg
+
+- type: jukebox
+  id: GoobMindCrawler
+  name: Merct - Mind Crawler
+  path:
+    path: /Audio/_Trauma/Jukebox/mind_crawler.ogg

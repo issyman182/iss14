@@ -7,10 +7,18 @@ Entries:
   changes:
   - message: Updated upstream Space Station 14 to the 2026-12-18 build (145 new upstream changes) and the game engine (RobustToolbox) from 298.0.0 to 299.1.0. Everything upstream changed is listed in the regular changelog.
     type: Tweak
+  - message: Added 25 songs to the jukebox and 7 new vinyls for the station radio, taken from Starlight, Goob-Station and Trauma Station. Only music that may also be used commercially was added.
+    type: Add
+  - message: Removed music that may only be used non-commercially (3 jukebox songs, the Space Asshole vinyls and 14 lobby songs). The lobby now plays a new playlist of 13 freely usable songs.
+    type: Remove
   - message: Organs can be sold at cargo again, and the changeling horror form heals less burn damage and no genetic damage when it emerges, matching upstream.
     type: Tweak
   - message: The common cold random event has been removed. Crew members no longer catch or spread the cold.
     type: Remove
+  - message: Baking several bagels at once no longer makes pretzels. Plain pretzels and plain cotton pretzels now need 5u of water in addition to the two dough ropes.
+    type: Fix
+  - message: The NanoMed and Robotech Deluxe restock crates cost more at cargo (2500 and 1700), so they can no longer be bought and sold back at a profit.
+    type: Tweak
   - message: Eye damage is counted correctly again. A single welding flash without eye protection made you fully blind, while heavy eye damage that should blind did not.
     type: Fix
   - message: The suicide command kills reliably again. It could leave the body alive just below the death threshold while you were already a ghost.
