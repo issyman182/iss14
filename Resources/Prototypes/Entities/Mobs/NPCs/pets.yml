@@ -37,7 +37,7 @@
         sizeMaps:
           32:
             sprite: Mobs/Pets/displacements.rsi
-            state: corgi_eyes_displacement
+            state: corgi_head_displacement # the eyes follow the head, a separate corgi eyes map was never added
       mask:
         sizeMaps:
           32:
@@ -128,7 +128,7 @@
         sizeMaps:
           32:
             sprite: Mobs/Pets/displacements.rsi
-            state: corgi_eyes_displacement
+            state: corgi_head_displacement # the eyes follow the head, a separate corgi eyes map was never added
       mask:
         sizeMaps:
           32:
@@ -981,4 +981,3 @@
   - type: Tag
     tags:
     - CannotSuicide
-

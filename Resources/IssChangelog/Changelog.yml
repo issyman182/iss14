@@ -26,6 +26,7 @@ Entries:
   - message: Corpses that spawn in the world (salvage wrecks, corpse spawners, dead mice) keep their injuries. Before, the first hit reset them to almost no damage and a defibrillator could bring them back.
     type: Fix
   - message: Hellspawn and the corrupted corgis take holy damage again.
+  - message: Glasses and HUDs worn by Ian, Old Ian and Lisa now sit on their eyes instead of covering them in flickering pixels.
     type: Fix
   id: 20
 - author: issyman182
