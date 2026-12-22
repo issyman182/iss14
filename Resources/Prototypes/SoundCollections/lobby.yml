@@ -1,18 +1,17 @@
 - type: soundCollection
   id: LobbyMusic
   files:
-    - /Audio/Lobby/thunderdome.ogg
-    - /Audio/Lobby/absconditus.ogg
-    - /Audio/Lobby/space_asshole.ogg
-    - /Audio/Lobby/the_wizard.ogg
+    # iss14: only tracks whose license permits commercial use.
     - /Audio/Lobby/endless_space.ogg
-    - /Audio/Lobby/singuloose.ogg
-    - /Audio/Lobby/comet_haley.ogg
-    - /Audio/Lobby/title2.ogg
-    - /Audio/Lobby/title3.ogg
-    - /Audio/Lobby/mod.flip-flap.ogg
-    - /Audio/Lobby/Spac_Stac.ogg
-    - /Audio/Lobby/pwmur.ogg
-    - /Audio/Lobby/lasers_rip_apart_the_bulkhead.ogg
-    - /Audio/Lobby/every_light_is_blinking_at_once.ogg
-    - /Audio/Lobby/atomicamnesiammx.ogg
+    - /Audio/Jukebox/sunset.ogg
+    - /Audio/_Starlight/Music/Jukebox/thestation.ogg
+    - /Audio/_Starlight/Music/Jukebox/timefracture.ogg
+    - /Audio/_Starlight/Music/Jukebox/stenchOfWhiskey.ogg
+    - /Audio/_Starlight/Music/Jukebox/echoes-in-the-deep.ogg
+    - /Audio/_Starlight/Music/Jukebox/HOME_Burn_Chamber_Starlight.ogg
+    - /Audio/_Starlight/Music/Jukebox/cue_ball_by_christofori.ogg
+    - /Audio/_Starlight/Music/Jukebox/the_midnight_cry_by_christofori.ogg
+    - /Audio/_Starlight/Music/Jukebox/drunk_reflections_by_JAM.ogg
+    - /Audio/_Starlight/RadioStation/Vinyls/music/welcome_to_ss14.ogg
+    - /Audio/_Trauma/Jukebox/mind_crawler.ogg
+    - /Audio/_Goobstation/Music/running_in.ogg
