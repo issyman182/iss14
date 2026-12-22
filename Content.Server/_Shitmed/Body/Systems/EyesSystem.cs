@@ -61,7 +61,9 @@ namespace Content.Server._Shitmed.Body.Systems
                 || organ.OrganIntegrity <= 0)
                 return;
 
-            _blindableSystem.SetEyeDamage((organ.Body.Value, blindable), (int) organ.OrganIntegrity);
+            // iss14 fix: integrity is what remains of the cap, so the eye damage is the missing part.
+            // Passing the integrity itself turned one point of eye damage into full blindness.
+            _blindableSystem.SetEyeDamage((organ.Body.Value, blindable), (int) (organ.IntegrityCap - organ.OrganIntegrity));
         }
 
         private void OnOrganEnabled(EntityUid uid, EyesComponent component, OrganEnabledEvent args)
