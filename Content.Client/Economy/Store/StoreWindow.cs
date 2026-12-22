@@ -96,7 +96,12 @@ public sealed partial class StoreWindow : FancyWindow
                 : name;
             text.AddChild(new Label { Text = label });
             if (item.Description != null)
-                text.AddChild(new Label { Text = Loc.GetString(item.Description), StyleClasses = { "LabelSubText" } });
+            {
+                // Wraps: outfit descriptions also explain how the item is worn.
+                var description = new RichTextLabel { StyleClasses = { "LabelSubText" } };
+                description.SetMessage(Loc.GetString(item.Description));
+                text.AddChild(description);
+            }
 
             var requirementMissing = false;
             if (!owned && item.RequiresUnlock is { } required)

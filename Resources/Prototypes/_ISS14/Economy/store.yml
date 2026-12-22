@@ -59,3 +59,12 @@
   category: store-category-loadouts
   loadout: ChristmasHatGreen
   price: 1000
+
+- type: storeItem
+  id: OutfitSantaHat
+  name: store-outfit-santa-hat
+  description: store-outfit-santa-hat-desc
+  kind: Loadout
+  category: store-category-loadouts
+  loadout: SantaHat
+  price: 1000

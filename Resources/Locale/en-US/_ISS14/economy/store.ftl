@@ -46,11 +46,13 @@ store-title-centcomm-favorite = CentComm's Favorite
 store-title-centcomm-favorite-desc = Someone up there likes you. Worn as the short title "CCF" so it does not clutter the chat.
 
 store-outfit-high-roller-tracksuit = High roller tracksuit
-store-outfit-high-roller-tracksuit-desc = Black tracksuit with gold stripes. Unlocks it as a jumpsuit choice in the passenger loadout.
+store-outfit-high-roller-tracksuit-desc = Black tracksuit with gold stripes. Pick it as your jumpsuit in the loadout of any job with a jumpsuit choice and you start the round wearing it.
 store-outfit-christmas-sweater = Christmas sweater outfit
-store-outfit-christmas-sweater-desc = Green knitted sweater with red trousers. Pick it as a trinket in your loadout and it starts in your backpack.
+store-outfit-christmas-sweater-desc = Green knitted sweater with red trousers. Pick it as your jumpsuit in the loadout of any job with a jumpsuit choice and you start the round wearing it.
 store-outfit-christmas-hat-green = Green Christmas hat
-store-outfit-christmas-hat-green-desc = A green Christmas hat with a white pompom. Pick it as a trinket in your loadout and it starts in your backpack.
+store-outfit-christmas-hat-green-desc = A green Christmas hat with a white pompom. Jobs with a headwear choice in their loadout start the round wearing it. For all other jobs pick it under Trinkets: it then starts in your backpack and you put it on yourself.
+store-outfit-santa-hat = Santa hat
+store-outfit-santa-hat-desc = The classic red hat with a foldable beard. Jobs with a headwear choice in their loadout start the round wearing it. For all other jobs pick it under Trinkets: it then starts in your backpack and you put it on yourself.
 
 cmd-storegrant-desc = Grants a player a store item without payment.
 cmd-storegrant-help = Usage: storegrant <player> <storeItem>

@@ -378,6 +378,8 @@
   - JumpsuitHawaiBlue
   - JumpsuitHawaiRed
   - JumpsuitHawaiYellow
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 # from _Goobstation/Loadouts/loadout_groups.yml
 - type: loadoutGroup
