@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Shared._Shitmed.Medical.Surgery;
@@ -225,6 +225,22 @@ public sealed class SurgeryTargetTest : GameTest
             var slash = new Content.Shared.Damage.DamageSpecifier(
                 server.ProtoMan.Index(SlashDamage), 15);
 
+            var leftArm = body.GetBodyChildrenOfType(patient,
+                    Content.Shared.Body.Part.BodyPartType.Arm,
+                    symmetry: Content.Shared.Body.Part.BodyPartSymmetry.Left)
+                .FirstOrNull();
+            Assert.That(leftArm, Is.Not.Null, "Patient has no left arm.");
+
+            var head = body.GetBodyChildrenOfType(patient, Content.Shared.Body.Part.BodyPartType.Head)
+                .FirstOrNull();
+            Assert.That(head, Is.Not.Null, "Patient has no head.");
+
+            // The test map has no air, so depending on when the pressure damage ticks every part can already
+            // be wounded at this point. Compare with the state before the hit instead of expecting none.
+            var armWoundsBefore = wounds.GetWoundableWounds(leftArm!.Value.Id).Count();
+            var headWoundsBefore = wounds.GetWoundableWounds(head!.Value.Id).Count();
+            var headDamageBefore = damageable.GetTotalDamage(head.Value.Id);
+
             // No targetPart passed - exactly how melee and projectiles call it. The part
             // must come from the attacker's TargetingComponent via origin.
             var dealt = damageable.TryChangeDamage((EntityUid?) patient, slash,
@@ -234,22 +250,14 @@ public sealed class SurgeryTargetTest : GameTest
             Assert.That(dealt, Is.Not.Null.And.Property("Empty").False,
                 "Damage with an attacker origin was dropped entirely.");
 
-            var leftArm = body.GetBodyChildrenOfType(patient,
-                    Content.Shared.Body.Part.BodyPartType.Arm,
-                    symmetry: Content.Shared.Body.Part.BodyPartSymmetry.Left)
-                .FirstOrNull();
-            Assert.That(leftArm, Is.Not.Null, "Patient has no left arm.");
-
-            var armWounds = wounds.GetWoundableWounds(leftArm!.Value.Id).ToList();
-            Assert.That(armWounds, Is.Not.Empty,
-                "Attacker aimed at the left arm of a downed target but the arm has no wounds - " +
+            Assert.That(wounds.GetWoundableWounds(leftArm.Value.Id).Count(), Is.GreaterThan(armWoundsBefore),
+                "Attacker aimed at the left arm of a downed target but the arm has no new wound - " +
                 "the targeting doll selection is not considered in the damage path.");
 
-            var head = body.GetBodyChildrenOfType(patient, Content.Shared.Body.Part.BodyPartType.Head)
-                .FirstOrNull();
-            Assert.That(head, Is.Not.Null, "Patient has no head.");
-            Assert.That(wounds.GetWoundableWounds(head!.Value.Id).ToList(), Is.Empty,
+            Assert.That(wounds.GetWoundableWounds(head.Value.Id).Count(), Is.EqualTo(headWoundsBefore),
                 "Damage aimed at the left arm also wounded the head - part selection leaked.");
+            Assert.That(damageable.GetTotalDamage(head.Value.Id), Is.EqualTo(headDamageBefore),
+                "Damage aimed at the left arm also damaged the head - part selection leaked.");
         });
 
         await server.WaitPost(() =>

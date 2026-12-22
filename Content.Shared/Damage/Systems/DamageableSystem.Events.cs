@@ -22,6 +22,7 @@ public sealed partial class DamageableSystem
 
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
         SubscribeLocalEvent<DamageableComponent, ComponentInit>(DamageableInit);
+        SubscribeLocalEvent<DamageableComponent, MapInitEvent>(DamageableMapInit); // iss14
         SubscribeLocalEvent<DamageableComponent, OnIrradiatedEvent>(OnIrradiated);
         SubscribeLocalEvent<DamageableComponent, RejuvenateEvent>(OnRejuvenate);
         SubscribeLocalEvent<DamageableComponent, ComponentHandleState>(DamageableHandleState);
@@ -164,6 +165,14 @@ public sealed partial class DamageableSystem
     /// </summary>
     private void DamageableInit(Entity<DamageableComponent> ent, ref ComponentInit _)
     {
+        ent.Comp.Damage.GetDamagePerGroup(ProtoMan, ent.Comp.DamagePerGroup);
+        ent.Comp.TotalDamage = ent.Comp.Damage.GetTotal();
+    }
+
+    // iss14: this used to run in ComponentInit, which changed the component of every body part as soon as
+    // it spawned, also on maps that are not initialized yet, so parts no longer saved as their prototype.
+    private void DamageableMapInit(Entity<DamageableComponent> ent, ref MapInitEvent _)
+    {
         // Shitmed Change Start - pre-populate the damage dictionary from the damage container so
         // wound/body-part damage bookkeeping has all supported types present.
         if (ent.Comp.DamageContainerID != null &&
@@ -188,7 +197,7 @@ public sealed partial class DamageableSystem
         // Shitmed Change End
 
         ent.Comp.Damage.GetDamagePerGroup(ProtoMan, ent.Comp.DamagePerGroup);
-        ent.Comp.TotalDamage = ent.Comp.Damage.GetTotal();
+        Dirty(ent); // iss14
     }
 
     private void OnIrradiated(Entity<DamageableComponent> ent, ref OnIrradiatedEvent args)

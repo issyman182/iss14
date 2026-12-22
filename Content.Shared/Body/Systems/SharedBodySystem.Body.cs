@@ -49,6 +49,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Utility;
 
 // Shitmed Change
+using Content.Shared._Shitmed.Body; // iss14
 using Content.Shared._Shitmed.Body.Events;
 using Content.Shared._Shitmed.Body.Part;
 using Content.Shared._Shitmed.CCVar;
@@ -71,6 +72,7 @@ using Content.Shared.Popups;
 using Robust.Shared.Configuration;
 using Robust.Shared.Timing;
 using Content.Shared.FixedPoint;
+using Content.Shared.Damage.Components; // iss14
 
 namespace Content.Shared.Body.Systems;
 
@@ -192,6 +194,16 @@ public partial class SharedBodySystem
         var prototype = Prototypes.Index(ent.Comp.Prototype.Value);
         MapInitBody(ent, prototype);
         EnsureComp<SurgeryTargetComponent>(ent); // Shitmed change
+
+        // iss14 fix: prototypes like corpses come with damage on the mob itself. The damage of a body is
+        // the sum of its parts, so without this the first hit reset a corpse to almost no damage and a
+        // defibrillator revived it. Hand the damage to the parts that were just spawned.
+        if (ent.Comp.BodyType == BodyType.Complex
+            && TryComp(ent, out DamageableComponent? damageable)
+            && Damageable.GetTotalDamage((ent.Owner, damageable)) > FixedPoint2.Zero)
+        {
+            Damageable.SetBodyDamage((ent.Owner, damageable), Damageable.GetPositiveDamage((ent.Owner, damageable)));
+        }
     }
 
     private void MapInitBody(EntityUid bodyEntity, BodyPrototype prototype)
