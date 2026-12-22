@@ -386,5 +386,4 @@ Stand: Lauf vom 2026-12-09 auf develop nach dem Upstream-Merge (1af3fbb24).
 
 ## Nicht vom Werkzeug bearbeitet
 
-- `cloud`: wird komplett von `Tools/iss14_gen_cloud.py` erzeugt, die Geräte stehen dort im Generator.
 - `centcomm`: bekommt keine Geräte.
