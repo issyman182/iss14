@@ -15,11 +15,11 @@ Verglichen wurden alle Entity-Prototypen. Neu sind 490 Stück, davon 356 Gegenst
 | chip exchanger | `ChipExchanger` | ja, 16 Maps |
 | legal terminal | `FineTerminal` | ja, 17 Maps |
 | task board | `TaskBoard` | ja, 17 Maps |
-| (ohne Namen) | `TaskBoardCargo` | ja: cloud |
-| (ohne Namen) | `TaskBoardEngineering` | ja: cloud |
-| (ohne Namen) | `TaskBoardMedical` | ja: cloud |
-| (ohne Namen) | `TaskBoardScience` | ja: cloud |
-| (ohne Namen) | `TaskBoardSecurity` | ja: cloud |
+| (ohne Namen) | `TaskBoardCargo` | nein |
+| (ohne Namen) | `TaskBoardEngineering` | nein |
+| (ohne Namen) | `TaskBoardMedical` | nein |
+| (ohne Namen) | `TaskBoardScience` | nein |
+| (ohne Namen) | `TaskBoardSecurity` | nein |
 | mosin crate | `CrateArmoryMosin` | nein |
 | (ohne Namen) | `SpawnPointGhostSpaceChangeling` | nein |
 | industrial smelter | `IndustrialSmelter` | nein |

@@ -126,7 +126,7 @@
       color: red
   - type: Vinyl
     song:
-      path: /Audio/Lobby/space_asshole.ogg # Reusing the lobby music.
+      path: /Audio/_Starlight/RadioStation/Vinyls/music/space_asshole.ogg # iss14: mono copy of the lobby music, stereo cannot be played positionally
 - type: entity
   parent: BaseVinylDisc
   id: VinylDriverUpdate
