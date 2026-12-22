@@ -60,6 +60,10 @@ public sealed partial class DamageableSystem : EntitySystem
 
     private ProtoId<DamageGroupPrototype>[] _vitalOnlyDamageTypes = { "Airloss", "Toxin", "Genetic", "Metaphysical" }; // Goobstation
 
+    // iss14: groups that no body part container supports. A part takes these when the container of its body does,
+    // otherwise mobs like the hellspawn could never take the holy damage they are weak to.
+    private ProtoId<DamageGroupPrototype>[] _bodyContainerDamageTypes = { "Metaphysical" };
+
     /// <summary>
     ///     If the damage in a DamageableComponent was changed this function should be called.
     /// </summary>
