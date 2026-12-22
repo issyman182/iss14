@@ -27,6 +27,36 @@ public sealed partial class DamageableSystem
         return _supportedTypesByContainer[container.Value].Contains(type);
     }
 
+    // iss14 Start
+    /// <returns>If the type belongs to one of the given damage groups</returns>
+    private bool IsInGroups(ProtoId<DamageGroupPrototype>[] groups, ProtoId<DamageTypePrototype> type)
+    {
+        foreach (var group in groups)
+        {
+            if (ProtoMan.TryIndex(group, out var groupProto) && groupProto.DamageTypes.Contains(type))
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <returns>If an entity without <see cref="InjurableComponent"/>, like a body part, can take the given damage type</returns>
+    private bool PartSupportsType(EntityUid uid, DamageableComponent damageable, ProtoId<DamageTypePrototype> type)
+    {
+        if (damageable.Damage.DamageDict.ContainsKey(type))
+            return true;
+
+        if (damageable.DamageContainerID is { } container && SupportsType(container, type))
+            return true;
+
+        // No part container knows these types, so the container of the body the part belongs to decides.
+        return IsInGroups(_bodyContainerDamageTypes, type)
+               && TryComp(uid, out BodyPartComponent? part)
+               && _injurableQuery.TryComp(part.Body, out var bodyInjurable)
+               && SupportsType(bodyInjurable.DamageContainer, type);
+    }
+    // iss14 End
+
     public DamageModifierSet? GetDamageModifierSet(Entity<DamageableComponent?> entity)
     {
         if (!_damageableQuery.Resolve(entity, ref entity.Comp, false)
@@ -63,6 +93,69 @@ public sealed partial class DamageableSystem
 
         OnEntityDamageChanged((ent, ent.Comp));
     }
+
+    // iss14 Start
+    /// <summary>
+    ///     Directly sets the damage of an entity with a part-based body.
+    /// </summary>
+    /// <remarks>
+    ///     <see cref="SetDamage"/> only writes the component it is given, but the damage of a body is the sum of
+    ///     its parts and its mob state depends on the vital ones. This splits the damage evenly between the vital
+    ///     parts, clears the other parts and then sets the damage on the body itself. Like <see cref="SetDamage"/>
+    ///     it does not create wounds. Entities without body parts just get <see cref="SetDamage"/>.
+    /// </remarks>
+    public void SetBodyDamage(Entity<DamageableComponent?> ent, DamageSpecifier damage)
+    {
+        if (!_damageableQuery.Resolve(ent, ref ent.Comp, false))
+            return;
+
+        var vitalParts = new List<Entity<DamageableComponent>>();
+        if (_bodyQuery.TryComp(ent, out var body) && body.BodyType == BodyType.Complex)
+        {
+            foreach (var (part, _) in _body.GetVitalBodyChildren(ent, body))
+            {
+                if (_damageableQuery.TryComp(part, out var partDamageable))
+                    vitalParts.Add((part, partDamageable));
+            }
+        }
+
+        if (vitalParts.Count == 0)
+        {
+            SetDamage(ent, damage);
+            return;
+        }
+
+        // FixedPoint2 division truncates, the first vital part takes what is left over.
+        var perPart = damage / vitalParts.Count;
+        var firstPart = damage - perPart * FixedPoint2.New(vitalParts.Count - 1);
+
+        foreach (var (part, _) in _body.GetBodyChildren(ent, body))
+        {
+            if (!_damageableQuery.TryComp(part, out var partDamageable))
+                continue;
+
+            // Unlike SetDamage this keeps the types the part started with in its dict.
+            var dict = partDamageable.Damage.DamageDict;
+            foreach (var type in dict.Keys)
+            {
+                dict[type] = FixedPoint2.Zero;
+            }
+
+            var index = vitalParts.FindIndex(vital => vital.Owner == part);
+            if (index >= 0)
+            {
+                foreach (var (type, amount) in (index == 0 ? firstPart : perPart).DamageDict)
+                {
+                    dict[type] = amount;
+                }
+            }
+
+            OnEntityDamageChanged((part, partDamageable));
+        }
+
+        SetDamage(ent, damage);
+    }
+    // iss14 End
 
     /// <summary>
     ///     Applies damage specified via a <see cref="DamageSpecifier"/>.
@@ -320,6 +413,26 @@ public sealed partial class DamageableSystem
             }
             else
                 damagePerPart = ApplySplitDamageBehaviors(splitDamageBehavior, adjustedDamage, targetedBodyParts);
+
+            // iss14 fix: FixedPoint2 division truncates, so splitting damage lost up to 0.01 per part
+            // (200 split over the 3 vital parts only applied 199.98 and did not kill). The first part
+            // takes the remainder.
+            DamageSpecifier? splitRemainder = null;
+            if (multipliers == null)
+            {
+                foreach (var (type, value) in adjustedDamage.DamageDict)
+                {
+                    if (value <= 0 || !damagePerPart.DamageDict.TryGetValue(type, out var perPart))
+                        continue;
+
+                    var lost = value - perPart * targetedBodyParts.Count;
+                    if (lost <= 0)
+                        continue;
+
+                    splitRemainder ??= new DamageSpecifier();
+                    splitRemainder.DamageDict[type] = lost;
+                }
+            }
             var appliedDamage = new DamageSpecifier();
             var surplusHealing = new DamageSpecifier();
             for (var i = 0; i < targetedBodyParts.Count; i++)
@@ -329,6 +442,8 @@ public sealed partial class DamageableSystem
                 if (multipliers != null && multipliers.Count == targetedBodyParts.Count)
                     modifiedDamage *= multipliers[i];
                 modifiedDamage += surplusHealing;
+                if (i == 0 && splitRemainder != null) // iss14 fix: see above
+                    modifiedDamage += splitRemainder;
                 // Goob edit end
 
                 // Apply damage to this part
@@ -494,7 +609,12 @@ public sealed partial class DamageableSystem
             if (!dict.TryGetValue(type, out var oldValue))
             {
                 // iss14: sparse dict - only allow types the entity's damage container supports.
-                if (injurable == null || !SupportsType(injurable.DamageContainer, type))
+                // iss14 fix: body parts have no InjurableComponent, their container is the one on the
+                // DamageableComponent. Without it a part whose damage was set with SetDamage (polymorph
+                // damage transfer) could never take the damage types that got dropped from its dict again.
+                if (injurable != null
+                        ? !SupportsType(injurable.DamageContainer, type)
+                        : !PartSupportsType(uid, damageable, type))
                     continue;
 
                 oldValue = FixedPoint2.Zero;
@@ -1154,6 +1274,25 @@ public sealed partial class DamageableSystem
         if (!_injurableQuery.Resolve(ent, ref ent.Comp, false))
             return false;
 
-        return SupportsType(ent.Comp.DamageContainer, type);
+        if (!SupportsType(ent.Comp.DamageContainer, type)) // iss14: the body parts are checked as well
+            return false;
+
+        // iss14 Start - damage to a part-based body lands on its parts, so one of the parts the damage is
+        // routed to has to take the type as well (a skeleton's parts do not take poison, for example).
+        if (!_bodyQuery.TryComp(ent, out var body) || body.BodyType != BodyType.Complex)
+            return true;
+
+        var vitalOnly = IsInGroups(_vitalOnlyDamageTypes, type);
+        foreach (var (part, partComp) in _body.GetBodyChildren(ent, body))
+        {
+            if (vitalOnly && (partComp.PartType & BodyPartType.Vital) == 0)
+                continue;
+
+            if (_damageableQuery.TryComp(part, out var partDamageable) && PartSupportsType(part, partDamageable, type))
+                return true;
+        }
+
+        return false;
+        // iss14 End
     }
 }

@@ -62,3 +62,23 @@
   license: "CC-BY-SA-4.0"
   copyright: "Beptol Corporation Acoustics"
   source: "https://pastebin.com/tMv0U86J"
+
+- files: ["Untitled#7.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "Tommaso Croce"
+  source: "https://freemusicarchive.org/music/Dilating_Times/news-from-malta-vol-1/untitled-7/"
+
+- files: ["hit_em.ogg"]
+  license: "CC-BY-4.0" # As confirmed via email (note from Starlight)
+  copyright: "CrayZGamR"
+  source: "https://www.youtube.com/watch?v=fORzS8OYJmU"
+
+- files: ["cryonauseogenesis.ogg", "heartloose.ogg", "plasmaflare.ogg"]
+  license: "CC-BY-SA-4.0"
+  copyright: "hermitsabee"
+  source: "https://soundcloud.com/hermitsabee/sets/starlight-radio"
+
+- files: ["welcome_to_ss14.ogg"]
+  license: "CC-BY-SA-4.0"
+  copyright: "Created by Alice (discord: krim_dubz)"
+  source: "https://soundcloud.com/thyalteredone/welcome-to-ss14-finale"

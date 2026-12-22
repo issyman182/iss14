@@ -3,10 +3,12 @@ Order: 2
 Entries:
 - author: issyman182
   version: iss14:1.10.0
-  time: '2026-12-18'
+  time: '2026-12-22'
   changes:
   - message: Bagel, Box, Elkridge, Exo, Hike, Marathon, Plasma, Snowball, Sushi and Tram are back in sync with upstream and pick up the upstream map updates. The economy and casino devices, task boards and the Peer Review Console were placed again on each of them.
     type: Tweak
+  - message: Cloud Station has been removed from the game and the map rotation.
+    type: Remove
   id: 5
 - author: issyman182
   version: iss14:1.9.0

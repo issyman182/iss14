@@ -1,6 +1,5 @@
 using System.Numerics;
 using Robust.Client.Graphics;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Client.TextScreen;
 
@@ -162,7 +161,10 @@ public partial struct TextScreenRow()
     /// <summary>
     /// The time this row should next scroll the text by a pixel.
     /// </summary>
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
+    /// <remarks>
+    /// Not a time offset: prototypes hold the reserved "never" value, and offsets must be zero in prototypes.
+    /// </remarks>
+    [DataField]
     public TimeSpan NextScroll = TimeSpan.MaxValue;
 
     /// <summary>

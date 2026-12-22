@@ -116,8 +116,6 @@
     - id: VinylSponsoredBySyndicate
     - id: VinylTraitorousIntent
     - id: VinylViolet
-    - id: VinylPeakAsshole # Space asshole but deep fried.
-      weight: 0.05
     #Starlight-start
     - id: VinylCrazyBot
     - id: VinylD2
@@ -126,11 +124,17 @@
     - id: VinylSilverAndCold
     - id: VinylCirclesOfBlackAndRed
     - id: VinylDepressedWawaTriesToProtest
-    - id: VinylSpaceAsshole
     - id: VinylDriverUpdate
     - id: VinylResonantInfinite
     - id: VinylVadeRetro
     - id: VinylConcreteFlavoured
     - id: VinylDamperII
     - id: VinylCathode
+    - id: VinylLaw2OpenArmory
+    - id: VinylUntitled7
+    - id: VinylHitEm
+    - id: VinylCryonauseogenesis
+    - id: VinylHeartloose
+    - id: VinylPlasmaflare
+    - id: VinylWelcomeToSS14
     #Starlight-end

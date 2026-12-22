@@ -53,7 +53,6 @@ public sealed class DefibrillatorTest : InteractionTest
         await SpawnTarget(TargetProtoId);
 
         var targetMobState = Comp<MobStateComponent>();
-        var targetDamageable = Comp<DamageableComponent>();
 
         // Check that the target has no damage and is not crit or dead.
         Assert.Multiple(() =>
@@ -69,7 +68,7 @@ public sealed class DefibrillatorTest : InteractionTest
         var deathDamage = new DamageSpecifier(ProtoMan.Index(BluntDamageTypeId), deathThreshold);
 
         // Kill the target by applying blunt damage.
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), deathDamage));
+        await Server.WaitPost(() => damageableSystem.SetBodyDamage(STarget.Value, deathDamage));
         await RunTicks(3);
 
         // Check that the target is dead.
@@ -98,7 +97,7 @@ public sealed class DefibrillatorTest : InteractionTest
         });
 
         // Set the damage halfway between the crit and death thresholds so that the target can be revived.
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), critDamage));
+        await Server.WaitPost(() => damageableSystem.SetBodyDamage(STarget.Value, critDamage));
         await RunTicks(3);
 
         // Check that the target is still dead.
@@ -131,7 +130,6 @@ public sealed class DefibrillatorTest : InteractionTest
         var bed = ToServer(await Spawn(BedProtoId));
 
         var targetMobState = Comp<MobStateComponent>();
-        var targetDamageable = Comp<DamageableComponent>();
         var targetBuckle = Comp<BuckleComponent>();
 
         await Server.WaitPost(() => buckleSystem.TryBuckle(STarget.Value, null, bed));
@@ -144,9 +142,9 @@ public sealed class DefibrillatorTest : InteractionTest
         var critDamage = new DamageSpecifier(ProtoMan.Index(BluntDamageTypeId), (critThreshold + deathThreshold) / 2);
         var deathDamage = new DamageSpecifier(ProtoMan.Index(BluntDamageTypeId), deathThreshold);
 
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), deathDamage));
+        await Server.WaitPost(() => damageableSystem.SetBodyDamage(STarget.Value, deathDamage));
         await RunTicks(3);
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), critDamage));
+        await Server.WaitPost(() => damageableSystem.SetBodyDamage(STarget.Value, critDamage));
         await RunTicks(3);
         Assert.That(targetMobState.CurrentState, Is.EqualTo(MobState.Dead), "Target mob was not dead before being defibrillated.");
 
