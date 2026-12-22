@@ -49,6 +49,8 @@
   - ClothingNeckAutismPin
   - ClothingNeckGoldAutismPin
   - TowelColorWhite
+  - ChristmasHatGreenBackpack # iss14: Economy — store outfit
+  - SantaHatBackpack # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: AssistiveItems
@@ -114,6 +116,8 @@
   loadouts:
   - CaptainHead
   - CaptainCap
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: CaptainJumpsuit
@@ -123,6 +127,8 @@
   - CaptainJumpskirt
   - CaptainFormalSuit
   - CaptainFormalSkirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: CaptainNeck
@@ -160,6 +166,8 @@
   minLimit: 0
   loadouts:
   - HoPHead
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: HoPJumpsuit
@@ -167,6 +175,8 @@
   loadouts:
   - HoPJumpsuit
   - HoPJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: HoPNeck
@@ -208,6 +218,8 @@
   - AncientJumpsuit
   - RainbowJumpsuit
   - RainbowJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: PassengerFace
@@ -265,6 +277,8 @@
   loadouts:
   - BartenderHead
   - BartenderBowler
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: BartenderJumpsuit
@@ -273,6 +287,8 @@
   - BartenderJumpsuit
   - BartenderJumpskirt
   - BartenderJumpsuitPurple
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: BartenderOuterClothing
@@ -302,6 +318,8 @@
   minLimit: 0
   loadouts:
   - ChefHead
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ChefMask
@@ -316,6 +334,8 @@
   loadouts:
   - ChefJumpsuit
   - ChefJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ChefOuterClothing
@@ -340,6 +360,8 @@
   - LibrarianJumpskirt
   - CuratorJumpsuit
   - CuratorJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 #- type: loadoutGroup
 #  id: LibrarianJobTrinkets
@@ -361,6 +383,8 @@
   - LawyerJumpskirtRed
   - LawyerJumpsuitGood
   - LawyerJumpskirtGood
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: LawyerNeck
@@ -385,6 +409,8 @@
   - ChaplainPlagueHat
   - ChaplainWitchHat
   - ChaplainWitchHatAlt
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ChaplainMask
@@ -401,6 +427,8 @@
   - ChaplainJumpskirt
   - ChaplainRobesLight
   - ChaplainRobesDark
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ChaplainOuterClothing
@@ -451,6 +479,8 @@
   minLimit: 0
   loadouts:
   - JanitorHead
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: JanitorJumpsuit
@@ -458,6 +488,8 @@
   loadouts:
   - JanitorJumpsuit
   - JanitorJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: JanitorGloves
@@ -489,6 +521,8 @@
   loadouts:
   - BotanistHead
   - BotanistBandana
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: BotanistJumpsuit
@@ -497,6 +531,8 @@
   - BotanistJumpsuit
   - BotanistJumpskirt
   - BotanistOveralls
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: BotanistBackpack
@@ -528,6 +564,8 @@
   - JesterHat
   - JesterAltHat
   - ClownMitre
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ClownJumpsuit
@@ -537,6 +575,8 @@
   - ClownSkirt
   - JesterSuit
   - JesterAltSuit
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ClownBackpack
@@ -586,6 +626,8 @@
   - MimeHead
   - MimeFrenchBeret
   - MimeCap
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: MimeMask
@@ -601,6 +643,8 @@
   loadouts:
   - MimeJumpsuit
   - MimeJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: MimeBackpack
@@ -636,6 +680,8 @@
   loadouts:
   - MusicianJumpsuit
   - MusicianJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: MusicianOuterClothing
@@ -693,6 +739,8 @@
   loadouts:
   - QuartermasterHead
   - QuartermasterBeret
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: QuartermasterJumpsuit
@@ -704,6 +752,8 @@
   - QuartermasterTurtleneckSkirt
   - QuartermasterFormalSuit
   - QuartermasterFormalDress
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: QuartermasterNeck
@@ -739,6 +789,8 @@
   minLimit: 0
   loadouts:
   - CargoTechnicianHead
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: CargoTechnicianJumpsuit
@@ -746,6 +798,8 @@
   loadouts:
   - CargoTechnicianJumpsuit
   - CargoTechnicianJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: CargoTechnicianBackpack
@@ -818,6 +872,8 @@
   loadouts:
   - ChiefEngineerHead
   - ChiefEngineerBeret
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ChiefEngineerJumpsuit
@@ -827,6 +883,8 @@
   - ChiefEngineerJumpskirt
   - ChiefEngineerTurtleneck
   - ChiefEngineerTurtleneckSkirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ChiefEngineerNeck
@@ -862,6 +920,8 @@
   loadouts:
   - YellowJumpsuit
   - YellowJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 #- type: loadoutGroup
 #  id: TechnicalAssistantJobTrinkets
@@ -878,6 +938,8 @@
   - StationEngineerHardhatOrange
   - StationEngineerHardhatRed
   - SeniorEngineerBeret
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: StationEngineerJumpsuit
@@ -888,6 +950,8 @@
   - StationEngineerHazardsuit
   - SeniorEngineerJumpsuit
   - SeniorEngineerJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: StationEngineerBackpack
@@ -932,6 +996,8 @@
   - AtmosphericTechnicianJumpsuit
   - AtmosphericTechnicianJumpskirt
   - AtmosphericTechnicianJumpsuitCasual
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: AtmosphericTechnicianOuterClothing
@@ -978,6 +1044,8 @@
   minLimit: 0
   loadouts:
   - ResearchDirectorBeret
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ResearchDirectorNeck
@@ -993,6 +1061,8 @@
   loadouts:
   - ResearchDirectorJumpsuit
   - ResearchDirectorJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ResearchDirectorOuterClothing
@@ -1023,6 +1093,8 @@
   - RoboticistCap
   - SkullBandana
   - ScientificBeret
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ScientistNeck
@@ -1041,6 +1113,8 @@
   - RoboticistJumpskirt
   - SeniorResearcherJumpsuit
   - SeniorResearcherJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ScientistBackpack
@@ -1098,6 +1172,8 @@
   loadouts:
   - WhiteJumpsuit
   - WhiteJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 #- type: loadoutGroup
 #  id: ResearchAssistantJobTrinkets
@@ -1113,6 +1189,8 @@
   loadouts:
   - HeadofSecurityHead
   - HeadofSecurityBeret
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: HeadofSecurityJumpsuit
@@ -1124,6 +1202,8 @@
   - HeadofSecurityTurtleneckSkirt
   - HeadofSecurityFormalSuit
   - HeadofSecurityFormalSkirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: HeadofSecurityNeck
@@ -1154,6 +1234,8 @@
   loadouts:
   - WardenHead
   - WardenBeret
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: WardenJumpsuit
@@ -1161,6 +1243,8 @@
   loadouts:
   - WardenJumpsuit
   - WardenJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: WardenOuterClothing
@@ -1185,6 +1269,8 @@
   - SecurityBeret
   - SecurityHat
   - TrooperHat
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: SecurityJumpsuit
@@ -1197,6 +1283,8 @@
   - SeniorOfficerJumpsuit
   - SeniorOfficerJumpskirt
   - TrooperUniform
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: SecurityBackpack
@@ -1249,6 +1337,8 @@
   loadouts:
   - DetectiveFedora
   - DetectiveFedoraGrey
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: DetectiveNeck
@@ -1265,6 +1355,8 @@
   - DetectiveJumpskirt
   - NoirJumpsuit
   - NoirJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: DetectiveOuterClothing
@@ -1288,6 +1380,8 @@
   loadouts:
   - RedJumpsuit
   - RedJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 #- type: loadoutGroup
 #  id: SecurityCadetJobTrinkets
@@ -1312,6 +1406,8 @@
   loadouts:
   - ReporterJumpsuit
   - JournalistJumpsuit
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ReporterHead
@@ -1319,6 +1415,8 @@
   minLimit: 0
   loadouts:
   - ReporterPressFedora
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ReporterOuterClothing
@@ -1339,6 +1437,8 @@
   loadouts:
   - PsychologistJumpsuit
   - PsychologistJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 #- type: loadoutGroup
 #  id: PsychologistJobTrinkets
@@ -1354,6 +1454,8 @@
   loadouts:
   - TramDriverJumpsuit
   - TramDriverJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: TramDriverOuterClothing
@@ -1367,6 +1469,8 @@
   name: loadout-group-tramdriver-hat
   loadouts:
   - TramDriverHat
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: TramDriverGloves

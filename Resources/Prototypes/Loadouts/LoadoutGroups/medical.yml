@@ -41,6 +41,8 @@
   loadouts:
   - ChiefMedicalOfficerBeret
   - CMOMedicalHeadMirror
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ChiefMedicalOfficerJumpsuit
@@ -50,6 +52,8 @@
   - ChiefMedicalOfficerJumpskirt
   - ChiefMedicalOfficerTurtleneckJumpsuit
   - ChiefMedicalOfficerTurtleneckJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ChiefMedicalOfficerOuterClothing
@@ -94,6 +98,8 @@
   - GreenSurgeryCap
   - PurpleSurgeryCap
   - NurseHat
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: MedicalDoctorJumpsuit
@@ -106,6 +112,8 @@
   - MedicalBlueScrubs
   - MedicalGreenScrubs
   - MedicalPurpleScrubs
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: MedicalDoctorOuterClothing
@@ -137,6 +145,8 @@
   loadouts:
   - WhiteJumpsuit
   - WhiteJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 #- type: loadoutGroup
 #  id: MedicalInternJobTrinkets
@@ -152,6 +162,8 @@
   loadouts:
   - ChemistJumpsuit
   - ChemistJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ChemistOuterClothing
@@ -184,6 +196,8 @@
   minLimit: 0
   loadouts:
   - ParamedicHead
+  - ChristmasHatGreen # iss14: Economy — store outfit
+  - SantaHat # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ParamedicJumpsuit
@@ -191,6 +205,8 @@
   loadouts:
   - ParamedicJumpsuit
   - ParamedicJumpskirt
+  - HighRollerTracksuit # iss14: Economy — store outfit
+  - ChristmasSweaterOutfit # iss14: Economy — store outfit
 
 - type: loadoutGroup
   id: ParamedicOuterClothing
