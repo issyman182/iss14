@@ -40,6 +40,11 @@ public sealed partial class WoundSystem
             RaiseLocalEvent(uid, ref ev);
         }
 
+        // iss14 fix: the event above can remove the wound from its part (the part getting destroyed),
+        // there is nothing left to update then.
+        if (!wound.HoldingWoundable.IsValid())
+            return;
+
         CheckSeverityThresholds(uid, wound.HoldingWoundable, wound, woundable);
         Dirty(uid, wound);
 
@@ -81,6 +86,11 @@ public sealed partial class WoundSystem
             && wound.MangleSeverity != null
             && HasWoundsExceedingMangleSeverity(wound.HoldingWoundable))
             _trauma.ApplyMangledTraumas(wound.HoldingWoundable, uid, severity, woundable);
+
+        // iss14 fix: the event or the traumas above can remove the wound from its part (a mangled part
+        // getting destroyed). The old woundable component then no longer belongs to the wound's part.
+        if (!wound.HoldingWoundable.IsValid())
+            return;
 
         CheckSeverityThresholds(uid, wound.HoldingWoundable, wound, woundable);
     }

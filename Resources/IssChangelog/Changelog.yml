@@ -19,6 +19,14 @@ Entries:
     type: Fix
   - message: The NanoMed and Robotech Deluxe restock crates cost more at cargo (2500 and 1700), so they can no longer be bought and sold back at a profit.
     type: Tweak
+  - message: Eye damage is counted correctly again. A single welding flash without eye protection made you fully blind, while heavy eye damage that should blind did not.
+    type: Fix
+  - message: The suicide command kills reliably again. It could leave the body alive just below the death threshold while you were already a ghost.
+    type: Fix
+  - message: Corpses that spawn in the world (salvage wrecks, corpse spawners, dead mice) keep their injuries. Before, the first hit reset them to almost no damage and a defibrillator could bring them back.
+    type: Fix
+  - message: Hellspawn and the corrupted corgis take holy damage again.
+    type: Fix
   id: 20
 - author: issyman182
   version: iss14:1.9.0

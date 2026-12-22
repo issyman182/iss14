@@ -67,6 +67,7 @@ public sealed class SuicideCommandTests : GameTest
     [SidedDependency(Side.Server)] private SharedHandsSystem _sHandsSystem = default!;
     [SidedDependency(Side.Server)] private SharedMindSystem _sMindSystem = default!;
     [SidedDependency(Side.Server)] private MobStateSystem _sMobStateSystem = default!;
+    [SidedDependency(Side.Server)] private MobThresholdSystem _sMobThresholdSystem = default!;
     [SidedDependency(Side.Server)] private TagSystem _sTagSystem = default!;
 
     /// <summary>
@@ -113,6 +114,7 @@ public sealed class SuicideCommandTests : GameTest
         var mindComponent = SComp<MindComponent>(mind.Value);
         var mobStateComp = SComp<MobStateComponent>(player);
         var mobThresholdsComp = SComp<MobThresholdsComponent>(player);
+        var damageableComp = SComp<DamageableComponent>(player);
         var slashProto = SProtoMan.Index(DamageType);
 
         await Server.WaitPost(() =>
@@ -135,7 +137,9 @@ public sealed class SuicideCommandTests : GameTest
                 Assert.That(_sMobStateSystem.IsDead(player, mobStateComp));
                 Assert.That(STryComp<GhostComponent>(mindComponent.CurrentEntity, out var ghostComp) &&
                             !ghostComp.CanReturnToBody);
-                Assert.That(_sDamageableSystem.GetTotalDamage(player), Is.EqualTo(lethalDamageThreshold));
+                // iss14: with body parts the mob dies from the damage on its vital parts, damage on the limbs
+                // (like the low pressure damage from before the test) does not count towards the threshold.
+                Assert.That(_sMobThresholdSystem.CheckVitalDamage(player, damageableComp), Is.EqualTo(lethalDamageThreshold));
             }
         });
     }
