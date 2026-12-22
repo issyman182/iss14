@@ -222,3 +222,114 @@
   - type: Vinyl
     song:
       path: /Audio/_Starlight/RadioStation/Vinyls/music/Cathode.ogg
+
+- type: entity
+  parent: BaseVinylDisc
+  id: VinylLaw2OpenArmory
+  name: "vinyl: Law 2 Open Armory"
+  description: "A fast pace electronic tune. By: mrjajkes"
+  components:
+  - type: Sprite
+    state: default
+    layers:
+    - state: default
+    - state: label
+      color: "#8f2222"
+  - type: Vinyl
+    song:
+      path: /Audio/_Goobstation/RadioStation/Vinyls/music/mrjajkes/LAW2OPENARMORY.ogg
+
+- type: entity
+  parent: BaseVinylDisc
+  id: VinylUntitled7
+  name: "vinyl: Untitled #7"
+  description: "A slow paced shoegaze esque tune. Heavy synth lead. By: Tommaso Croce"
+  components:
+  - type: Sprite
+    state: default
+    layers:
+    - state: default
+    - state: label
+      color: "#8a8792"
+  - type: Vinyl
+    song:
+      path: /Audio/_Starlight/RadioStation/Vinyls/music/Untitled#7.ogg
+
+- type: entity
+  parent: BaseVinylDisc
+  id: VinylHitEm
+  name: "vinyl: HIT 'EM!"
+  description: "A high energy, high BPM 5/4 breakcore song. By: CrayZ"
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - state: label
+      color: "#35ffff"
+  - type: Vinyl
+    song:
+      path: /Audio/_Starlight/RadioStation/Vinyls/music/hit_em.ogg
+
+- type: entity
+  parent: BaseVinylDisc
+  id: VinylCryonauseogenesis
+  name: "vinyl: Cryonauseogenesis"
+  description: "A swirling, upbeat rock song in 7/8, inspired by the tale of the NTSS Endymion. By: hermitsabee"
+  components:
+  - type: Sprite
+    layers:
+    - state: base-light
+    - state: base-shine
+    - state: label
+      color: "#7eb389"
+  - type: Vinyl
+    song:
+      path: /Audio/_Starlight/RadioStation/Vinyls/music/cryonauseogenesis.ogg
+
+- type: entity
+  parent: BaseVinylDisc
+  id: VinylHeartloose
+  name: "vinyl: Heartloose"
+  description: "A romantic rock ballad, perfect for the end of the world. By: hermitsabee"
+  components:
+  - type: Sprite
+    layers:
+    - state: base-light
+    - state: base-shine
+    - state: label
+      color: "#7eb389"
+  - type: Vinyl
+    song:
+      path: /Audio/_Starlight/RadioStation/Vinyls/music/heartloose.ogg
+
+- type: entity
+  parent: BaseVinylDisc
+  id: VinylPlasmaflare
+  name: "vinyl: Plasmaflare"
+  description: "An intense jazz fusion track filled with synthetic guitars and gas leaks. By: hermitsabee"
+  components:
+  - type: Sprite
+    layers:
+    - state: base-light
+    - state: base-shine
+    - state: label
+      color: "#7eb389"
+  - type: Vinyl
+    song:
+      path: /Audio/_Starlight/RadioStation/Vinyls/music/plasmaflare.ogg
+
+- type: entity
+  parent: BaseVinylDisc
+  id: VinylWelcomeToSS14
+  name: "vinyl: Welcome To SS14"
+  description: "Music about video game. By: Alice"
+  components:
+  - type: Sprite
+    layers:
+    - state: base-light
+    - state: base-shine
+    - state: label
+      color: "#4d32ba"
+  - type: Vinyl
+    song:
+      path: /Audio/_Starlight/RadioStation/Vinyls/music/welcome_to_ss14.ogg

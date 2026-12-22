@@ -1,0 +1,37 @@
+# iss14: mono jukebox tracks taken from Trauma Station (https://github.com/Trauma-Station/Trauma-Station).
+# Only tracks whose license permits commercial use were taken over.
+
+- files: ["running_out.ogg"]
+  license: "CC-BY-3.0"
+  copyright: "Created by Bolgarich, converted to mono"
+  source: "https://www.youtube.com/watch?v=SzEp2nv6oZ4"
+
+- files: ["sound_station_14.ogg"]
+  license: "CC-BY-3.0"
+  copyright: "Created by Donchan, converted to mono"
+  source: "https://www.youtube.com/watch?v=4nUpeYLKUns"
+
+- files: ["countdown.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Created by qwertyquerty, converted to mono"
+  source: "https://github.com/BeeStation/BeeStation-Hornet/commit/7f48971438492805af286023a72e7609a729234a"
+
+- files: ["blatantly_nuclear.ogg"]
+  license: "CC-BY-3.0"
+  copyright: "Created by mrjajkes, converted to mono"
+  source: "https://www.youtube.com/watch?v=f5URIS00IIc"
+
+- files: ["last_call.ogg"]
+  license: "CC-BY-3.0"
+  copyright: "Created by mrjajkes, converted to mono"
+  source: "https://www.youtube.com/watch?v=r29OdkQRYbg"
+
+- files: ["Colonial_Marines_The_Final_Battle.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "Original music by @Bobik-music, converted to mono"
+  source: "https://www.youtube.com/watch?v=tLfHbai7yzc"
+
+- files: ["mind_crawler.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Created by Merct, converted to mono"
+  source: "https://github.com/BeeStation/BeeStation-Hornet/commit/b927d6ef0fc309a5c68f7bd4c41f822d71fa06ed"

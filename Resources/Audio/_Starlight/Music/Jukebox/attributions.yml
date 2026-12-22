@@ -1,0 +1,47 @@
+# iss14: mono jukebox tracks taken from Starlight (https://github.com/ss14Starlight/space-station-14).
+# Only tracks whose license permits commercial use were taken over.
+
+- files: ["drunk_reflections_by_JAM.ogg"]
+  license: "CC0-1.0"
+  copyright: "JAM, https://modarchive.org/index.php?request=view_profile&query=81691"
+  source: "https://modarchive.org/index.php?request=view_by_moduleid&query=168639"
+
+- files:
+  - "cue_ball_by_christofori.ogg"
+  - "jazzical_interpolation_by_christofori.ogg"
+  - "shades_of_futility_by_christofori.ogg"
+  - "the_drunken_monkey_by_christofori.ogg"
+  - "the_midnight_cry_by_christofori.ogg"
+  license: "CC0-1.0"
+  copyright: "Christofori, http://www.christofori.net"
+  source: "https://modarchive.org/index.php?request=view_profile&query=69248"
+
+- files: ["endless_space.ogg"]
+  license: "CC-BY-3.0"
+  copyright: "Endless Space by SolusLunes. Converted from MP3 to OGG."
+  source: "https://www.newgrounds.com/audio/listen/67583"
+
+- files: ["echoes-in-the-deep.ogg"]
+  license: "CC-BY-ND-4.0"
+  copyright: "Echoes in the Deep by nightyshade @ Trieste Port Discord"
+  source: "https://discord.com/channels/1253266481093808140/1307494081366069331/1370530213653385286"
+
+- files: ["timefracture.ogg"]
+  license: "CC-BY-3.0"
+  copyright: "Timefracture by Bad History, shortened by InanimateIJK."
+  source: "https://www.youtube.com/watch?v=INBbCL335NE"
+
+- files: ["thestation.ogg"]
+  license: "CC0-1.0"
+  copyright: "Created by A-Guy173"
+  source: "https://github.com/A-Guy173/Music/tree/main"
+
+- files: ["HOME_Burn_Chamber_Starlight.ogg"]
+  license: "CC-BY-ND-4.0"
+  copyright: "Created by Randy Goffe (HOME) for Starlight SS14"
+  source: "https://github.com/ss14Starlight/space-station-14/tree/Starlight/Resources/Audio/_Starlight/Lobby/HOME_Burn_Chamber_Starlight.ogg"
+
+- files: ["stenchOfWhiskey.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "Stench of Whiskey, by hermitsabee"
+  source: "https://www.youtube.com/watch?v=DEnavbxRlf8"
