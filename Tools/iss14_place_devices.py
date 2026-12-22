@@ -28,7 +28,7 @@ OWN = {"ATM", "ChipExchanger", "SlotMachine", "SlotMachineHighRoller", "CashRegi
        "CashRegisterSecurity", "CashRegisterCargo", "CashRegisterMedical", "CashRegisterScience",
        "CashRegisterEngineering"}
 SERVICE_CONSOLE = "ComputerCargoOrdersService"
-NOT_STATIONS = {"centcomm", "cloud"}     # cloud.yml is generated with its devices by iss14_gen_cloud.py
+NOT_STATIONS = {"centcomm"}
 
 FACING = {(0, -1): 0.0, (1, 0): math.pi / 2, (0, 1): math.pi, (-1, 0): -math.pi / 2}   # facing vector -> rot
 FACING_NAME = {"S": (0, -1), "E": (1, 0), "N": (0, 1), "W": (-1, 0)}

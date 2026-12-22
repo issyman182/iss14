@@ -126,7 +126,7 @@
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
   product: CrateVendingMachineRestockMedicalFilled
-  cost: 1750 # iss14: kept vanilla price - Goob's 3100 assumed vend additions (patches/cigs) that were not ported
+  cost: 2500 # iss14: above the 2400 sell value of the restock box, so it cannot be resold at a profit
   category: cargoproduct-category-name-medical
   group: market
 
@@ -241,7 +241,7 @@
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
   product: CrateVendingMachineRestockRoboticsFilled
-  cost: 1600
+  cost: 1700 # iss14: above the 1629 sell value of the restock box, so it cannot be resold at a profit
   category: cargoproduct-category-name-science
   group: market
 
