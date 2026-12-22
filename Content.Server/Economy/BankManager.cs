@@ -139,18 +139,27 @@ public sealed partial class BankManager : IBankManager, IPostInjectInit
 
     public void EnqueueWrite(Func<Task> write)
     {
-        _writeChain = _writeChain.ContinueWith(async _ =>
-            {
-                try
-                {
-                    await write();
-                }
-                catch (Exception e)
-                {
-                    _sawmill.Error($"Economy database write failed: {e}");
-                }
-            },
-            TaskScheduler.Default).Unwrap();
+        _writeChain = WriteAfter(_writeChain, write);
+    }
+
+    /// <summary>
+    /// Runs <paramref name="write"/> once <paramref name="previous"/> is done. While nothing is pending the write
+    /// starts on the calling thread instead of the thread pool, so with a synchronous database (integration tests)
+    /// it never races the game thread's own database access.
+    /// </summary>
+    private async Task WriteAfter(Task previous, Func<Task> write)
+    {
+        // Writes never fault (see the catch below), so this only waits.
+        await previous.ConfigureAwait(false);
+
+        try
+        {
+            await write().ConfigureAwait(false);
+        }
+        catch (Exception e)
+        {
+            _sawmill.Error($"Economy database write failed: {e}");
+        }
     }
 
     public Task FlushAsync() => _writeChain;
