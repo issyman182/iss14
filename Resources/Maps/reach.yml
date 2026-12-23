@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 05/29/2026 14:24:54
-  entityCount: 2883
+  entityCount: 2893
 maps:
 - 1
 grids:
@@ -7266,6 +7266,13 @@ entities:
     - type: Transform
       pos: -18.5,-3.5
       parent: 2
+- proto: CrateRadioHostVinyls
+  entities:
+  - uid: 2888
+    components:
+    - type: Transform
+      parent: 2
+      pos: -4.5,-1.5
 - proto: CrewMonitoringServer
   entities:
   - uid: 966
@@ -13722,6 +13729,13 @@ entities:
     - type: Transform
       pos: 12.522824,9.656214
       parent: 2
+- proto: Jukebox
+  entities:
+  - uid: 2884
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,5.5
 - proto: SlotMachine
   entities:
   - uid: 2871
@@ -13736,6 +13750,54 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: -1.5,-2.5
+- proto: SpawnPointRadioHost
+  entities:
+  - uid: 2889
+    components:
+    - type: Transform
+      parent: 2
+      pos: -5.5,-2.5
+- proto: StationRadioReceiver
+  entities:
+  - uid: 2890
+    components:
+    - type: Transform
+      parent: 2
+      pos: -2.5,7.5
+  - uid: 2891
+    components:
+    - type: Transform
+      parent: 2
+      pos: 6.5,-0.5
+  - uid: 2892
+    components:
+    - type: Transform
+      parent: 2
+      pos: 16.5,-4.5
+  - uid: 2893
+    components:
+    - type: Transform
+      parent: 2
+      pos: -18.5,2.5
+- proto: StationRadioRig
+  entities:
+  - uid: 2886
+    components:
+    - type: Transform
+      parent: 2
+      pos: -5.5,-4.5
+- proto: StationRadioServer
+  entities:
+  - uid: 2885
+    components:
+    - type: Transform
+      parent: 2
+      pos: -5.5,-3.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        2886:
+        - - StationRadioServerPort
+          - StationRadioRigPort
 - proto: TaskBoard
   entities:
   - uid: 2878
@@ -13768,6 +13830,18 @@ entities:
     - type: Transform
       parent: 2
       pos: -11.5,-0.5
+- proto: VinylPlayer
+  entities:
+  - uid: 2887
+    components:
+    - type: Transform
+      parent: 2
+      pos: -3.5,4.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        2886:
+        - - VinylPlayerPort
+          - StationRadioRigPort
 - proto: hydroponicsTray
   entities:
   - uid: 1624

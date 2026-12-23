@@ -49,6 +49,7 @@
             Passenger: [ -1, -1 ]
             Clown: [ 0, 1 ]
             Mime: [ 0, 1 ]
+            RadioHost: [ 1, 1 ] # iss14: station radio studio placed by Tools/iss14_place_devices.py
             #silicon 2
             Borg: [ 0, 1 ]
             StationAi: [ 0, 1 ] # no need to force an ai role as it is generally not very fun for low pop to be an ai

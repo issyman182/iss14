@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/12/2026 20:21:16
-  entityCount: 26376
+  entityCount: 26400
 maps:
 - 1
 grids:
@@ -62476,6 +62476,13 @@ entities:
     - type: Transform
       parent: 15
       pos: 3.5,8.5
+- proto: CrateRadioHostVinyls
+  entities:
+  - uid: 26380
+    components:
+    - type: Transform
+      parent: 15
+      pos: 11.5,-3.5
 - proto: CrateSecurityRiot
   entities:
   - uid: 2468
@@ -62888,6 +62895,130 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: -47.5,-3.5
+- proto: SpawnPointRadioHost
+  entities:
+  - uid: 26381
+    components:
+    - type: Transform
+      parent: 15
+      pos: 11.5,-5.5
+- proto: StationRadioReceiver
+  entities:
+  - uid: 26382
+    components:
+    - type: Transform
+      parent: 15
+      pos: 9.5,1.5
+  - uid: 26383
+    components:
+    - type: Transform
+      parent: 15
+      pos: 1.5,-5.5
+  - uid: 26384
+    components:
+    - type: Transform
+      parent: 15
+      pos: 3.5,5.5
+  - uid: 26385
+    components:
+    - type: Transform
+      parent: 15
+      pos: -48.5,-15.5
+  - uid: 26386
+    components:
+    - type: Transform
+      parent: 15
+      pos: -55.5,-26.5
+  - uid: 26387
+    components:
+    - type: Transform
+      parent: 15
+      pos: 57.5,-15.5
+  - uid: 26388
+    components:
+    - type: Transform
+      parent: 15
+      pos: 73.5,-10.5
+  - uid: 26389
+    components:
+    - type: Transform
+      parent: 15
+      pos: 6.5,-44.5
+  - uid: 26390
+    components:
+    - type: Transform
+      parent: 15
+      pos: -6.5,-33.5
+  - uid: 26391
+    components:
+    - type: Transform
+      parent: 15
+      pos: 61.5,-39.5
+  - uid: 26392
+    components:
+    - type: Transform
+      parent: 15
+      pos: 74.5,-36.5
+  - uid: 26393
+    components:
+    - type: Transform
+      parent: 15
+      pos: -45.5,-44.5
+  - uid: 26394
+    components:
+    - type: Transform
+      parent: 15
+      pos: -33.5,-61.5
+  - uid: 26395
+    components:
+    - type: Transform
+      parent: 15
+      pos: 3.5,-14.5
+  - uid: 26396
+    components:
+    - type: Transform
+      parent: 15
+      pos: -3.5,-12.5
+  - uid: 26397
+    components:
+    - type: Transform
+      parent: 15
+      pos: -68.5,-5.5
+  - uid: 26398
+    components:
+    - type: Transform
+      parent: 15
+      pos: 85.5,-32.5
+  - uid: 26399
+    components:
+    - type: Transform
+      parent: 15
+      pos: 17.5,-13.5
+  - uid: 26400
+    components:
+    - type: Transform
+      parent: 15
+      pos: 85.5,-16.5
+- proto: StationRadioRig
+  entities:
+  - uid: 26378
+    components:
+    - type: Transform
+      parent: 15
+      pos: 12.5,-1.5
+- proto: StationRadioServer
+  entities:
+  - uid: 26377
+    components:
+    - type: Transform
+      parent: 15
+      rot: 1.5707963267948966 rad
+      pos: 11.5,-4.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        26378:
+        - - StationRadioServerPort
+          - StationRadioRigPort
 - proto: TaskBoard
   entities:
   - uid: 26370
@@ -62920,6 +63051,18 @@ entities:
     - type: Transform
       parent: 15
       pos: 14.5,-3.5
+- proto: VinylPlayer
+  entities:
+  - uid: 26379
+    components:
+    - type: Transform
+      parent: 15
+      pos: 15.5,-5.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        26378:
+        - - VinylPlayerPort
+          - StationRadioRigPort
 - proto: d20Dice
   entities:
   - uid: 3295

@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/13/2026 05:13:49
-  entityCount: 11369
+  entityCount: 11393
 maps:
 - 27
 grids:
@@ -1981,12 +1981,12 @@ entities:
       chunkHistory: {}
 - proto: ATM
   entities:
-  - uid: 12458
+  - uid: 12461
     components:
     - type: Transform
       parent: 1
       pos: 33.5,1.5
-  - uid: 12460
+  - uid: 12463
     components:
     - type: Transform
       parent: 1
@@ -19224,12 +19224,12 @@ entities:
       pos: 24.5,-22.5
 - proto: CashRegister
   entities:
-  - uid: 12461
+  - uid: 12464
     components:
     - type: Transform
       parent: 1
       pos: 19.5,10.5
-  - uid: 12462
+  - uid: 12465
     components:
     - type: Transform
       parent: 1
@@ -22642,6 +22642,11 @@ entities:
     - type: Transform
       parent: 1
       pos: 24.5,24.5
+  - uid: 12458
+    components:
+    - type: Transform
+      parent: 1
+      pos: -16.5,14.5
 - proto: ChairOfficeLight
   entities:
   - uid: 598
@@ -22914,7 +22919,7 @@ entities:
       pos: 29.5,-13.5
 - proto: ChipExchanger
   entities:
-  - uid: 12459
+  - uid: 12462
     components:
     - type: Transform
       parent: 1
@@ -29094,18 +29099,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 33.5,9.5
-  - uid: 8363
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -17.5,13.5
-  - uid: 8364
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -16.5,13.5
   - uid: 10496
     components:
     - type: Transform
@@ -29744,6 +29737,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 26.5,24.5
+- proto: CrateRadioHostVinyls
+  entities:
+  - uid: 12475
+    components:
+    - type: Transform
+      parent: 1
+      pos: -12.5,12.5
 - proto: CrateSecurityTrackingMindshieldImplants
   entities:
   - uid: 11757
@@ -36093,7 +36093,7 @@ entities:
       pos: 35.5,-9.5
 - proto: FineTerminal
   entities:
-  - uid: 12463
+  - uid: 12466
     components:
     - type: Transform
       parent: 1
@@ -52923,6 +52923,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 28.256893,-13.379789
+- proto: Jukebox
+  entities:
+  - uid: 12471
+    components:
+    - type: Transform
+      parent: 1
+      pos: 22.5,6.5
 - proto: KitchenElectricGrill
   entities:
   - uid: 4486
@@ -61009,12 +61016,12 @@ entities:
       pos: -28.5,-11.5
 - proto: SlotMachine
   entities:
-  - uid: 12456
+  - uid: 12459
     components:
     - type: Transform
       parent: 1
       pos: 29.5,1.5
-  - uid: 12457
+  - uid: 12460
     components:
     - type: Transform
       parent: 1
@@ -61413,6 +61420,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 15.5,-22.5
+- proto: SpawnPointRadioHost
+  entities:
+  - uid: 12476
+    components:
+    - type: Transform
+      parent: 1
+      pos: -17.5,15.5
 - proto: SpawnPointResearchAssistant
   entities:
   - uid: 7238
@@ -61877,6 +61891,112 @@ entities:
     - type: Transform
       parent: 1
       pos: -13.822999,19.814342
+- proto: StationRadioReceiver
+  entities:
+  - uid: 12477
+    components:
+    - type: Transform
+      parent: 1
+      pos: -15.5,13.5
+  - uid: 12478
+    components:
+    - type: Transform
+      parent: 1
+      pos: 19.5,8.5
+  - uid: 12479
+    components:
+    - type: Transform
+      parent: 1
+      pos: 24.5,-5.5
+  - uid: 12480
+    components:
+    - type: Transform
+      parent: 1
+      pos: 28.5,25.5
+  - uid: 12481
+    components:
+    - type: Transform
+      parent: 1
+      pos: 17.5,14.5
+  - uid: 12482
+    components:
+    - type: Transform
+      parent: 1
+      pos: 6.5,28.5
+  - uid: 12483
+    components:
+    - type: Transform
+      parent: 1
+      pos: -10.5,35.5
+  - uid: 12484
+    components:
+    - type: Transform
+      parent: 1
+      pos: 25.5,-20.5
+  - uid: 12485
+    components:
+    - type: Transform
+      parent: 1
+      pos: 28.5,-13.5
+  - uid: 12486
+    components:
+    - type: Transform
+      parent: 1
+      pos: 4.5,-7.5
+  - uid: 12487
+    components:
+    - type: Transform
+      parent: 1
+      pos: 3.5,4.5
+  - uid: 12488
+    components:
+    - type: Transform
+      parent: 1
+      pos: -21.5,-1.5
+  - uid: 12489
+    components:
+    - type: Transform
+      parent: 1
+      pos: -43.5,6.5
+  - uid: 12490
+    components:
+    - type: Transform
+      parent: 1
+      pos: 44.5,-6.5
+  - uid: 12491
+    components:
+    - type: Transform
+      parent: 1
+      pos: -8.5,-1.5
+  - uid: 12492
+    components:
+    - type: Transform
+      parent: 1
+      pos: 43.5,1.5
+  - uid: 12493
+    components:
+    - type: Transform
+      parent: 1
+      pos: 21.5,31.5
+- proto: StationRadioRig
+  entities:
+  - uid: 12473
+    components:
+    - type: Transform
+      parent: 1
+      pos: -16.5,13.5
+- proto: StationRadioServer
+  entities:
+  - uid: 12472
+    components:
+    - type: Transform
+      parent: 1
+      pos: -16.5,15.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        12473:
+        - - StationRadioServerPort
+          - StationRadioRigPort
 - proto: SteelBench
   entities:
   - uid: 763
@@ -63454,6 +63574,16 @@ entities:
     - type: Transform
       parent: 1
       pos: 2.5,-31.5
+  - uid: 12456
+    components:
+    - type: Transform
+      parent: 1
+      pos: -17.5,13.5
+  - uid: 12457
+    components:
+    - type: Transform
+      parent: 1
+      pos: -16.5,13.5
 - proto: TargetDarts
   entities:
   - uid: 7824
@@ -63477,22 +63607,22 @@ entities:
       pos: 7.5,15.5
 - proto: TaskBoard
   entities:
-  - uid: 12464
+  - uid: 12467
     components:
     - type: Transform
       parent: 1
       pos: -0.5,-16.5
-  - uid: 12465
+  - uid: 12468
     components:
     - type: Transform
       parent: 1
       pos: 1.5,27.5
-  - uid: 12466
+  - uid: 12469
     components:
     - type: Transform
       parent: 1
       pos: -21.5,-4.5
-  - uid: 12467
+  - uid: 12470
     components:
     - type: Transform
       parent: 1
@@ -64274,6 +64404,18 @@ entities:
     - type: Transform
       parent: 1
       pos: -23.5,-0.5
+- proto: VinylPlayer
+  entities:
+  - uid: 12474
+    components:
+    - type: Transform
+      parent: 1
+      pos: -17.5,13.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        12473:
+        - - VinylPlayerPort
+          - StationRadioRigPort
 - proto: WallMeat
   entities:
   - uid: 2804

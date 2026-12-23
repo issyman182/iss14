@@ -5,7 +5,7 @@ meta:
   forkId: iss14
   forkVersion: 1.5.0
   time: 07/12/2026 10:59:55
-  entityCount: 31169
+  entityCount: 31190
 maps:
 - 1
 grids:
@@ -83881,6 +83881,13 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -40.5,3.5
       parent: 2
+- proto: CrateRadioHostVinyls
+  entities:
+  - uid: 31401
+    components:
+    - type: Transform
+      parent: 2
+      pos: -29.5,-47.5
 - proto: FineTerminal
   entities:
   - uid: 31390
@@ -83909,6 +83916,115 @@ entities:
     - type: Transform
       parent: 2
       pos: 22.5,18.5
+- proto: SpawnPointRadioHost
+  entities:
+  - uid: 31402
+    components:
+    - type: Transform
+      parent: 2
+      pos: -30.5,-47.5
+- proto: StationRadioReceiver
+  entities:
+  - uid: 31403
+    components:
+    - type: Transform
+      parent: 2
+      pos: -31.5,-42.5
+  - uid: 31404
+    components:
+    - type: Transform
+      parent: 2
+      pos: -21.5,6.5
+  - uid: 31405
+    components:
+    - type: Transform
+      parent: 2
+      pos: -4.5,22.5
+  - uid: 31406
+    components:
+    - type: Transform
+      parent: 2
+      pos: 25.5,9.5
+  - uid: 31407
+    components:
+    - type: Transform
+      parent: 2
+      pos: 46.5,-4.5
+  - uid: 31408
+    components:
+    - type: Transform
+      parent: 2
+      pos: -49.5,3.5
+  - uid: 31409
+    components:
+    - type: Transform
+      parent: 2
+      pos: -11.5,-33.5
+  - uid: 31410
+    components:
+    - type: Transform
+      parent: 2
+      pos: 11.5,-41.5
+  - uid: 31411
+    components:
+    - type: Transform
+      parent: 2
+      pos: -5.5,-48.5
+  - uid: 31412
+    components:
+    - type: Transform
+      parent: 2
+      pos: 8.5,35.5
+  - uid: 31413
+    components:
+    - type: Transform
+      parent: 2
+      pos: -27.5,13.5
+  - uid: 31414
+    components:
+    - type: Transform
+      parent: 2
+      pos: -8.5,36.5
+  - uid: 31415
+    components:
+    - type: Transform
+      parent: 2
+      pos: -38.5,-21.5
+  - uid: 31416
+    components:
+    - type: Transform
+      parent: 2
+      pos: 22.5,-4.5
+  - uid: 31417
+    components:
+    - type: Transform
+      parent: 2
+      pos: 60.5,-10.5
+  - uid: 31418
+    components:
+    - type: Transform
+      parent: 2
+      pos: -2.5,-61.5
+- proto: StationRadioRig
+  entities:
+  - uid: 31399
+    components:
+    - type: Transform
+      parent: 2
+      pos: -31.5,-45.5
+- proto: StationRadioServer
+  entities:
+  - uid: 31398
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -29.5,-46.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        31399:
+        - - StationRadioServerPort
+          - StationRadioRigPort
 - proto: TaskBoard
   entities:
   - uid: 31391
@@ -83941,6 +84057,18 @@ entities:
     - type: Transform
       parent: 2
       pos: 50.5,1.5
+- proto: VinylPlayer
+  entities:
+  - uid: 31400
+    components:
+    - type: Transform
+      parent: 2
+      pos: -31.5,-44.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        31399:
+        - - VinylPlayerPort
+          - StationRadioRigPort
 - proto: computerBodyScanner
   entities:
   - uid: 1069

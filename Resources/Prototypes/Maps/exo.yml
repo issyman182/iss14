@@ -63,6 +63,7 @@
             Clown: [ 0, 1 ]
             Mime: [ 0, 1 ]
             Musician: [ 0, 1 ]
+            RadioHost: [ 1, 1 ] # iss14: station radio studio placed by Tools/iss14_place_devices.py
             # Silicon (4)
             StationAi: [ 1, 1 ]
             Borg: [ 0, 3 ]

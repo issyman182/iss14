@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/09/2026 23:50:36
-  entityCount: 19039
+  entityCount: 19060
 maps:
 - 1793
 grids:
@@ -49674,6 +49674,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 73.5,109.5
+- proto: CrateRadioHostVinyls
+  entities:
+  - uid: 19044
+    components:
+    - type: Transform
+      parent: 1
+      pos: 80.5,40.5
 - proto: CrateScienceSecure
   entities:
   - uid: 18101
@@ -49890,6 +49897,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 46.5,38.5
+- proto: Jukebox
+  entities:
+  - uid: 19040
+    components:
+    - type: Transform
+      parent: 1
+      pos: 56.5,70.5
 - proto: SlotMachine
   entities:
   - uid: 19025
@@ -49910,6 +49924,110 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 84.5,82.5
+- proto: SpawnPointRadioHost
+  entities:
+  - uid: 19045
+    components:
+    - type: Transform
+      parent: 1
+      pos: 82.5,40.5
+- proto: StationRadioReceiver
+  entities:
+  - uid: 19046
+    components:
+    - type: Transform
+      parent: 1
+      pos: 81.5,42.5
+  - uid: 19047
+    components:
+    - type: Transform
+      parent: 1
+      pos: 51.5,73.5
+  - uid: 19048
+    components:
+    - type: Transform
+      parent: 1
+      pos: 44.5,78.5
+  - uid: 19049
+    components:
+    - type: Transform
+      parent: 1
+      pos: 14.5,48.5
+  - uid: 19050
+    components:
+    - type: Transform
+      parent: 1
+      pos: 32.5,63.5
+  - uid: 19051
+    components:
+    - type: Transform
+      parent: 1
+      pos: 84.5,88.5
+  - uid: 19052
+    components:
+    - type: Transform
+      parent: 1
+      pos: 63.5,46.5
+  - uid: 19053
+    components:
+    - type: Transform
+      parent: 1
+      pos: 64.5,55.5
+  - uid: 19054
+    components:
+    - type: Transform
+      parent: 1
+      pos: 43.5,38.5
+  - uid: 19055
+    components:
+    - type: Transform
+      parent: 1
+      pos: 16.5,90.5
+  - uid: 19056
+    components:
+    - type: Transform
+      parent: 1
+      pos: 16.5,83.5
+  - uid: 19057
+    components:
+    - type: Transform
+      parent: 1
+      pos: 61.5,74.5
+  - uid: 19058
+    components:
+    - type: Transform
+      parent: 1
+      pos: 80.5,36.5
+  - uid: 19059
+    components:
+    - type: Transform
+      parent: 1
+      pos: 80.5,55.5
+  - uid: 19060
+    components:
+    - type: Transform
+      parent: 1
+      pos: 36.5,90.5
+- proto: StationRadioRig
+  entities:
+  - uid: 19042
+    components:
+    - type: Transform
+      parent: 1
+      pos: 82.5,42.5
+- proto: StationRadioServer
+  entities:
+  - uid: 19041
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 83.5,40.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        19042:
+        - - StationRadioServerPort
+          - StationRadioRigPort
 - proto: TaskBoard
   entities:
   - uid: 19033
@@ -49942,6 +50060,18 @@ entities:
     - type: Transform
       parent: 1
       pos: 58.5,76.5
+- proto: VinylPlayer
+  entities:
+  - uid: 19043
+    components:
+    - type: Transform
+      parent: 1
+      pos: 81.5,38.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        19042:
+        - - VinylPlayerPort
+          - StationRadioRigPort
 - proto: d2Dice
   entities:
   - uid: 2651

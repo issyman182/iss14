@@ -1,0 +1,37 @@
+{
+  "packed": {
+    "studio": {
+      "room": "dorm cabins",
+      "at": [15, 14],
+      "remove": {
+        "area": [[14, 12, 16, 16], [17, 14, 17, 14]],
+        "protos": ["Bed", "BedsheetSpawner", "CurtainsWhiteOpen", "DefaultStationBeaconDorms", "SignDirectionalDorms"]
+      },
+      "add": [["TableWood", 14, 16], ["TableWood", 15, 16], ["ChairOfficeDark", 15, 15, "N"], ["TableWood", 16, 14], ["PottedPlantRandom", 14, 14], ["WaterCooler", 14, 12]]
+    },
+    "radio_server": [16, 16],
+    "radio_vinyls": [15, 12],
+    "radio_rig": [15, 16],
+    "radio_player": [14, 16]
+  },
+  "saltern": {
+    "radio_server": [-24, 28, "E"],
+    "radio_rig": [-24, 29, "E"],
+    "radio_player": [-23, 30],
+    "radio_vinyls": [-21, 30],
+    "radio_host_spawn": [-22, 28],
+    "radio_recv_studio": [-20, 30]
+  },
+  "hike": {
+    "studio": {
+      "room": "maintenance lounge",
+      "at": [-17, 14],
+      "remove": {
+        "area": [[-18, 13, -17, 13]],
+        "protos": ["ComfyChair"]
+      },
+      "add": [["TableWood", -18, 13], ["TableWood", -17, 13], ["ChairOfficeDark", -17, 14, "S"]]
+    },
+    "radio_vinyls": [-13, 12]
+  }
+}

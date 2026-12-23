@@ -11,8 +11,7 @@
   access: # iss14: Starlight-only press access removed
   - Maintenance
   - Service
-  extendedAccess: # Starlight
-  - Theatre # Starlight
+  - Theatre # iss14: on several maps the studio is in the musician's room or the theatre
 
 - type: startingGear
   id: RadioHostGear
