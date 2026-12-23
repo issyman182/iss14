@@ -7,6 +7,10 @@ Entries:
   changes:
   - message: Bagel, Box, Elkridge, Exo, Hike, Marathon, Plasma, Snowball, Sushi and Tram are back in sync with upstream and pick up the upstream map updates. The economy and casino devices, task boards and the Peer Review Console were placed again on each of them.
     type: Tweak
+  - message: Bagel, Box, Elkridge, Exo, Fland, Gear, Marathon, Oasis, Plasma, Reach, Serpentcrest, Snowball, Sushi and Tram now have a radio studio with a linked vinyl player, rig and server, a vinyl crate and radio receivers in most departments. The new Radio Host job starts in the studio.
+    type: Add
+  - message: Bagel, Elkridge, Hike, Marathon, Packed, Reach, Snowball and Sushi got a jukebox in the bar.
+    type: Add
   - message: Cloud Station has been removed from the game and the map rotation.
     type: Remove
   id: 5

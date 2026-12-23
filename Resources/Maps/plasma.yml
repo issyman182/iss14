@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/12/2026 15:40:04
-  entityCount: 27272
+  entityCount: 27295
 maps:
 - 1
 grids:
@@ -74419,6 +74419,13 @@ entities:
     - type: Transform
       parent: 2
       pos: -44.5,-58.5
+- proto: CrateRadioHostVinyls
+  entities:
+  - uid: 27276
+    components:
+    - type: Transform
+      parent: 2
+      pos: -54.5,-35.5
 - proto: CrateSecurityTrackingMindshieldImplants
   entities:
   - uid: 22987
@@ -74744,6 +74751,124 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: -67.5,-4.5
+- proto: SpawnPointRadioHost
+  entities:
+  - uid: 27277
+    components:
+    - type: Transform
+      parent: 2
+      pos: -52.5,-35.5
+- proto: StationRadioReceiver
+  entities:
+  - uid: 27278
+    components:
+    - type: Transform
+      parent: 2
+      pos: -55.5,-38.5
+  - uid: 27279
+    components:
+    - type: Transform
+      parent: 2
+      pos: -62.5,-31.5
+  - uid: 27280
+    components:
+    - type: Transform
+      parent: 2
+      pos: -53.5,-29.5
+  - uid: 27281
+    components:
+    - type: Transform
+      parent: 2
+      pos: -63.5,7.5
+  - uid: 27282
+    components:
+    - type: Transform
+      parent: 2
+      pos: -52.5,-7.5
+  - uid: 27283
+    components:
+    - type: Transform
+      parent: 2
+      pos: -93.5,28.5
+  - uid: 27284
+    components:
+    - type: Transform
+      parent: 2
+      pos: -37.5,-30.5
+  - uid: 27285
+    components:
+    - type: Transform
+      parent: 2
+      pos: -40.5,-21.5
+  - uid: 27286
+    components:
+    - type: Transform
+      parent: 2
+      pos: -91.5,-17.5
+  - uid: 27287
+    components:
+    - type: Transform
+      parent: 2
+      pos: -122.5,-50.5
+  - uid: 27288
+    components:
+    - type: Transform
+      parent: 2
+      pos: -111.5,-33.5
+  - uid: 27289
+    components:
+    - type: Transform
+      parent: 2
+      pos: -121.5,-0.5
+  - uid: 27290
+    components:
+    - type: Transform
+      parent: 2
+      pos: -60.5,-23.5
+  - uid: 27291
+    components:
+    - type: Transform
+      parent: 2
+      pos: -51.5,-54.5
+  - uid: 27292
+    components:
+    - type: Transform
+      parent: 2
+      pos: -54.5,-44.5
+  - uid: 27293
+    components:
+    - type: Transform
+      parent: 2
+      pos: -66.5,-55.5
+  - uid: 27294
+    components:
+    - type: Transform
+      parent: 2
+      pos: -17.5,-4.5
+  - uid: 27295
+    components:
+    - type: Transform
+      parent: 2
+      pos: -18.5,16.5
+- proto: StationRadioRig
+  entities:
+  - uid: 27274
+    components:
+    - type: Transform
+      parent: 2
+      pos: -55.5,-36.5
+- proto: StationRadioServer
+  entities:
+  - uid: 27273
+    components:
+    - type: Transform
+      parent: 2
+      pos: -53.5,-35.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        27274:
+        - - StationRadioServerPort
+          - StationRadioRigPort
 - proto: TaskBoard
   entities:
   - uid: 27266
@@ -74776,6 +74901,18 @@ entities:
     - type: Transform
       parent: 2
       pos: -65.5,-18.5
+- proto: VinylPlayer
+  entities:
+  - uid: 27275
+    components:
+    - type: Transform
+      parent: 2
+      pos: -55.5,-37.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        27274:
+        - - VinylPlayerPort
+          - StationRadioRigPort
 - proto: d2DiceTricked
   entities:
   - uid: 25662

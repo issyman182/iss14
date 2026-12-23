@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""iss14: places the economy / casino devices on station maps.
+"""iss14: places the economy / casino devices and the station radio on station maps.
 
     python Tools/iss14_place_devices.py [--write] [--preview DIR] Resources/Maps/packed.yml ...
 
@@ -16,8 +16,16 @@ reported instead. Single positions can be pinned in Tools/iss14_placements.json:
 
 Slots: slot_1 slot_2 slot_highroller atm_casino chip_exchanger atm_hop register_bar register_kitchen fine_terminal
        board_service board_cargo board_engineering board_medical board_science board_security service_console
+       jukebox radio_server radio_rig radio_player radio_vinyls radio_host_spawn radio_recv_<room>
+
+Station radio (set up like on Goob-Station): the studio goes into an existing room - the reporter's office, else
+the library, else the musician's room. Server and rig stand on the floor, the vinyl player on a table, and the
+links vinyl player -> rig and server -> rig are written into the map, so the radio works without a multitool.
+Receivers (radio_recv_<room>, e.g. radio_recv_bar) go on tables in the rooms listed in RECEIVER_ROOMS. A map
+without a jukebox gets one in the bar. Maps with a radio_host_spawn need "RadioHost: [ 1, 1 ]" in the
+availableJobs of their game map prototype (Resources/Prototypes/Maps).
 """
-import json, math, os, sys
+import json, math, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from iss14_maplib import MapFile, ProtoDB, Grid, N4, RING
@@ -26,8 +34,35 @@ from iss14_maplib import MapFile, ProtoDB, Grid, N4, RING
 OWN = {"ATM", "ChipExchanger", "SlotMachine", "SlotMachineHighRoller", "CashRegister", "FineTerminal", "TaskBoard",
        "TaskBoardCargo", "TaskBoardEngineering", "TaskBoardMedical", "TaskBoardScience", "TaskBoardSecurity",
        "CashRegisterSecurity", "CashRegisterCargo", "CashRegisterMedical", "CashRegisterScience",
-       "CashRegisterEngineering"}
+       "CashRegisterEngineering",
+       "StationRadioServer", "StationRadioRig", "VinylPlayer", "StationRadioReceiver", "SpawnPointRadioHost",
+       "CrateRadioHostVinyls"}
 SERVICE_CONSOLE = "ComputerCargoOrdersService"
+JUKEBOX = "Jukebox"
+# Rooms that get a station radio receiver: (slot suffix, station beacons that mark the room, first match wins).
+RECEIVER_ROOMS = (
+    ("bar", ("DefaultStationBeaconBar",)),
+    ("kitchen", ("DefaultStationBeaconKitchen",)),
+    ("bridge", ("DefaultStationBeaconBridge", "DefaultStationBeaconCommand")),
+    ("hop", ("DefaultStationBeaconHOPOffice",)),
+    ("cargo", ("DefaultStationBeaconCargoReception", "DefaultStationBeaconCargoBay", "DefaultStationBeaconSupply")),
+    ("salvage", ("DefaultStationBeaconSalvage",)),
+    ("medbay", ("DefaultStationBeaconMedbay", "DefaultStationBeaconMedical")),
+    ("chemistry", ("DefaultStationBeaconChemistry",)),
+    ("security", ("DefaultStationBeaconSecurity", "DefaultStationBeaconBrig")),
+    ("science", ("DefaultStationBeaconRND", "DefaultStationBeaconScience")),
+    ("robotics", ("DefaultStationBeaconRobotics",)),
+    ("engineering", ("DefaultStationBeaconEngineering",)),
+    ("atmos", ("DefaultStationBeaconAtmospherics",)),
+    ("botany", ("DefaultStationBeaconBotany",)),
+    ("library", ("DefaultStationBeaconLibrary",)),
+    ("chapel", ("DefaultStationBeaconChapel",)),
+    ("dorms", ("DefaultStationBeaconDorms",)),
+    ("janitor", ("DefaultStationBeaconJanitorsCloset",)),
+    ("evac", ("DefaultStationBeaconEvac",)),
+    ("arrivals", ("DefaultStationBeaconArrivals",)),
+)
+UID = "@uid:%s@"    # in an entity's extra yaml: replaced by the uid the named slot gets when the map is written
 NOT_STATIONS = {"centcomm"}
 
 FACING = {(0, -1): 0.0, (1, 0): math.pi / 2, (0, 1): math.pi, (-1, 0): -math.pi / 2}   # facing vector -> rot
@@ -124,8 +159,11 @@ class Placer:
                    for dx in range(-LV_RANGE, LV_RANGE + 1) for dy in range(-LV_RANGE, LV_RANGE + 1))
 
     # ---- the rules ----
-    def floor_ok(self, t, public=None, why=None):
-        """Facing vectors a floor device may have on this tile ([] = not allowed here)."""
+    def floor_ok(self, t, public=None, why=None, front=2, wall=True, power=True):
+        """Facing vectors a floor device may have on this tile ([] = not allowed here).
+
+        front: free tiles needed in front of it; wall=False: it does not have to stand against a wall;
+        power=False: it does not need power."""
         g = self.g
         if not str(g.tiles.get(t, "")).startswith("Floor") or t in self.taken or t in self.fronts:
             return self._no(why, 'tile')
@@ -133,7 +171,7 @@ class Placer:
             return self._no(why, 'occupied')
         if public is not None and (t in self.public) != public:
             return self._no(why, 'access')
-        if not self.powered(t):
+        if power and not self.powered(t):
             return self._no(why, 'power')
         for d in N4:
             n = add(t, d)
@@ -163,12 +201,14 @@ class Placer:
                 return self._no(why, 'pocket')
         if runs > 1:
             return self._no(why, 'splits-path')
+        if not wall:
+            return [(0, -1)]
         out = []
         for d in N4:                                                       # d = towards the wall behind it
-            back, f1, f2 = add(t, d), add(t, d, -1), add(t, d, -2)
+            back = add(t, d)
             if not (g.has(back, "wall") or g.has(back, "window")) or not g.floor(back) and not g.at.get(back):
                 continue
-            if not self.free(f1) or not self.free(f2):                     # two free tiles in front
+            if not all(self.free(add(t, d, -i)) for i in range(1, front + 1)):     # free tiles in front
                 continue
             out.append((-d[0], -d[1]))
         # prefer a real wall over a window behind it
@@ -182,6 +222,16 @@ class Placer:
         if why is not None:
             why[reason] = why.get(reason, 0) + 1
         return []
+
+    def table_ok(self, t):
+        """A table tile a small powered device can stand on: things may lie on it, but no other machine."""
+        g = self.g
+        if t in self.tables_used or not self.powered(t):
+            return False
+        on = g.at.get(t, ())
+        if not any(k.table and k.proto.startswith("Table") for k, _ in on):
+            return False
+        return all(k.table or k.clear or k.item or k.spawner for k, _ in on)
 
     def counter_ok(self, t, staff):
         """A free counter tile with staff on one side and a customer on the other. Returns the customer side."""
@@ -225,27 +275,27 @@ class Placer:
             c += 8
         return c
 
-    def best(self, tiles, focus, public=None, limit=14, floor=None):
+    def best(self, tiles, focus, public=None, limit=14, floor=None, **rules):
         """The allowed tile closest to the focus point."""
         best = None
         for t in tiles:
             dd = dist(t, focus)
             if dd > limit:
                 continue
-            for f in self.floor_ok(t, public):
+            for f in self.floor_ok(t, public, **rules):
                 score = dd + self.cost(t, f, floor)
                 if best is None or (score, t) < (best[0], best[1]):
                     best = (score, t, f)
         return best and (best[1], best[2])
 
-    def row(self, tiles, focus, n, public=None, limit=14, floor=None):
+    def row(self, tiles, focus, n, public=None, limit=14, floor=None, **rules):
         """n allowed tiles side by side along one wall, closest to the focus."""
         tiles = set(tiles)
         best = None
         for t in sorted(tiles):
             if dist(t, focus) > limit:
                 continue
-            for f in self.floor_ok(t, public):
+            for f in self.floor_ok(t, public, **rules):
                 side = (abs(f[1]), abs(f[0]))
                 run = [add(t, side, i) for i in range(n)]
                 if not all(r in tiles for r in run):
@@ -253,7 +303,7 @@ class Placer:
                 placed, trial_fronts = [], []
                 ok = True
                 for r in run:                      # rules are re-checked with the earlier ones standing
-                    if f not in self.floor_ok(r, public):
+                    if f not in self.floor_ok(r, public, **rules):
                         ok = False
                         break
                     self.taken[r] = "?"
@@ -286,6 +336,10 @@ def plan(mf: MapFile, db: ProtoDB, pins, log):
                 body = mf.text[e.start:e.end]
                 if body.count("- type: ") == 1 + body.count("- type: DeviceLinkSource"):
                     own.append(e)
+            elif e.proto == JUKEBOX and e.uid >= first_uid:
+                # a jukebox this tool added: newer than its first device and saved without any changes
+                if mf.text[e.start:e.end].count("- type: ") == 1:
+                    own.append(e)
     g = Grid(mf, db, ignore=own)
     p = Placer(g, log)
     pins = pins or {}
@@ -306,19 +360,19 @@ def plan(mf: MapFile, db: ProtoDB, pins, log):
             p.put(slot, proto, t, f, extra, "(pinned)" if fs else "(pinned, breaks the placement rules!)")
         return True
 
-    def one(slot, proto, tiles, focus, public=None, limit=14, extra="", note="", floor=None, more=()):
+    def one(slot, proto, tiles, focus, public=None, limit=14, extra="", note="", floor=None, more=(), **rules):
         if pinned(slot, proto, extra):
             return
         if focus is None:
             return p.skip(slot, "nothing on this map to place it next to")
-        got = p.best(tiles, focus, public, limit, floor)
+        got = p.best(tiles, focus, public, limit, floor, **rules)
         for other in more:                      # wider areas, tried in order
-            got = got or p.best(other, focus, public, limit, floor)
+            got = got or p.best(other, focus, public, limit, floor, **rules)
         if got is None:
             why = {}
             for t in tiles:
                 if dist(t, focus) <= limit:
-                    p.floor_ok(t, public, why)
+                    p.floor_ok(t, public, why, **rules)
             top = ", ".join(f"{k} {v}" for k, v in sorted(why.items(), key=lambda kv: -kv[1])[:4])
             return p.skip(slot, f"no tile near {int(focus[0])},{int(focus[1])} passes the rules ({top or 'no tiles'})")
         p.put(slot, proto, got[0], got[1], extra, note)
@@ -507,7 +561,163 @@ def plan(mf: MapFile, db: ProtoDB, pins, log):
                      f"        - - OrderSender\n          - OrderReceiver\n")
         one("service_console", SERVICE_CONSOLE, svc_room or (), svc_focus, limit=20, extra=extra)
         one("board_service", "TaskBoard", svc_room or (), svc_focus, limit=20)
+
+    # Everything below was added later and comes last, so it never takes a tile from the devices above.
+    # -- jukebox: a map without one gets one in the public bar --
+    if not p.tiles_of(JUKEBOX) or "jukebox" in pins:
+        rooms = {}
+        for t in p.tiles_of("StoolBar", "BoozeDispenser", "VendingMachineBooze"):
+            if p.room(t) & p.public:
+                rooms.setdefault(p.room(t), []).append(t)
+        if not rooms and "jukebox" not in pins:
+            p.skip("jukebox", "no public bar on this map")
+        else:
+            room, pts = max(rooms.items(), key=lambda kv: len(kv[1])) if rooms else ((), [(0, 0)])
+            focus = centroid(pts)
+            one("jukebox", JUKEBOX, [t for t in room if t in p.public], focus, True, front=1,
+                more=([t for t in p.public if dist(t, focus) <= 14],), note="(bar)")
+
+    plan_radio(p, pins, pinned, area)
     return own, p
+
+
+STUDIO_ROOMS = ((("SpawnPointReporter", "ComputerMassMedia"), "reporter's office"),
+                (("SpawnPointLibrarian",), "library"),
+                (("SpawnPointMusician",), "musician's room"),
+                (("DefaultStationBeaconTheater", "SpawnPointClown", "SpawnPointMime"), "theatre"))
+STUDIO = (("radio_server", "StationRadioServer"), ("radio_rig", "StationRadioRig"), ("radio_player", "VinylPlayer"))
+LINK_PORTS = {"radio_player": "VinylPlayerPort", "radio_server": "StationRadioServerPort"}
+
+
+def plan_radio(p, pins, pinned, area):
+    """Station radio like on Goob-Station: a studio in an existing room and receivers on tables around the station."""
+    g = p.g
+
+    def tables(tiles, focus, limit=12):
+        return [t for _, t in sorted((dist(t, focus), t) for t in tiles if dist(t, focus) <= limit and p.table_ok(t))]
+
+    def fit(tiles, anchor):
+        """Where server, rig and vinyl player go in a room: {slot: (tile, facing, on a table)} or a reason.
+
+        The server stands on the floor. Rig and vinyl player go on tables (like on Goob) and take a floor tile
+        only if the room has no free table left."""
+        held = []
+
+        def floor(focus):
+            # against a wall if the room has such a tile, else free standing
+            got = p.best(tiles, focus, limit=12, front=1) or p.best(tiles, focus, limit=12, wall=False)
+            if got:
+                p.taken[got[0]] = "?"
+                held.append(got[0])
+            return got and (got[0], got[1], False)
+
+        try:
+            out = {"radio_server": floor(anchor)}
+            if not out["radio_server"]:
+                return "no free tile for the server"
+            at = out["radio_server"][0]
+            free = tables(tiles, at)
+            for slot in ("radio_rig", "radio_player"):
+                out[slot] = (free.pop(0), (0, -1), True) if free else floor(at)
+                if not out[slot]:
+                    return "no free table or tile for the " + ("rig" if slot == "radio_rig" else "vinyl player")
+            return out
+        finally:
+            for t in held:
+                del p.taken[t]
+
+    # the studio: the first room that has space for server, rig and vinyl player
+    studio = what = anchor = None
+    tried = []
+    seen = set()
+    for anchors, name in STUDIO_ROOMS:
+        for a in p.tiles_of(*anchors):
+            room = p.room(a)
+            if not room or room in seen:
+                continue
+            seen.add(room)
+            got = fit([t for t in room if dist(t, a) <= 12], a)
+            if isinstance(got, str):
+                tried.append(f"{name}: {got}")
+                continue
+            studio, what, anchor = got, name, a
+            break
+        if studio:
+            break
+
+    if not studio and not any(slot in pins for slot, _ in STUDIO):
+        why = "; ".join(tried) or "no reporter's office, library, musician's room or theatre on this map"
+        for slot in ("radio_server", "radio_rig", "radio_player", "radio_vinyls", "radio_host_spawn"):
+            p.skip(slot, why)
+        return
+
+    for slot, proto in STUDIO:
+        if pinned(slot, proto):
+            continue
+        if not studio:
+            p.skip(slot, "no studio room found")
+        elif studio[slot][2]:
+            p.put_table(slot, proto, studio[slot][0], studio[slot][1], f"({what}, table)")
+        else:
+            p.put(slot, proto, studio[slot][0], studio[slot][1], note=f"({what})")
+    where = {slot: t for slot, proto, t, _, _ in p.result if proto}
+    rig = where.get("radio_rig")
+    focus = where.get("radio_server") or rig or anchor
+    # the links are saved on the two sources: vinyl player -> rig, server -> rig
+    if rig:
+        for i, (slot, proto, t, f, extra) in enumerate(p.result):
+            if proto and slot in LINK_PORTS:
+                link = (f"    - type: DeviceLinkSource\n      linkedPorts:\n        {UID % 'radio_rig'}:\n"
+                        f"        - - {LINK_PORTS[slot]}\n          - StationRadioRigPort\n")
+                p.result[i] = (slot, proto, t, f, extra + link)
+
+    room = [t for t in (p.room(focus) if focus else ()) if dist(t, focus) <= 12]
+    if not pinned("radio_vinyls", "CrateRadioHostVinyls"):
+        got = p.best(room, focus, limit=12, wall=False, power=False) if focus else None
+        if not got and focus:
+            # a small room: a crate can be pushed aside, so any free tile that is not in front of a door will do
+            spare = sorted((dist(t, focus), t) for t in room
+                           if p.free(t) and t not in p.fronts and all(k.clear for k, _ in g.at.get(t, ()))
+                           and not any(g.has(add(t, d), "door") for d in N4))
+            got = spare and (spare[0][1], (0, -1))
+        if got:
+            p.put("radio_vinyls", "CrateRadioHostVinyls", got[0], (0, -1))
+            p.fronts.discard(add(got[0], (0, -1)))       # a crate has no front
+        else:
+            p.skip("radio_vinyls", "no free tile in the studio")
+    if not pinned("radio_host_spawn", "SpawnPointRadioHost"):
+        free = sorted((dist(t, focus), t) for t in room
+                      if p.free(t) and all(k.clear or k.item for k, _ in g.at.get(t, ()))) if focus else []
+        if free:
+            p.result.append(("radio_host_spawn", "SpawnPointRadioHost", free[0][1], (0, -1), ""))
+            p.log(f"  {'radio_host_spawn':17s} {'SpawnPointRadioHost':26s} @ {free[0][1][0]},{free[0][1][1]} ")
+        else:
+            p.skip("radio_host_spawn", "no free tile in the studio")
+
+    # receivers: one per room, on a table, not right next to another one
+    placed = []
+
+    def receiver(slot, tiles, focus, optional=False):
+        if pinned(slot, "StationRadioReceiver"):
+            placed.extend(t for s, pr, t, _, _ in p.result if s == slot and pr)
+            return
+        for t in tables(tiles, focus):
+            if all(dist(t, o) >= 6 for o in placed):
+                placed.append(t)
+                return p.put_table(slot, "StationRadioReceiver", t, (0, -1))
+        if not optional:
+            p.skip(slot, "no free powered table in the room")
+
+    if focus:
+        receiver("radio_recv_studio", room, focus, optional=True)
+    for name, beacons in RECEIVER_ROOMS:
+        at = next((ts[0] for ts in (p.tiles_of(b) for b in beacons) if ts), None)
+        slot = "radio_recv_" + name
+        if at is None:
+            if slot in pins:
+                pinned(slot, "StationRadioReceiver")
+            continue
+        receiver(slot, area((at[0] + 0.5, at[1] + 0.5), 12), at)
 
 
 def facing_rot(f):
@@ -527,9 +737,11 @@ def apply(mf, own, placer, db):
     mf.remove(own)
     mf.commit()
     mf._parse()
-    for _, proto, t, f, extra in placer.result:
-        if proto:
-            mf.add(proto, t, 0.0 if no_rot(proto) else facing_rot(f), extra)
+    placed = [r for r in placer.result if r[1]]
+    uids = {slot: mf.max_uid + 1 + i for i, (slot, _, _, _, _) in enumerate(placed)}
+    for _, proto, t, f, extra in placed:
+        extra = re.sub(r"@uid:(\w+)@", lambda m: str(uids[m.group(1)]), extra)
+        mf.add(proto, t, 0.0 if no_rot(proto) else facing_rot(f), extra)
     mf.commit()
     return True
 

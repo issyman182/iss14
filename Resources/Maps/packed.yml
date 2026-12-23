@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/04/2026 22:21:02
-  entityCount: 16530
+  entityCount: 16531
 maps:
 - 126
 grids:
@@ -2113,12 +2113,12 @@ entities:
       chunkEntities: []
 - proto: ATM
   entities:
-  - uid: 16518
+  - uid: 16534
     components:
     - type: Transform
       parent: 2
       pos: 43.5,0.5
-  - uid: 16520
+  - uid: 16536
     components:
     - type: Transform
       parent: 2
@@ -32741,12 +32741,12 @@ entities:
       pos: 35.5,42.5
 - proto: CashRegister
   entities:
-  - uid: 16521
+  - uid: 16537
     components:
     - type: Transform
       parent: 2
       pos: 37.5,-7.5
-  - uid: 16522
+  - uid: 16538
     components:
     - type: Transform
       parent: 2
@@ -37105,7 +37105,7 @@ entities:
       pos: -17.5,0.5
 - proto: ChipExchanger
   entities:
-  - uid: 16519
+  - uid: 16535
     components:
     - type: Transform
       parent: 2
@@ -47639,26 +47639,33 @@ entities:
       pos: 14.5,14.5
 - proto: FineTerminal
   entities:
-  - uid: 16523
+  - uid: 16539
     components:
     - type: Transform
       parent: 2
       pos: 32.5,29.5
+- proto: Jukebox
+  entities:
+  - uid: 16547
+    components:
+    - type: Transform
+      parent: 2
+      pos: 34.5,-2.5
 - proto: SlotMachine
   entities:
-  - uid: 16516
+  - uid: 16532
     components:
     - type: Transform
       parent: 2
       pos: 37.5,1.5
-  - uid: 16517
+  - uid: 16533
     components:
     - type: Transform
       parent: 2
       pos: 38.5,1.5
 - proto: SlotMachineHighRoller
   entities:
-  - uid: 16526
+  - uid: 16542
     components:
     - type: Transform
       parent: 2
@@ -47666,32 +47673,32 @@ entities:
       pos: 27.5,18.5
 - proto: TaskBoard
   entities:
-  - uid: 16524
+  - uid: 16540
     components:
     - type: Transform
       parent: 2
       pos: 34.5,28.5
-  - uid: 16525
+  - uid: 16541
     components:
     - type: Transform
       parent: 2
       pos: 25.5,26.5
-  - uid: 16527
+  - uid: 16543
     components:
     - type: Transform
       parent: 2
       pos: 23.5,-38.5
-  - uid: 16528
+  - uid: 16544
     components:
     - type: Transform
       parent: 2
       pos: 69.5,0.5
-  - uid: 16529
+  - uid: 16545
     components:
     - type: Transform
       parent: 2
       pos: 55.5,22.5
-  - uid: 16530
+  - uid: 16546
     components:
     - type: Transform
       parent: 2
