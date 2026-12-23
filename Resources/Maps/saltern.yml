@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 09/22/2026 18:21:07
-  entityCount: 11501
+  entityCount: 11511
 maps:
 - 658
 grids:
@@ -1500,12 +1500,12 @@ entities:
       chunkEntities: []
 - proto: ATM
   entities:
-  - uid: 11488
+  - uid: 11489
     components:
     - type: Transform
       parent: 31
       pos: 2.5,1.5
-  - uid: 11490
+  - uid: 11491
     components:
     - type: Transform
       parent: 31
@@ -20938,12 +20938,12 @@ entities:
       pos: 9.5,16.5
 - proto: CashRegister
   entities:
-  - uid: 11491
+  - uid: 11492
     components:
     - type: Transform
       parent: 31
       pos: -6.5,-4.5
-  - uid: 11492
+  - uid: 11493
     components:
     - type: Transform
       parent: 31
@@ -24168,6 +24168,11 @@ entities:
     - type: Transform
       parent: 31
       pos: 49.5,-4.5
+  - uid: 11486
+    components:
+    - type: Transform
+      parent: 31
+      pos: 11.5,-22.5
 - proto: ChairOfficeLight
   entities:
   - uid: 1383
@@ -24274,28 +24279,6 @@ entities:
       parent: 31
       rot: 1.5707963267948966 rad
       pos: 9.5,-24.5
-  - uid: 2038
-    components:
-    - type: Transform
-      parent: 31
-      rot: -1.5707963267948966 rad
-      pos: 12.5,-23.5
-  - uid: 2039
-    components:
-    - type: Transform
-      parent: 31
-      pos: 11.5,-22.5
-  - uid: 2391
-    components:
-    - type: Transform
-      parent: 31
-      rot: -1.5707963267948966 rad
-      pos: 12.5,-24.5
-  - uid: 2405
-    components:
-    - type: Transform
-      parent: 31
-      pos: 10.5,-22.5
   - uid: 2440
     components:
     - type: Transform
@@ -24430,7 +24413,7 @@ entities:
       pos: -21.49966,9.580566
 - proto: ChipExchanger
   entities:
-  - uid: 11489
+  - uid: 11490
     components:
     - type: Transform
       parent: 31
@@ -28510,7 +28493,7 @@ entities:
           - ArtifactAnalyzerReceiver
 - proto: ComputerCargoOrdersService
   entities:
-  - uid: 11500
+  - uid: 11501
     components:
     - type: Transform
       parent: 31
@@ -28523,22 +28506,29 @@ entities:
       parent: 31
       rot: -1.5707963267948966 rad
       pos: 12.5,-27.5
+- proto: CrateRadioHostVinyls
+  entities:
+  - uid: 11506
+    components:
+    - type: Transform
+      parent: 31
+      pos: 12.5,-25.5
 - proto: FineTerminal
   entities:
-  - uid: 11493
+  - uid: 11494
     components:
     - type: Transform
       parent: 31
       pos: -11.5,5.5
 - proto: SlotMachine
   entities:
-  - uid: 11486
+  - uid: 11487
     components:
     - type: Transform
       parent: 31
       rot: 1.5707963267948966 rad
       pos: 2.5,-5.5
-  - uid: 11487
+  - uid: 11488
     components:
     - type: Transform
       parent: 31
@@ -28546,44 +28536,154 @@ entities:
       pos: 2.5,-4.5
 - proto: SlotMachineHighRoller
   entities:
-  - uid: 11496
+  - uid: 11497
     components:
     - type: Transform
       parent: 31
       rot: 1.5707963267948966 rad
       pos: 31.5,10.5
-- proto: TaskBoard
+- proto: SpawnPointRadioHost
   entities:
-  - uid: 11494
+  - uid: 11507
     components:
     - type: Transform
       parent: 31
-      pos: -14.5,5.5
+      pos: 11.5,-22.5
+- proto: StationRadioReceiver
+  entities:
+  - uid: 11508
+    components:
+    - type: Transform
+      parent: 31
+      pos: 11.5,-24.5
+  - uid: 11509
+    components:
+    - type: Transform
+      parent: 31
+      pos: -5.5,-4.5
+  - uid: 11510
+    components:
+    - type: Transform
+      parent: 31
+      pos: -14.5,-1.5
+  - uid: 11511
+    components:
+    - type: Transform
+      parent: 31
+      pos: 2.5,31.5
+  - uid: 11512
+    components:
+    - type: Transform
+      parent: 31
+      pos: 7.5,18.5
+  - uid: 11513
+    components:
+    - type: Transform
+      parent: 31
+      pos: 14.5,12.5
+  - uid: 11514
+    components:
+    - type: Transform
+      parent: 31
+      pos: 27.5,15.5
+  - uid: 11515
+    components:
+    - type: Transform
+      parent: 31
+      pos: 11.5,1.5
+  - uid: 11516
+    components:
+    - type: Transform
+      parent: 31
+      pos: -4.5,12.5
+  - uid: 11517
+    components:
+    - type: Transform
+      parent: 31
+      pos: -17.5,-23.5
+  - uid: 11518
+    components:
+    - type: Transform
+      parent: 31
+      pos: -0.5,-27.5
+  - uid: 11519
+    components:
+    - type: Transform
+      parent: 31
+      pos: 31.5,6.5
+  - uid: 11520
+    components:
+    - type: Transform
+      parent: 31
+      pos: -20.5,-2.5
+  - uid: 11521
+    components:
+    - type: Transform
+      parent: 31
+      pos: -47.5,-9.5
+- proto: StationRadioRig
+  entities:
+  - uid: 11504
+    components:
+    - type: Transform
+      parent: 31
+      pos: 11.5,-23.5
+- proto: StationRadioServer
+  entities:
+  - uid: 11503
+    components:
+    - type: Transform
+      parent: 31
+      pos: 12.5,-22.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        11504:
+        - - StationRadioServerPort
+          - StationRadioRigPort
+- proto: TaskBoard
+  entities:
   - uid: 11495
     components:
     - type: Transform
       parent: 31
-      pos: 12.5,10.5
-  - uid: 11497
+      pos: -14.5,5.5
+  - uid: 11496
     components:
     - type: Transform
       parent: 31
-      pos: 38.5,6.5
+      pos: 12.5,10.5
   - uid: 11498
     components:
     - type: Transform
       parent: 31
-      pos: 19.5,-12.5
+      pos: 38.5,6.5
   - uid: 11499
     components:
     - type: Transform
       parent: 31
+      pos: 19.5,-12.5
+  - uid: 11500
+    components:
+    - type: Transform
+      parent: 31
       pos: -15.5,-27.5
-  - uid: 11501
+  - uid: 11502
     components:
     - type: Transform
       parent: 31
       pos: -20.5,0.5
+- proto: VinylPlayer
+  entities:
+  - uid: 11505
+    components:
+    - type: Transform
+      parent: 31
+      pos: 10.5,-23.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        11504:
+        - - VinylPlayerPort
+          - StationRadioRigPort
 - proto: computerBodyScanner
   entities:
   - uid: 7285
@@ -29367,23 +29467,6 @@ entities:
     - type: Transform
       parent: 31
       pos: -23.834803,-5.3811545
-  - uid: 4723
-    components:
-    - type: Transform
-      parent: 31
-      pos: 11.36982,-23.570984
-- proto: d6Dice
-  entities:
-  - uid: 4249
-    components:
-    - type: Transform
-      parent: 31
-      pos: 10.80732,-23.477234
-  - uid: 7292
-    components:
-    - type: Transform
-      parent: 31
-      pos: 10.46357,-23.664734
 - proto: d8Dice
   entities:
   - uid: 2358
@@ -34730,13 +34813,6 @@ entities:
     - type: Transform
       parent: 31
       pos: -19.31693,-7.194507
-- proto: FoodBowlBig
-  entities:
-  - uid: 8950
-    components:
-    - type: Transform
-      parent: 31
-      pos: 10.876451,-23.826777
 - proto: FoodBoxDonut
   entities:
   - uid: 261
@@ -50492,11 +50568,6 @@ entities:
     - type: Transform
       parent: 31
       pos: -0.38767862,16.609253
-  - uid: 3927
-    components:
-    - type: Transform
-      parent: 31
-      pos: 11.702873,-23.250063
 - proto: NetworkConfigurator
   entities:
   - uid: 10995
@@ -50839,12 +50910,6 @@ entities:
     - type: Transform
       parent: 31
       pos: 15.727041,8.471209
-  - uid: 4611
-    components:
-    - type: Transform
-      parent: 31
-      rot: 1.5707963267948966 rad
-      pos: 11.643844,-23.885773
   - uid: 5614
     components:
     - type: Transform

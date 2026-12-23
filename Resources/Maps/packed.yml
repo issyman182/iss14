@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/04/2026 22:21:02
-  entityCount: 16531
+  entityCount: 16527
 maps:
 - 126
 grids:
@@ -2113,12 +2113,12 @@ entities:
       chunkEntities: []
 - proto: ATM
   entities:
-  - uid: 16534
+  - uid: 16540
     components:
     - type: Transform
       parent: 2
       pos: 43.5,0.5
-  - uid: 16536
+  - uid: 16542
     components:
     - type: Transform
       parent: 2
@@ -9022,51 +9022,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 62.5,8.5
-  - uid: 12245
-    components:
-    - type: Transform
-      parent: 2
-      pos: 16.5,16.5
-  - uid: 12246
-    components:
-    - type: Transform
-      parent: 2
-      pos: 15.5,16.5
-  - uid: 12247
-    components:
-    - type: Transform
-      parent: 2
-      pos: 14.5,16.5
-  - uid: 12248
-    components:
-    - type: Transform
-      parent: 2
-      pos: 16.5,14.5
-  - uid: 12249
-    components:
-    - type: Transform
-      parent: 2
-      pos: 15.5,14.5
-  - uid: 12250
-    components:
-    - type: Transform
-      parent: 2
-      pos: 14.5,14.5
-  - uid: 12251
-    components:
-    - type: Transform
-      parent: 2
-      pos: 16.5,12.5
-  - uid: 12252
-    components:
-    - type: Transform
-      parent: 2
-      pos: 15.5,12.5
-  - uid: 12253
-    components:
-    - type: Transform
-      parent: 2
-      pos: 14.5,12.5
   - uid: 12685
     components:
     - type: Transform
@@ -9257,51 +9212,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 70.5,40.5
-  - uid: 12271
-    components:
-    - type: Transform
-      parent: 2
-      pos: 14.5,12.5
-  - uid: 12272
-    components:
-    - type: Transform
-      parent: 2
-      pos: 15.5,12.5
-  - uid: 12273
-    components:
-    - type: Transform
-      parent: 2
-      pos: 16.5,12.5
-  - uid: 12274
-    components:
-    - type: Transform
-      parent: 2
-      pos: 16.5,14.5
-  - uid: 12275
-    components:
-    - type: Transform
-      parent: 2
-      pos: 15.5,14.5
-  - uid: 12276
-    components:
-    - type: Transform
-      parent: 2
-      pos: 14.5,14.5
-  - uid: 12277
-    components:
-    - type: Transform
-      parent: 2
-      pos: 14.5,16.5
-  - uid: 12278
-    components:
-    - type: Transform
-      parent: 2
-      pos: 15.5,16.5
-  - uid: 12279
-    components:
-    - type: Transform
-      parent: 2
-      pos: 16.5,16.5
 - proto: BikeHorn
   entities:
   - uid: 9604
@@ -32741,12 +32651,12 @@ entities:
       pos: 35.5,42.5
 - proto: CashRegister
   entities:
-  - uid: 16537
+  - uid: 16543
     components:
     - type: Transform
       parent: 2
       pos: 37.5,-7.5
-  - uid: 16538
+  - uid: 16544
     components:
     - type: Transform
       parent: 2
@@ -36720,6 +36630,12 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 60.62344,50.569798
+  - uid: 16534
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 15.5,15.5
 - proto: ChairOfficeLight
   entities:
   - uid: 940
@@ -37105,7 +37021,7 @@ entities:
       pos: -17.5,0.5
 - proto: ChipExchanger
   entities:
-  - uid: 16535
+  - uid: 16541
     components:
     - type: Transform
       parent: 2
@@ -47336,6 +47252,13 @@ entities:
     - type: Transform
       parent: 2
       pos: 46.5,-9.5
+- proto: CrateRadioHostVinyls
+  entities:
+  - uid: 16557
+    components:
+    - type: Transform
+      parent: 2
+      pos: 15.5,12.5
 - proto: CrateSecurityTrackingMindshieldImplants
   entities:
   - uid: 14832
@@ -47581,128 +47504,182 @@ entities:
     - type: Door
       state: Closing
       secondsUntilStateChange: -44204.492
-- proto: CurtainsWhiteOpen
-  entities:
-  - uid: 5741
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 15.5,16.5
-  - uid: 6334
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 14.5,16.5
-  - uid: 6953
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 15.5,14.5
-  - uid: 7270
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 16.5,14.5
-  - uid: 7271
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 16.5,16.5
-  - uid: 7272
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 16.5,12.5
-  - uid: 9312
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 15.5,12.5
-  - uid: 12258
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 14.5,12.5
-  - uid: 12260
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 14.5,14.5
 - proto: FineTerminal
   entities:
-  - uid: 16539
+  - uid: 16545
     components:
     - type: Transform
       parent: 2
       pos: 32.5,29.5
 - proto: Jukebox
   entities:
-  - uid: 16547
+  - uid: 16553
     components:
     - type: Transform
       parent: 2
       pos: 34.5,-2.5
 - proto: SlotMachine
   entities:
-  - uid: 16532
+  - uid: 16538
     components:
     - type: Transform
       parent: 2
       pos: 37.5,1.5
-  - uid: 16533
+  - uid: 16539
     components:
     - type: Transform
       parent: 2
       pos: 38.5,1.5
 - proto: SlotMachineHighRoller
   entities:
-  - uid: 16542
+  - uid: 16548
     components:
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
       pos: 27.5,18.5
+- proto: SpawnPointRadioHost
+  entities:
+  - uid: 16558
+    components:
+    - type: Transform
+      parent: 2
+      pos: 16.5,15.5
+- proto: StationRadioReceiver
+  entities:
+  - uid: 16559
+    components:
+    - type: Transform
+      parent: 2
+      pos: 16.5,14.5
+  - uid: 16560
+    components:
+    - type: Transform
+      parent: 2
+      pos: 33.5,-4.5
+  - uid: 16561
+    components:
+    - type: Transform
+      parent: 2
+      pos: 35.5,-10.5
+  - uid: 16562
+    components:
+    - type: Transform
+      parent: 2
+      pos: 26.5,47.5
+  - uid: 16563
+    components:
+    - type: Transform
+      parent: 2
+      pos: 16.5,-5.5
+  - uid: 16564
+    components:
+    - type: Transform
+      parent: 2
+      pos: 18.5,24.5
+  - uid: 16565
+    components:
+    - type: Transform
+      parent: 2
+      pos: 51.5,4.5
+  - uid: 16566
+    components:
+    - type: Transform
+      parent: 2
+      pos: 54.5,17.5
+  - uid: 16567
+    components:
+    - type: Transform
+      parent: 2
+      pos: 48.5,11.5
+  - uid: 16568
+    components:
+    - type: Transform
+      parent: 2
+      pos: 18.5,-26.5
+  - uid: 16569
+    components:
+    - type: Transform
+      parent: 2
+      pos: 38.5,-29.5
+  - uid: 16570
+    components:
+    - type: Transform
+      parent: 2
+      pos: 10.5,4.5
+  - uid: 16571
+    components:
+    - type: Transform
+      parent: 2
+      pos: 5.5,-3.5
+  - uid: 16572
+    components:
+    - type: Transform
+      parent: 2
+      pos: -1.5,-3.5
+- proto: StationRadioRig
+  entities:
+  - uid: 16555
+    components:
+    - type: Transform
+      parent: 2
+      pos: 15.5,16.5
+- proto: StationRadioServer
+  entities:
+  - uid: 16554
+    components:
+    - type: Transform
+      parent: 2
+      pos: 16.5,16.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        16555:
+        - - StationRadioServerPort
+          - StationRadioRigPort
 - proto: TaskBoard
   entities:
-  - uid: 16540
-    components:
-    - type: Transform
-      parent: 2
-      pos: 34.5,28.5
-  - uid: 16541
-    components:
-    - type: Transform
-      parent: 2
-      pos: 25.5,26.5
-  - uid: 16543
-    components:
-    - type: Transform
-      parent: 2
-      pos: 23.5,-38.5
-  - uid: 16544
-    components:
-    - type: Transform
-      parent: 2
-      pos: 69.5,0.5
-  - uid: 16545
-    components:
-    - type: Transform
-      parent: 2
-      pos: 55.5,22.5
   - uid: 16546
     components:
     - type: Transform
       parent: 2
+      pos: 34.5,28.5
+  - uid: 16547
+    components:
+    - type: Transform
+      parent: 2
+      pos: 25.5,26.5
+  - uid: 16549
+    components:
+    - type: Transform
+      parent: 2
+      pos: 23.5,-38.5
+  - uid: 16550
+    components:
+    - type: Transform
+      parent: 2
+      pos: 69.5,0.5
+  - uid: 16551
+    components:
+    - type: Transform
+      parent: 2
+      pos: 55.5,22.5
+  - uid: 16552
+    components:
+    - type: Transform
+      parent: 2
       pos: 27.5,-7.5
+- proto: VinylPlayer
+  entities:
+  - uid: 16556
+    components:
+    - type: Transform
+      parent: 2
+      pos: 14.5,16.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        16555:
+        - - VinylPlayerPort
+          - StationRadioRigPort
 - proto: d6Dice
   entities:
   - uid: 316
@@ -47886,13 +47863,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 0.5,-30.5
-- proto: DefaultStationBeaconDorms
-  entities:
-  - uid: 15912
-    components:
-    - type: Transform
-      parent: 2
-      pos: 15.5,14.5
 - proto: DefaultStationBeaconEngineering
   entities:
   - uid: 15913
@@ -80413,6 +80383,11 @@ entities:
     - type: Transform
       parent: 2
       pos: 31.5,-2.5
+  - uid: 16536
+    components:
+    - type: Transform
+      parent: 2
+      pos: 14.5,14.5
 - proto: PowerCellHigh
   entities:
   - uid: 5631
@@ -87876,12 +87851,6 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 7.5,11.5
-  - uid: 13540
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: 17.5,14.5
 - proto: SignDirectionalEng
   entities:
   - uid: 11817
@@ -93577,6 +93546,21 @@ entities:
     - type: Transform
       parent: 2
       pos: 46.5,42.5
+  - uid: 16532
+    components:
+    - type: Transform
+      parent: 2
+      pos: 14.5,16.5
+  - uid: 16533
+    components:
+    - type: Transform
+      parent: 2
+      pos: 15.5,16.5
+  - uid: 16535
+    components:
+    - type: Transform
+      parent: 2
+      pos: 16.5,14.5
 - proto: TargetClown
   entities:
   - uid: 9607
@@ -105782,6 +105766,11 @@ entities:
     - type: Transform
       parent: 2
       pos: 29.5,33.5
+  - uid: 16537
+    components:
+    - type: Transform
+      parent: 2
+      pos: 14.5,12.5
 - proto: WaterTankFull
   entities:
   - uid: 606

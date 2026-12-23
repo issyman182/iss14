@@ -24,7 +24,21 @@ Seit dem Lauf vom 2026-12-23 setzt das Werkzeug auch das Stationsradio, aufgebau
 - **Empfänger** (`radio_recv_<raum>`) auf Tischen in den Räumen aus `RECEIVER_ROOMS` im Werkzeug. Die Räume werden über ihre Stations-Beacons gefunden. Nur an Empfängern hört man die Musik.
 - **Jukebox** (`jukebox`) in der öffentlichen Bar, aber nur auf Maps, die noch keine haben.
 
-Ohne Studio setzt das Werkzeug auch keine Empfänger. Auf hike, packed, relic und saltern hat kein Raum Platz für das Studio. Dort lässt es sich über feste Positionen in `Tools/iss14_placements.json` setzen.
+Ohne Studio setzt das Werkzeug auch keine Empfänger. Auf relic gibt es keinen passenden Raum, dort steht kein Studio.
+
+### Umgebaute Räume
+
+Auf hike, packed und saltern hat keiner der üblichen Räume Platz für das Studio. Dort wird ein Raum umgebaut, so wie Starlight es auf seinen Maps gemacht hat. Der Umbau steht pro Map unter `studio` in `Tools/iss14_placements.json` und wird bei jedem Lauf wieder angewendet, also auch nach einem Upstream-Update der Map:
+
+- `at`: eine Kachel des Raums. Dieser Raum wird als erster für das Studio geprüft.
+- `remove`: Möbel, die verschwinden. `protos` nennt die Prototypen, `area` die Rechtecke `[x0, y0, x1, y1]`, in denen sie entfernt werden.
+- `add`: Möbel, die dazukommen, als `[Prototyp, x, y]` oder `[Prototyp, x, y, Richtung]`. Sie gehören danach dem Werkzeug und erscheinen in den Tabellen als `studio_add_<n>`.
+
+| Map | Raum | Was sich ändert |
+|---|---|---|
+| packed | Schlafkabinen neben der Kryo (wie auf Starlight) | Die neun Betten, die Vorhänge, das Dorms-Beacon und das Dorms-Schild sind weg. Neu sind drei Tische, ein Stuhl, eine Pflanze und ein Wasserspender. Die Kryokapseln nebenan bleiben. |
+| saltern | Spielecke der Bibliothek | Die vier Stühle an der Nord- und Ostseite und die Würfel auf der nördlichen Tischhälfte sind weg. Rig und Plattenspieler stehen auf dem Spieltisch, die südliche Hälfte mit vier Stühlen bleibt. |
+| hike | Sitzecke in der Wartung westlich des Anomalie-Labors | Die zwei Sessel sind weg, dafür stehen dort zwei Tische und ein Stuhl. |
 
 ## bagel
 
@@ -308,27 +322,48 @@ Ohne Studio setzt das Werkzeug auch keine Empfänger. Auf hike, packed, relic un
 
 | Platz | Prototyp | Kachel | Hinweis |
 |---|---|---|---|
-| slot_1 | `SlotMachine` | 1, 20 | row |
-| slot_2 | `SlotMachine` | 1, 21 | row |
-| atm_casino | `ATM` | 4, 23 | row |
-| chip_exchanger | `ChipExchanger` | 5, 23 | row |
-| atm_hop | `ATM` | 19, 33 | HoP line |
+| studio_add_1 | `TableWood` | -18, 13 | maintenance lounge |
+| studio_add_2 | `TableWood` | -17, 13 | maintenance lounge |
+| studio_add_3 | `ChairOfficeDark` | -17, 14 | maintenance lounge |
+| slot_1 | `SlotMachine` | 29, 1 | row |
+| slot_2 | `SlotMachine` | 30, 1 | row |
+| atm_casino | `ATM` | 33, 1 | row |
+| chip_exchanger | `ChipExchanger` | 34, 1 | row |
+| atm_hop | `ATM` | 17, 28 | HoP line |
 | register_bar | `CashRegister` | 19, 10 | counter |
 | register_kitchen | `CashRegister` | 23, -2 | counter |
-| fine_terminal | `FineTerminal` | 10, -2 |  |
-| board_security | `TaskBoard` | 13, 1 |  |
+| fine_terminal | `FineTerminal` | 13, 1 |  |
+| board_security | `TaskBoard` | -1, -17 |  |
 | board_cargo | `TaskBoard` | 1, 27 |  |
 | slot_highroller | nicht platziert | | no tile near 0,30 passes the rules (occupied 32, door 10, splits-path 4, walls-in-neighbour 4) |
 | board_engineering | `TaskBoard` | -22, -5 |  |
-| board_medical | nicht platziert | | no tile near 25,-19 passes the rules (occupied 28, door 8, no-wall-or-front 8, walls-in-neighbour 6) |
-| board_science | nicht platziert | | no tile near 6,6 passes the rules (occupied 9, tile 7, door 3, no-wall-or-front 2) |
+| board_medical | nicht platziert | | no tile near 25,-19 passes the rules (occupied 28, walls-in-neighbour 8, no-wall-or-front 7, door 6) |
+| board_science | nicht platziert | | no tile near 6,6 passes the rules (tile 16, occupied 4, door 2, mount 1) |
 | board_service | `TaskBoard` | 24, 1 |  |
 | jukebox | `Jukebox` | 22, 6 | bar |
-| radio_server | nicht platziert | | theatre: no free tile for the server |
-| radio_rig | nicht platziert | | theatre: no free tile for the server |
-| radio_player | nicht platziert | | theatre: no free tile for the server |
-| radio_vinyls | nicht platziert | | theatre: no free tile for the server |
-| radio_host_spawn | nicht platziert | | theatre: no free tile for the server |
+| radio_server | `StationRadioServer` | -17, 15 | maintenance lounge |
+| radio_rig | `StationRadioRig` | -17, 13 | maintenance lounge, table |
+| radio_player | `VinylPlayer` | -18, 13 | maintenance lounge, table |
+| radio_vinyls | `CrateRadioHostVinyls` | -13, 12 | pinned, breaks the placement rules! |
+| radio_host_spawn | `SpawnPointRadioHost` | -18, 15 |  |
+| radio_recv_studio | `StationRadioReceiver` | -16, 13 |  |
+| radio_recv_bar | `StationRadioReceiver` | 19, 8 |  |
+| radio_recv_kitchen | `StationRadioReceiver` | 24, -6 |  |
+| radio_recv_bridge | `StationRadioReceiver` | 28, 25 |  |
+| radio_recv_hop | `StationRadioReceiver` | 17, 14 |  |
+| radio_recv_cargo | `StationRadioReceiver` | 6, 28 |  |
+| radio_recv_salvage | `StationRadioReceiver` | -11, 35 |  |
+| radio_recv_medbay | `StationRadioReceiver` | 25, -21 |  |
+| radio_recv_chemistry | `StationRadioReceiver` | 28, -14 |  |
+| radio_recv_security | `StationRadioReceiver` | 4, -8 |  |
+| radio_recv_science | `StationRadioReceiver` | 3, 4 |  |
+| radio_recv_engineering | `StationRadioReceiver` | -22, -2 |  |
+| radio_recv_atmos | `StationRadioReceiver` | -44, 6 |  |
+| radio_recv_botany | nicht platziert | | no free powered table in the room |
+| radio_recv_dorms | `StationRadioReceiver` | 44, -7 |  |
+| radio_recv_janitor | `StationRadioReceiver` | -9, -2 |  |
+| radio_recv_evac | `StationRadioReceiver` | 43, 1 |  |
+| radio_recv_arrivals | `StationRadioReceiver` | 21, 31 |  |
 
 ## marathon
 
@@ -426,6 +461,12 @@ Ohne Studio setzt das Werkzeug auch keine Empfänger. Auf hike, packed, relic un
 
 | Platz | Prototyp | Kachel | Hinweis |
 |---|---|---|---|
+| studio_add_1 | `TableWood` | 14, 16 | dorm cabins |
+| studio_add_2 | `TableWood` | 15, 16 | dorm cabins |
+| studio_add_3 | `ChairOfficeDark` | 15, 15 | dorm cabins |
+| studio_add_4 | `TableWood` | 16, 14 | dorm cabins |
+| studio_add_5 | `PottedPlantRandom` | 14, 14 | dorm cabins |
+| studio_add_6 | `WaterCooler` | 14, 12 | dorm cabins |
 | slot_1 | `SlotMachine` | 37, 1 | row |
 | slot_2 | `SlotMachine` | 38, 1 | row |
 | atm_casino | `ATM` | 43, 0 | row |
@@ -442,12 +483,31 @@ Ohne Studio setzt das Werkzeug auch keine Empfänger. Auf hike, packed, relic un
 | board_science | `TaskBoard` | 55, 22 |  |
 | board_service | `TaskBoard` | 27, -8 |  |
 | jukebox | `Jukebox` | 34, -3 | bar |
-| radio_server | nicht platziert | | library: no free tile for the server; musician's room: no free tile for the server; theatre: no free tile for the server |
-| radio_rig | nicht platziert | | library: no free tile for the server; musician's room: no free tile for the server; theatre: no free tile for the server |
-| radio_player | nicht platziert | | library: no free tile for the server; musician's room: no free tile for the server; theatre: no free tile for the server |
-| radio_vinyls | nicht platziert | | library: no free tile for the server; musician's room: no free tile for the server; theatre: no free tile for the server |
-| radio_host_spawn | nicht platziert | | library: no free tile for the server; musician's room: no free tile for the server; theatre: no free tile for the server |
-| (von Hand) | `ComputerPeerReview` | 11, 4 | Peer-Review-Konsole |
+| radio_server | `StationRadioServer` | 16, 16 | pinned, breaks the placement rules! |
+| radio_rig | `StationRadioRig` | 15, 16 | pinned |
+| radio_player | `VinylPlayer` | 14, 16 | pinned |
+| radio_vinyls | `CrateRadioHostVinyls` | 15, 12 | pinned, breaks the placement rules! |
+| radio_host_spawn | `SpawnPointRadioHost` | 16, 15 |  |
+| radio_recv_studio | `StationRadioReceiver` | 16, 14 |  |
+| radio_recv_bar | `StationRadioReceiver` | 33, -5 |  |
+| radio_recv_kitchen | `StationRadioReceiver` | 35, -11 |  |
+| radio_recv_bridge | `StationRadioReceiver` | 26, 47 |  |
+| radio_recv_hop | `StationRadioReceiver` | 16, -6 |  |
+| radio_recv_cargo | `StationRadioReceiver` | 18, 24 |  |
+| radio_recv_salvage | nicht platziert | | no free powered table in the room |
+| radio_recv_medbay | `StationRadioReceiver` | 51, 4 |  |
+| radio_recv_chemistry | nicht platziert | | no free powered table in the room |
+| radio_recv_security | nicht platziert | | no free powered table in the room |
+| radio_recv_science | `StationRadioReceiver` | 54, 17 |  |
+| radio_recv_robotics | `StationRadioReceiver` | 48, 11 |  |
+| radio_recv_engineering | `StationRadioReceiver` | 18, -27 |  |
+| radio_recv_atmos | `StationRadioReceiver` | 38, -30 |  |
+| radio_recv_botany | nicht platziert | | no free powered table in the room |
+| radio_recv_library | `StationRadioReceiver` | 10, 4 |  |
+| radio_recv_chapel | nicht platziert | | no free powered table in the room |
+| radio_recv_janitor | `StationRadioReceiver` | 5, -4 |  |
+| radio_recv_evac | `StationRadioReceiver` | -2, -4 |  |
+| radio_recv_arrivals | nicht platziert | | no free powered table in the room |
 
 ## plasma
 
@@ -567,6 +627,7 @@ Ohne Studio setzt das Werkzeug auch keine Empfänger. Auf hike, packed, relic un
 
 | Platz | Prototyp | Kachel | Hinweis |
 |---|---|---|---|
+| studio_add_1 | `ChairOfficeDark` | 11, -23 | library game corner |
 | slot_1 | `SlotMachine` | 2, -6 | row |
 | slot_2 | `SlotMachine` | 2, -5 | row |
 | atm_casino | `ATM` | 2, 1 | row |
@@ -583,12 +644,30 @@ Ohne Studio setzt das Werkzeug auch keine Empfänger. Auf hike, packed, relic un
 | board_science | `TaskBoard` | -16, -28 |  |
 | service_console | `ComputerCargoOrdersService` | -16, 5 |  |
 | board_service | `TaskBoard` | -21, 0 |  |
-| radio_server | nicht platziert | | library: no free tile for the server; musician's room: no free tile for the server |
-| radio_rig | nicht platziert | | library: no free tile for the server; musician's room: no free tile for the server |
-| radio_player | nicht platziert | | library: no free tile for the server; musician's room: no free tile for the server |
-| radio_vinyls | nicht platziert | | library: no free tile for the server; musician's room: no free tile for the server |
-| radio_host_spawn | nicht platziert | | library: no free tile for the server; musician's room: no free tile for the server |
-| (von Hand) | `ComputerPeerReview` | 12, -28 | Peer-Review-Konsole |
+| radio_server | `StationRadioServer` | 12, -23 | pinned, breaks the placement rules! |
+| radio_rig | `StationRadioRig` | 11, -24 | pinned |
+| radio_player | `VinylPlayer` | 10, -24 | pinned |
+| radio_vinyls | `CrateRadioHostVinyls` | 12, -26 | pinned, breaks the placement rules! |
+| radio_host_spawn | `SpawnPointRadioHost` | 11, -23 |  |
+| radio_recv_studio | `StationRadioReceiver` | 11, -25 |  |
+| radio_recv_bar | `StationRadioReceiver` | -6, -5 |  |
+| radio_recv_kitchen | `StationRadioReceiver` | -15, -2 |  |
+| radio_recv_bridge | `StationRadioReceiver` | 2, 31 |  |
+| radio_recv_hop | `StationRadioReceiver` | 7, 18 |  |
+| radio_recv_cargo | `StationRadioReceiver` | 14, 12 |  |
+| radio_recv_salvage | `StationRadioReceiver` | 27, 15 |  |
+| radio_recv_medbay | nicht platziert | | no free powered table in the room |
+| radio_recv_chemistry | `StationRadioReceiver` | 11, 1 |  |
+| radio_recv_security | `StationRadioReceiver` | -5, 12 |  |
+| radio_recv_science | `StationRadioReceiver` | -18, -24 |  |
+| radio_recv_robotics | `StationRadioReceiver` | -1, -28 |  |
+| radio_recv_engineering | `StationRadioReceiver` | 31, 6 |  |
+| radio_recv_atmos | nicht platziert | | no free powered table in the room |
+| radio_recv_botany | `StationRadioReceiver` | -21, -3 |  |
+| radio_recv_library | nicht platziert | | no free powered table in the room |
+| radio_recv_chapel | nicht platziert | | no free powered table in the room |
+| radio_recv_janitor | nicht platziert | | no free powered table in the room |
+| radio_recv_arrivals | `StationRadioReceiver` | -48, -10 |  |
 
 ## serpentcrest
 

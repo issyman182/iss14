@@ -24,11 +24,22 @@ links vinyl player -> rig and server -> rig are written into the map, so the rad
 Receivers (radio_recv_<room>, e.g. radio_recv_bar) go on tables in the rooms listed in RECEIVER_ROOMS. A map
 without a jukebox gets one in the bar. Maps with a radio_host_spawn need "RadioHost: [ 1, 1 ]" in the
 availableJobs of their game map prototype (Resources/Prototypes/Maps).
+
+A map that has no such room with enough space gets a room converted for the studio (like Starlight did on its
+maps). The conversion is described per map in iss14_placements.json and is applied again on every run:
+
+    { "packed": { "studio": { "room": "dorm cabins", "at": [15, 14],
+                              "remove": { "area": [[14, 12, 16, 16]], "protos": ["Bed", "BedsheetSpawner"] },
+                              "add": [["TableWood", 14, 16], ["ChairOfficeDark", 15, 15, "N"]] } } }
+
+"at" is a tile of the room, "remove" lists the furniture that goes (prototypes inside the areas x0, y0, x1, y1),
+"add" the furniture that comes in ([prototype, x, y] or [prototype, x, y, facing]). The devices are then placed
+in that room by the usual rules, or pinned like any other slot.
 """
 import json, math, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from iss14_maplib import MapFile, ProtoDB, Grid, N4, RING
+from iss14_maplib import MapFile, ProtoDB, Grid, Entity, N4, RING
 
 # Prototypes this tool owns on a map. Legacy ids are removed and come back as the current prototype.
 OWN = {"ATM", "ChipExchanger", "SlotMachine", "SlotMachineHighRoller", "CashRegister", "FineTerminal", "TaskBoard",
@@ -340,9 +351,30 @@ def plan(mf: MapFile, db: ProtoDB, pins, log):
                 # a jukebox this tool added: newer than its first device and saved without any changes
                 if mf.text[e.start:e.end].count("- type: ") == 1:
                     own.append(e)
-    g = Grid(mf, db, ignore=own)
-    p = Placer(g, log)
     pins = pins or {}
+    # a room converted for the radio studio: the listed furniture goes, the new furniture is owned by this tool
+    conv = pins.get("studio") or {}
+    gone = set((conv.get("remove") or {}).get("protos", ()))
+    areas = (conv.get("remove") or {}).get("area", ())
+    new = [(a[0], (int(a[1]), int(a[2])), FACING_NAME[a[3].upper()] if len(a) > 3 else (0, -1))
+           for a in conv.get("add", ())]
+    mine = set(id(e) for e in own)
+    for e in mf.on_grid():
+        if id(e) in mine:
+            continue
+        x, y = e.tile
+        if (e.proto in gone and any(a[0] <= x <= a[2] and a[1] <= y <= a[3] for a in areas)
+                or any(e.proto == proto and e.tile == t for proto, t, _ in new)):
+            own.append(e)
+    g = Grid(mf, db, ignore=own)
+    for proto, t, _ in new:                    # the planner sees the new furniture as if it stood there already
+        e = Entity(proto, -1, 0)
+        e.pos = (t[0] + 0.5, t[1] + 0.5)
+        g.at[t].append((g.kind(proto), e))
+    p = Placer(g, log)
+    for i, (proto, t, f) in enumerate(new):
+        p.result.append((f"studio_add_{i + 1}", proto, t, f, ""))
+        log(f"  {'studio_add_%d' % (i + 1):17s} {proto:26s} @ {t[0]},{t[1]} ({conv.get('room', 'converted room')})")
 
     def pinned(slot, proto, extra=""):
         if slot not in pins:
@@ -577,7 +609,7 @@ def plan(mf: MapFile, db: ProtoDB, pins, log):
             one("jukebox", JUKEBOX, [t for t in room if t in p.public], focus, True, front=1,
                 more=([t for t in p.public if dist(t, focus) <= 14],), note="(bar)")
 
-    plan_radio(p, pins, pinned, area)
+    plan_radio(p, pins, pinned, area, conv)
     return own, p
 
 
@@ -589,7 +621,7 @@ STUDIO = (("radio_server", "StationRadioServer"), ("radio_rig", "StationRadioRig
 LINK_PORTS = {"radio_player": "VinylPlayerPort", "radio_server": "StationRadioServerPort"}
 
 
-def plan_radio(p, pins, pinned, area):
+def plan_radio(p, pins, pinned, area, conv=None):
     """Station radio like on Goob-Station: a studio in an existing room and receivers on tables around the station."""
     g = p.g
 
@@ -630,8 +662,12 @@ def plan_radio(p, pins, pinned, area):
     studio = what = anchor = None
     tried = []
     seen = set()
-    for anchors, name in STUDIO_ROOMS:
-        for a in p.tiles_of(*anchors):
+    rooms = [([a], name) for anchors, name in STUDIO_ROOMS for a in p.tiles_of(*anchors)]
+    if conv and conv.get("at"):
+        # a converted room comes first
+        rooms.insert(0, ([tuple(int(v) for v in conv["at"])], conv.get("room", "converted room")))
+    for anchors, name in rooms:
+        for a in anchors:
             room = p.room(a)
             if not room or room in seen:
                 continue
