@@ -1,0 +1,18 @@
+{
+  "name": "radio studio",
+  "source": "ss14Starlight/space-station-14, Resources/Maps/_Starlight/Stations/Saltern.yml",
+  "area": [[-25, 27, -19, 31], [-18, 27, -16, 28], [-19, 26, -18, 26], [-21, 32, -21, 32]],
+  "only": [[-20, 26, ["SignRadioHost"]]],
+  "skip": ["StationRadioServer", "StationRadioRig", "VinylPlayer", "StationRadioReceiver", "SpawnPointRadioHost",
+           "CrateRadioHostVinyls", "CableHV", "CableMV", "APCBasic", "GasPipeTJunction", "CassetteTape", "TapeDeck",
+           "FaxMachineRadioHost", "OnAirSignLights", "RemoteSignaller"],
+  "drop": [[-18, 28, "GasPipeStraight"], [-16, 28, "GasPipeStraight"]],
+  "replace": {"AirlockJournalismLocked": "AirlockServiceLocked"},
+  "tiles": {"FloorSepia": "FloorTechMaint2", "FloorTechMaint": "FloorTechMaint2"},
+  "put": [[-18, 29, "Plating", ["WallReinforced"]], [-17, 29, "Plating", ["WallReinforced"]],
+          [-16, 29, "Plating", ["WallReinforced"]], [-15, 29, "Plating", ["WallSolid"]],
+          [-15, 28, "Plating", ["WallSolid"]], [-15, 27, "Plating", ["WallSolid"]]],
+  "add": [["CableApcExtension", -18, 25],
+          ["GasPipeBend", -19, 28, 0.0, "    - type: AtmosPipeColor\n      color: '#0055CCFF'\n"]],
+  "swap": [[-19, 25, "GasPipeBend", "GasPipeTJunction", 1.5707963267948966]]
+}

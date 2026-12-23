@@ -11,7 +11,7 @@ Entries:
     type: Add
   - message: Bagel, Elkridge, Hike, Marathon, Packed, Reach, Snowball and Sushi got a jukebox in the bar.
     type: Add
-  - message: Hike, Packed and Saltern got a radio studio in a converted room, with radio receivers around the station and the Radio Host job. On Packed the studio replaces the dorm cabins next to cryo, on Saltern it takes half of the library's game table and on Hike a maintenance lounge.
+  - message: Hike, Packed and Saltern got a radio studio too, with radio receivers around the station and the Radio Host job. On Packed the studio replaces the dorm cabins next to cryo and on Hike a maintenance lounge. Saltern got a new studio room north of the solar control room, reached through maintenance.
     type: Tweak
   - message: Cloud Station has been removed from the game and the map rotation.
     type: Remove

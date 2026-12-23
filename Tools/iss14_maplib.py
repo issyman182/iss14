@@ -334,6 +334,12 @@ class MapFile:
         self._added = getattr(self, "_added", []) + [(proto, self.max_uid, tile, rot, extra)]
         return self.max_uid
 
+    def add_raw(self, proto, components):
+        """Adds an entity with ready-made component yaml (the lines below 'components:', Transform included)."""
+        self.max_uid += 1
+        self._added = getattr(self, "_added", []) + [(proto, self.max_uid, None, 0.0, components)]
+        return self.max_uid
+
     def commit(self):
         nl = self.nl
         text = self.text
@@ -344,11 +350,13 @@ class MapFile:
         text = re.sub(r"^- proto: \S+\r?\n  entities:\r?\n(?=- proto: |\S)", "", text, flags=re.M)
         added = getattr(self, "_added", [])
         for proto, uid, tile, rot, extra in added:
-            entry = f"  - uid: {uid}{nl}    components:{nl}    - type: Transform{nl}      parent: {self.grid}{nl}"
-            if rot:
-                entry += f"      rot: {rot!r} rad{nl}"
-            entry += f"      pos: {tile[0] + 0.5},{tile[1] + 0.5}{nl}"
-            entry += extra.replace("\n", nl)
+            entry = f"  - uid: {uid}{nl}    components:{nl}"
+            if tile is not None:
+                entry += f"    - type: Transform{nl}      parent: {self.grid}{nl}"
+                if rot:
+                    entry += f"      rot: {rot!r} rad{nl}"
+                entry += f"      pos: {tile[0] + 0.5},{tile[1] + 0.5}{nl}"
+            entry += extra.replace("\r\n", "\n").replace("\n", nl)
             head = f"- proto: {proto}{nl}  entities:{nl}"
             idx = text.find(nl + head)
             if idx != -1:

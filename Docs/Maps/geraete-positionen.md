@@ -28,7 +28,7 @@ Ohne Studio setzt das Werkzeug auch keine Empfänger. Auf relic gibt es keinen p
 
 ### Umgebaute Räume
 
-Auf hike, packed und saltern hat keiner der üblichen Räume Platz für das Studio. Dort wird ein Raum umgebaut, so wie Starlight es auf seinen Maps gemacht hat. Der Umbau steht pro Map unter `studio` in `Tools/iss14_placements.json` und wird bei jedem Lauf wieder angewendet, also auch nach einem Upstream-Update der Map:
+Auf hike und packed hat keiner der üblichen Räume Platz für das Studio. Dort wird ein Raum umgebaut, so wie Starlight es auf seinen Maps gemacht hat. Der Umbau steht pro Map unter `studio` in `Tools/iss14_placements.json` und wird bei jedem Lauf wieder angewendet, also auch nach einem Upstream-Update der Map:
 
 - `at`: eine Kachel des Raums. Dieser Raum wird als erster für das Studio geprüft.
 - `remove`: Möbel, die verschwinden. `protos` nennt die Prototypen, `area` die Rechtecke `[x0, y0, x1, y1]`, in denen sie entfernt werden.
@@ -37,8 +37,27 @@ Auf hike, packed und saltern hat keiner der üblichen Räume Platz für das Stud
 | Map | Raum | Was sich ändert |
 |---|---|---|
 | packed | Schlafkabinen neben der Kryo (wie auf Starlight) | Die neun Betten, die Vorhänge, das Dorms-Beacon und das Dorms-Schild sind weg. Neu sind drei Tische, ein Stuhl, eine Pflanze und ein Wasserspender. Die Kryokapseln nebenan bleiben. |
-| saltern | Spielecke der Bibliothek | Die vier Stühle an der Nord- und Ostseite und die Würfel auf der nördlichen Tischhälfte sind weg. Rig und Plattenspieler stehen auf dem Spieltisch, die südliche Hälfte mit vier Stühlen bleibt. |
 | hike | Sitzecke in der Wartung westlich des Anomalie-Labors | Die zwei Sessel sind weg, dafür stehen dort zwei Tische und ein Stuhl. |
+
+### Neu gebaute Räume
+
+Auf saltern steht das Studio in einem neuen Raum nördlich der Solarsteuerung. Er ist aus der Saltern von Starlight übernommen: Boden, Wände, Fenster mit Rollläden, Möbel, Lüftung, Luftalarm, Lampen und Kabel. Das macht `Tools/iss14_copy_room.py`:
+
+```
+python Tools/iss14_copy_room.py apply Tools/iss14_rooms/saltern_radio_studio.json Resources/Maps/saltern.yml --write
+python Tools/iss14_place_devices.py --write Resources/Maps/saltern.yml
+```
+
+- Der Raum liegt als Datei in `Tools/iss14_rooms`. Nach einem Upstream-Update der Map reichen die zwei Befehle oben, die Map von Starlight wird dafür nicht gebraucht. Steht der Raum schon, ändert das Werkzeug nichts.
+- `apply` räumt die Kacheln des Raums frei, setzt Boden und Luft und fügt die Einrichtung ein. Danach setzt das Platzierungs-Werkzeug die Radio-Geräte hinein, ihre Positionen stehen fest in `Tools/iss14_placements.json`.
+- Die Datei `saltern_radio_studio.spec.json` hält fest, was beim Übernehmen angepasst wurde. Mit `extract` lässt sich daraus und aus der Starlight-Map die Raum-Datei neu erzeugen, und auf dieselbe Weise ein Raum aus einer anderen Map holen.
+
+Abweichungen von Starlight auf saltern:
+
+- Die Tür ist eine Service-Tür, weil es die Journalismus-Tür hier nicht gibt. Der Radio-Host hat Service-Zugang.
+- Strom kommt über das Niederspannungskabel aus dem Wartungsgang darunter, nicht über eine eigene APC. Die Lüftung hängt an der Verteilerleitung im selben Gang, der Abluftfilter bläst wie bei Starlight ins All.
+- Der Gang vor dem Studio endet an Wänden. Bei Starlight führen dort Türen in weitere Räume, die es hier nicht gibt.
+- Kassettendeck, Faxgerät und On-Air-Schilder fehlen, weil es diese Gegenstände hier nicht gibt.
 
 ## bagel
 
@@ -627,7 +646,6 @@ Auf hike, packed und saltern hat keiner der üblichen Räume Platz für das Stud
 
 | Platz | Prototyp | Kachel | Hinweis |
 |---|---|---|---|
-| studio_add_1 | `ChairOfficeDark` | 11, -23 | library game corner |
 | slot_1 | `SlotMachine` | 2, -6 | row |
 | slot_2 | `SlotMachine` | 2, -5 | row |
 | atm_casino | `ATM` | 2, 1 | row |
@@ -644,12 +662,12 @@ Auf hike, packed und saltern hat keiner der üblichen Räume Platz für das Stud
 | board_science | `TaskBoard` | -16, -28 |  |
 | service_console | `ComputerCargoOrdersService` | -16, 5 |  |
 | board_service | `TaskBoard` | -21, 0 |  |
-| radio_server | `StationRadioServer` | 12, -23 | pinned, breaks the placement rules! |
-| radio_rig | `StationRadioRig` | 11, -24 | pinned |
-| radio_player | `VinylPlayer` | 10, -24 | pinned |
-| radio_vinyls | `CrateRadioHostVinyls` | 12, -26 | pinned, breaks the placement rules! |
-| radio_host_spawn | `SpawnPointRadioHost` | 11, -23 |  |
-| radio_recv_studio | `StationRadioReceiver` | 11, -25 |  |
+| radio_server | `StationRadioServer` | -24, 28 | pinned, breaks the placement rules! |
+| radio_rig | `StationRadioRig` | -24, 29 | pinned, breaks the placement rules! |
+| radio_player | `VinylPlayer` | -23, 30 | pinned |
+| radio_vinyls | `CrateRadioHostVinyls` | -21, 30 | pinned, breaks the placement rules! |
+| radio_host_spawn | `SpawnPointRadioHost` | -22, 28 | pinned, breaks the placement rules! |
+| radio_recv_studio | `StationRadioReceiver` | -20, 30 | pinned |
 | radio_recv_bar | `StationRadioReceiver` | -6, -5 |  |
 | radio_recv_kitchen | `StationRadioReceiver` | -15, -2 |  |
 | radio_recv_bridge | `StationRadioReceiver` | 2, 31 |  |
@@ -664,7 +682,7 @@ Auf hike, packed und saltern hat keiner der üblichen Räume Platz für das Stud
 | radio_recv_engineering | `StationRadioReceiver` | 31, 6 |  |
 | radio_recv_atmos | nicht platziert | | no free powered table in the room |
 | radio_recv_botany | `StationRadioReceiver` | -21, -3 |  |
-| radio_recv_library | nicht platziert | | no free powered table in the room |
+| radio_recv_library | `StationRadioReceiver` | 8, -29 |  |
 | radio_recv_chapel | nicht platziert | | no free powered table in the room |
 | radio_recv_janitor | nicht platziert | | no free powered table in the room |
 | radio_recv_arrivals | `StationRadioReceiver` | -48, -10 |  |

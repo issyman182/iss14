@@ -1,0 +1,1231 @@
+{
+ "name": "radio studio",
+ "source": "ss14Starlight/space-station-14, Resources/Maps/_Starlight/Stations/Saltern.yml",
+ "tiles": [
+  [
+   -25,
+   27,
+   "Plating",
+   null
+  ],
+  [
+   -25,
+   28,
+   "Plating",
+   null
+  ],
+  [
+   -25,
+   29,
+   "Plating",
+   null
+  ],
+  [
+   -25,
+   30,
+   "Plating",
+   null
+  ],
+  [
+   -25,
+   31,
+   "Plating",
+   null
+  ],
+  [
+   -24,
+   27,
+   "FloorLino",
+   "air"
+  ],
+  [
+   -24,
+   28,
+   "FloorLino",
+   "air"
+  ],
+  [
+   -24,
+   29,
+   "FloorLino",
+   "air"
+  ],
+  [
+   -24,
+   30,
+   "FloorLino",
+   "air"
+  ],
+  [
+   -24,
+   31,
+   "Plating",
+   null
+  ],
+  [
+   -23,
+   27,
+   "FloorLino",
+   "air"
+  ],
+  [
+   -23,
+   28,
+   "FloorLino",
+   "air"
+  ],
+  [
+   -23,
+   29,
+   "FloorLino",
+   "air"
+  ],
+  [
+   -23,
+   30,
+   "FloorLino",
+   "air"
+  ],
+  [
+   -23,
+   31,
+   "Plating",
+   null
+  ],
+  [
+   -22,
+   27,
+   "FloorLino",
+   "air"
+  ],
+  [
+   -22,
+   28,
+   "FloorLino",
+   "air"
+  ],
+  [
+   -22,
+   29,
+   "FloorLino",
+   "air"
+  ],
+  [
+   -22,
+   30,
+   "FloorLino",
+   "air"
+  ],
+  [
+   -22,
+   31,
+   "Plating",
+   null
+  ],
+  [
+   -21,
+   27,
+   "FloorLino",
+   "air"
+  ],
+  [
+   -21,
+   28,
+   "FloorLino",
+   "air"
+  ],
+  [
+   -21,
+   29,
+   "FloorLino",
+   "air"
+  ],
+  [
+   -21,
+   30,
+   "FloorLino",
+   "air"
+  ],
+  [
+   -21,
+   31,
+   "Plating",
+   null
+  ],
+  [
+   -21,
+   32,
+   "Lattice",
+   "space"
+  ],
+  [
+   -20,
+   27,
+   "Plating",
+   null
+  ],
+  [
+   -20,
+   28,
+   "FloorTechMaint2",
+   "air"
+  ],
+  [
+   -20,
+   29,
+   "Plating",
+   null
+  ],
+  [
+   -20,
+   30,
+   "FloorLino",
+   "air"
+  ],
+  [
+   -20,
+   31,
+   "Plating",
+   null
+  ],
+  [
+   -19,
+   26,
+   "FloorTechMaint2",
+   "air"
+  ],
+  [
+   -19,
+   27,
+   "FloorTechMaint2",
+   "air"
+  ],
+  [
+   -19,
+   28,
+   "FloorTechMaint2",
+   "air"
+  ],
+  [
+   -19,
+   29,
+   "Plating",
+   null
+  ],
+  [
+   -19,
+   30,
+   "Plating",
+   null
+  ],
+  [
+   -19,
+   31,
+   "Plating",
+   null
+  ],
+  [
+   -18,
+   26,
+   "FloorTechMaint2",
+   "air"
+  ],
+  [
+   -18,
+   27,
+   "FloorTechMaint2",
+   "air"
+  ],
+  [
+   -18,
+   28,
+   "FloorTechMaint2",
+   "air"
+  ],
+  [
+   -18,
+   29,
+   "Plating",
+   null
+  ],
+  [
+   -17,
+   27,
+   "FloorTechMaint2",
+   "air"
+  ],
+  [
+   -17,
+   28,
+   "FloorTechMaint2",
+   "air"
+  ],
+  [
+   -17,
+   29,
+   "Plating",
+   null
+  ],
+  [
+   -16,
+   27,
+   "FloorTechMaint2",
+   "air"
+  ],
+  [
+   -16,
+   28,
+   "FloorTechMaint2",
+   "air"
+  ],
+  [
+   -16,
+   29,
+   "Plating",
+   null
+  ],
+  [
+   -15,
+   27,
+   "Plating",
+   null
+  ],
+  [
+   -15,
+   28,
+   "Plating",
+   null
+  ],
+  [
+   -15,
+   29,
+   "Plating",
+   null
+  ]
+ ],
+ "entities": [
+  {
+   "id": 74,
+   "proto": "AirAlarm",
+   "tile": [
+    -22,
+    31
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -21.5,31.5\n    - type: DeviceList\n      devices:\n      - @uid:9123@\n      - @uid:9229@\n      - @uid:6897@\n    - type: Fixtures\n      fixtures: {}\n"
+  },
+  {
+   "id": 236,
+   "proto": "AirlockServiceLocked",
+   "tile": [
+    -20,
+    28
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -19.5,28.5\n"
+  },
+  {
+   "id": 419,
+   "proto": "Ashtray",
+   "tile": [
+    -23,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -22.376226,27.555744\n"
+  },
+  {
+   "id": 728,
+   "proto": "ButtonFrameCaution",
+   "tile": [
+    -20,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: -1.5707963267948966 rad\n      pos: -19.5,29.5\n"
+  },
+  {
+   "id": 940,
+   "proto": "CableApcExtension",
+   "tile": [
+    -19,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -18.5,27.5\n"
+  },
+  {
+   "id": 941,
+   "proto": "CableApcExtension",
+   "tile": [
+    -20,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -19.5,27.5\n"
+  },
+  {
+   "id": 2175,
+   "proto": "CableApcExtension",
+   "tile": [
+    -18,
+    26
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -17.5,26.5\n"
+  },
+  {
+   "id": 2179,
+   "proto": "CableApcExtension",
+   "tile": [
+    -18,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -17.5,27.5\n"
+  },
+  {
+   "id": 2180,
+   "proto": "CableApcExtension",
+   "tile": [
+    -17,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -16.5,27.5\n"
+  },
+  {
+   "id": 2181,
+   "proto": "CableApcExtension",
+   "tile": [
+    -16,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -15.5,27.5\n"
+  },
+  {
+   "id": 2757,
+   "proto": "CableApcExtension",
+   "tile": [
+    -17,
+    28
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -16.5,28.5\n"
+  },
+  {
+   "id": 2798,
+   "proto": "CableApcExtension",
+   "tile": [
+    -21,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -20.5,27.5\n"
+  },
+  {
+   "id": 2799,
+   "proto": "CableApcExtension",
+   "tile": [
+    -21,
+    28
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -20.5,28.5\n"
+  },
+  {
+   "id": 2800,
+   "proto": "CableApcExtension",
+   "tile": [
+    -21,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -20.5,29.5\n"
+  },
+  {
+   "id": 2801,
+   "proto": "CableApcExtension",
+   "tile": [
+    -21,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -20.5,30.5\n"
+  },
+  {
+   "id": 2802,
+   "proto": "CableApcExtension",
+   "tile": [
+    -22,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -21.5,30.5\n"
+  },
+  {
+   "id": 2803,
+   "proto": "CableApcExtension",
+   "tile": [
+    -23,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -22.5,30.5\n"
+  },
+  {
+   "id": 2804,
+   "proto": "CableApcExtension",
+   "tile": [
+    -24,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -23.5,30.5\n"
+  },
+  {
+   "id": 2805,
+   "proto": "CableApcExtension",
+   "tile": [
+    -24,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -23.5,29.5\n"
+  },
+  {
+   "id": 2806,
+   "proto": "CableApcExtension",
+   "tile": [
+    -24,
+    28
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -23.5,28.5\n"
+  },
+  {
+   "id": 2807,
+   "proto": "CableApcExtension",
+   "tile": [
+    -24,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -23.5,27.5\n"
+  },
+  {
+   "id": 2808,
+   "proto": "CableApcExtension",
+   "tile": [
+    -23,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -22.5,27.5\n"
+  },
+  {
+   "id": 2809,
+   "proto": "CableApcExtension",
+   "tile": [
+    -22,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -21.5,27.5\n"
+  },
+  {
+   "id": 4675,
+   "proto": "CarpetBlack",
+   "tile": [
+    -24,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -23.5,29.5\n"
+  },
+  {
+   "id": 4702,
+   "proto": "CarpetBlack",
+   "tile": [
+    -23,
+    28
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -22.5,28.5\n"
+  },
+  {
+   "id": 4703,
+   "proto": "CarpetBlack",
+   "tile": [
+    -23,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -22.5,30.5\n"
+  },
+  {
+   "id": 4704,
+   "proto": "CarpetBlack",
+   "tile": [
+    -22,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -21.5,30.5\n"
+  },
+  {
+   "id": 4705,
+   "proto": "CarpetBlack",
+   "tile": [
+    -23,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -22.5,29.5\n"
+  },
+  {
+   "id": 4706,
+   "proto": "CarpetBlack",
+   "tile": [
+    -22,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -21.5,29.5\n"
+  },
+  {
+   "id": 4707,
+   "proto": "CarpetBlack",
+   "tile": [
+    -22,
+    28
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -21.5,28.5\n"
+  },
+  {
+   "id": 4708,
+   "proto": "CarpetBlack",
+   "tile": [
+    -24,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -23.5,30.5\n"
+  },
+  {
+   "id": 4709,
+   "proto": "CarpetBlack",
+   "tile": [
+    -24,
+    28
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -23.5,28.5\n"
+  },
+  {
+   "id": 5407,
+   "proto": "CdRackFilled",
+   "tile": [
+    -22,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -21.5,27.5\n"
+  },
+  {
+   "id": 5521,
+   "proto": "ChairOfficeDark",
+   "tile": [
+    -23,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: -1.5707963267948966 rad\n      pos: -22.582254,29.607262\n"
+  },
+  {
+   "id": 6080,
+   "proto": "DefaultStationBeaconRadioHost",
+   "tile": [
+    -22,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -21.5,29.5\n"
+  },
+  {
+   "id": 6897,
+   "proto": "Firelock",
+   "tile": [
+    -20,
+    28
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 1.5707963267948966 rad\n      pos: -19.5,28.5\n    - type: DeviceNetwork\n      deviceLists:\n      - @uid:74@\n"
+  },
+  {
+   "id": 7115,
+   "proto": "FolderSpawner",
+   "tile": [
+    -23,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -22.85563,27.618288\n"
+  },
+  {
+   "id": 7187,
+   "proto": "GasPassiveVent",
+   "tile": [
+    -21,
+    32
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -20.5,32.5\n    - type: AtmosPipeColor\n      color: '#990000FF'\n"
+  },
+  {
+   "id": 7327,
+   "proto": "GasPipeBend",
+   "tile": [
+    -23,
+    28
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -22.5,28.5\n    - type: AtmosPipeColor\n      color: '#0055CCFF'\n"
+  },
+  {
+   "id": 7328,
+   "proto": "GasPipeBend",
+   "tile": [
+    -22,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -21.5,29.5\n    - type: AtmosPipeColor\n      color: '#990000FF'\n"
+  },
+  {
+   "id": 7329,
+   "proto": "GasPipeBend",
+   "tile": [
+    -21,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: -1.5707963267948966 rad\n      pos: -20.5,29.5\n    - type: AtmosPipeColor\n      color: '#990000FF'\n"
+  },
+  {
+   "id": 8194,
+   "proto": "GasPipeStraight",
+   "tile": [
+    -19,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -18.5,27.5\n    - type: AtmosPipeColor\n      color: '#0055CCFF'\n"
+  },
+  {
+   "id": 8196,
+   "proto": "GasPipeStraight",
+   "tile": [
+    -19,
+    26
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -18.5,26.5\n    - type: AtmosPipeColor\n      color: '#0055CCFF'\n"
+  },
+  {
+   "id": 8731,
+   "proto": "GasPipeStraight",
+   "tile": [
+    -21,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -20.5,30.5\n    - type: AtmosPipeColor\n      color: '#990000FF'\n"
+  },
+  {
+   "id": 8732,
+   "proto": "GasPipeStraight",
+   "tile": [
+    -21,
+    31
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -20.5,31.5\n    - type: AtmosPipeColor\n      color: '#990000FF'\n"
+  },
+  {
+   "id": 8733,
+   "proto": "GasPipeStraight",
+   "tile": [
+    -20,
+    28
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 1.5707963267948966 rad\n      pos: -19.5,28.5\n    - type: AtmosPipeColor\n      color: '#0055CCFF'\n"
+  },
+  {
+   "id": 8734,
+   "proto": "GasPipeStraight",
+   "tile": [
+    -21,
+    28
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 1.5707963267948966 rad\n      pos: -20.5,28.5\n    - type: AtmosPipeColor\n      color: '#0055CCFF'\n"
+  },
+  {
+   "id": 8735,
+   "proto": "GasPipeStraight",
+   "tile": [
+    -22,
+    28
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 1.5707963267948966 rad\n      pos: -21.5,28.5\n    - type: AtmosPipeColor\n      color: '#0055CCFF'\n"
+  },
+  {
+   "id": 8736,
+   "proto": "GasPipeStraight",
+   "tile": [
+    -23,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -22.5,29.5\n    - type: AtmosPipeColor\n      color: '#0055CCFF'\n"
+  },
+  {
+   "id": 9123,
+   "proto": "GasVentPump",
+   "tile": [
+    -23,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -22.5,30.5\n    - type: DeviceNetwork\n      deviceLists:\n      - @uid:74@\n    - type: AtmosPipeColor\n      color: '#0055CCFF'\n"
+  },
+  {
+   "id": 9229,
+   "proto": "GasVentScrubber",
+   "tile": [
+    -22,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -21.5,30.5\n    - type: DeviceNetwork\n      deviceLists:\n      - @uid:74@\n    - type: AtmosPipeColor\n      color: '#990000FF'\n"
+  },
+  {
+   "id": 10072,
+   "proto": "Grille",
+   "tile": [
+    -25,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -24.5,30.5\n"
+  },
+  {
+   "id": 10073,
+   "proto": "Grille",
+   "tile": [
+    -20,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -19.5,27.5\n"
+  },
+  {
+   "id": 10094,
+   "proto": "Grille",
+   "tile": [
+    -24,
+    31
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -23.5,31.5\n"
+  },
+  {
+   "id": 10095,
+   "proto": "Grille",
+   "tile": [
+    -23,
+    31
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -22.5,31.5\n"
+  },
+  {
+   "id": 10096,
+   "proto": "Grille",
+   "tile": [
+    -21,
+    31
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -20.5,31.5\n"
+  },
+  {
+   "id": 10097,
+   "proto": "Grille",
+   "tile": [
+    -25,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -24.5,29.5\n"
+  },
+  {
+   "id": 10098,
+   "proto": "Grille",
+   "tile": [
+    -25,
+    28
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -24.5,28.5\n"
+  },
+  {
+   "id": 10417,
+   "proto": "HolopadServiceRadioHost",
+   "tile": [
+    -22,
+    28
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -21.5,28.5\n"
+  },
+  {
+   "id": 10535,
+   "proto": "Lamp",
+   "tile": [
+    -22,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -21.384077,30.917265\n"
+  },
+  {
+   "id": 10558,
+   "proto": "LockableButtonService",
+   "tile": [
+    -20,
+    29
+   ],
+   "components": "    - type: MetaData\n      name: emergency shutters\n    - type: Transform\n      parent: @grid@\n      rot: -1.5707963267948966 rad\n      pos: -19.5,29.5\n    - type: AccessReader\n      accessListsOriginal:\n      - - Service\n    - type: DeviceLinkSource\n      linkedPorts:\n        @uid:12116@:\n        - - Pressed\n          - Toggle\n        @uid:12114@:\n        - - Pressed\n          - Toggle\n        @uid:12117@:\n        - - Pressed\n          - Toggle\n        @uid:12120@:\n        - - Pressed\n          - Toggle\n        @uid:12119@:\n        - - Pressed\n          - Toggle\n        @uid:12118@:\n        - - Pressed\n          - Toggle\n        @uid:12115@:\n        - - Pressed\n          - Toggle\n    - type: Fixtures\n      fixtures: {}\n"
+  },
+  {
+   "id": 10625,
+   "proto": "LuxuryPen",
+   "tile": [
+    -23,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 1.5707963267948966 rad\n      pos: -22.68888,27.680832\n"
+  },
+  {
+   "id": 10635,
+   "proto": "MachineFrameDestroyed",
+   "tile": [
+    -16,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -15.5,27.5\n"
+  },
+  {
+   "id": 11030,
+   "proto": "Poweredlight",
+   "tile": [
+    -19,
+    26
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 1.5707963267948966 rad\n      pos: -18.5,26.5\n"
+  },
+  {
+   "id": 11244,
+   "proto": "PoweredlightBlue",
+   "tile": [
+    -23,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -22.5,27.5\n"
+  },
+  {
+   "id": 11331,
+   "proto": "PoweredWarmSmallLight",
+   "tile": [
+    -20,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -19.5,30.5\n"
+  },
+  {
+   "id": 11988,
+   "proto": "ReinforcedWindow",
+   "tile": [
+    -25,
+    28
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -24.5,28.5\n"
+  },
+  {
+   "id": 11989,
+   "proto": "ReinforcedWindow",
+   "tile": [
+    -24,
+    31
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -23.5,31.5\n"
+  },
+  {
+   "id": 11990,
+   "proto": "ReinforcedWindow",
+   "tile": [
+    -23,
+    31
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -22.5,31.5\n"
+  },
+  {
+   "id": 11991,
+   "proto": "ReinforcedWindow",
+   "tile": [
+    -21,
+    31
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -20.5,31.5\n"
+  },
+  {
+   "id": 11992,
+   "proto": "ReinforcedWindow",
+   "tile": [
+    -25,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -24.5,30.5\n"
+  },
+  {
+   "id": 11993,
+   "proto": "ReinforcedWindow",
+   "tile": [
+    -25,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -24.5,29.5\n"
+  },
+  {
+   "id": 11994,
+   "proto": "ReinforcedWindow",
+   "tile": [
+    -20,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -19.5,27.5\n"
+  },
+  {
+   "id": 12114,
+   "proto": "ShuttersNormalOpen",
+   "tile": [
+    -23,
+    31
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -22.5,31.5\n"
+  },
+  {
+   "id": 12115,
+   "proto": "ShuttersNormalOpen",
+   "tile": [
+    -20,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 1.5707963267948966 rad\n      pos: -19.5,27.5\n"
+  },
+  {
+   "id": 12116,
+   "proto": "ShuttersNormalOpen",
+   "tile": [
+    -21,
+    31
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -20.5,31.5\n"
+  },
+  {
+   "id": 12117,
+   "proto": "ShuttersNormalOpen",
+   "tile": [
+    -24,
+    31
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -23.5,31.5\n"
+  },
+  {
+   "id": 12118,
+   "proto": "ShuttersNormalOpen",
+   "tile": [
+    -25,
+    28
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: -1.5707963267948966 rad\n      pos: -24.5,28.5\n"
+  },
+  {
+   "id": 12119,
+   "proto": "ShuttersNormalOpen",
+   "tile": [
+    -25,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: -1.5707963267948966 rad\n      pos: -24.5,29.5\n"
+  },
+  {
+   "id": 12120,
+   "proto": "ShuttersNormalOpen",
+   "tile": [
+    -25,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: -1.5707963267948966 rad\n      pos: -24.5,30.5\n"
+  },
+  {
+   "id": 12254,
+   "proto": "SignRadioHost",
+   "tile": [
+    -20,
+    26
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -19.5,26.5\n    - type: Fixtures\n      fixtures: {}\n"
+  },
+  {
+   "id": 13064,
+   "proto": "TableWood",
+   "tile": [
+    -20,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -19.5,30.5\n"
+  },
+  {
+   "id": 13065,
+   "proto": "TableWood",
+   "tile": [
+    -24,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 1.5707963267948966 rad\n      pos: -23.5,27.5\n"
+  },
+  {
+   "id": 13066,
+   "proto": "TableWood",
+   "tile": [
+    -23,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 1.5707963267948966 rad\n      pos: -22.5,27.5\n"
+  },
+  {
+   "id": 13067,
+   "proto": "TableWood",
+   "tile": [
+    -23,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -22.5,30.5\n"
+  },
+  {
+   "id": 13068,
+   "proto": "TableWood",
+   "tile": [
+    -22,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -21.5,30.5\n"
+  },
+  {
+   "id": 13207,
+   "proto": "WallReinforced",
+   "tile": [
+    -20,
+    31
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -19.5,31.5\n"
+  },
+  {
+   "id": 13209,
+   "proto": "WallReinforced",
+   "tile": [
+    -25,
+    31
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -24.5,31.5\n"
+  },
+  {
+   "id": 13237,
+   "proto": "WallReinforced",
+   "tile": [
+    -19,
+    31
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: -1.5707963267948966 rad\n      pos: -18.5,31.5\n"
+  },
+  {
+   "id": 13242,
+   "proto": "WallReinforced",
+   "tile": [
+    -19,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: -1.5707963267948966 rad\n      pos: -18.5,29.5\n"
+  },
+  {
+   "id": 13249,
+   "proto": "WallReinforced",
+   "tile": [
+    -19,
+    30
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: -1.5707963267948966 rad\n      pos: -18.5,30.5\n"
+  },
+  {
+   "id": 13351,
+   "proto": "WallReinforced",
+   "tile": [
+    -20,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -19.5,29.5\n"
+  },
+  {
+   "id": 14489,
+   "proto": "WallReinforced",
+   "tile": [
+    -22,
+    31
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -21.5,31.5\n"
+  },
+  {
+   "id": 14490,
+   "proto": "WallReinforced",
+   "tile": [
+    -25,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      rot: 3.141592653589793 rad\n      pos: -24.5,27.5\n"
+  },
+  {
+   "id": -1,
+   "proto": "WallReinforced",
+   "tile": [
+    -18,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -17.5,29.5\n"
+  },
+  {
+   "id": -2,
+   "proto": "WallReinforced",
+   "tile": [
+    -17,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -16.5,29.5\n"
+  },
+  {
+   "id": -3,
+   "proto": "WallReinforced",
+   "tile": [
+    -16,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -15.5,29.5\n"
+  },
+  {
+   "id": -4,
+   "proto": "WallSolid",
+   "tile": [
+    -15,
+    27
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -14.5,27.5\n"
+  },
+  {
+   "id": -5,
+   "proto": "WallSolid",
+   "tile": [
+    -15,
+    28
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -14.5,28.5\n"
+  },
+  {
+   "id": -6,
+   "proto": "WallSolid",
+   "tile": [
+    -15,
+    29
+   ],
+   "components": "    - type: Transform\n      parent: @grid@\n      pos: -14.5,29.5\n"
+  }
+ ],
+ "add": [
+  [
+   "CableApcExtension",
+   -18,
+   25
+  ],
+  [
+   "GasPipeBend",
+   -19,
+   28,
+   0.0,
+   "    - type: AtmosPipeColor\n      color: '#0055CCFF'\n"
+  ]
+ ],
+ "swap": [
+  [
+   -19,
+   25,
+   "GasPipeBend",
+   "GasPipeTJunction",
+   1.5707963267948966
+  ]
+ ]
+}
